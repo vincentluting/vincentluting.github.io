@@ -21,6 +21,9 @@
   --ink-opacity: 1;
   --ink-silk: #c9b48c; /* old silk, under the hidden painting */
   --ink-reveal-opacity: 1;
+  /* The sheet a photo is mounted on. On the dark page it stays a shade
+     lighter than the page, or the torn border reads as a black hole. */
+  --photo-paper: var(--paper);
   color-scheme: light;
 }
 .dark {
@@ -40,6 +43,7 @@
   --ink-reveal-opacity: 0.72;
   --ink-red: #e0694f;
   --ink-mountain: #9aa4b0;
+  --photo-paper: #3d382f;
   color-scheme: dark;
 }
 
@@ -355,7 +359,7 @@ html[data-motion="off"]::view-transition-new(root) {
   overflow: clip;
 }
 .dark [data-ink-spread] {
-  --spread-wash: color-mix(in oklab, var(--surface) 82%, #fff3dc);
+  --spread-wash: color-mix(in oklab, var(--surface) 91%, #fff3dc);
   --spread-rim: color-mix(in oklab, var(--ink) 16%, transparent);
 }
 [data-ink-spread]::before {
@@ -502,6 +506,12 @@ html[data-motion="off"]::view-transition-new(root) {
 .prose :where(blockquote) {
   font-style: italic;
   font-weight: 400;
+}
+/* Figures and screenshots are mostly white; on the dark page they are turned
+   down a little so they do not glare next to the text. */
+.dark .prose :where(img),
+.dark .dim-in-dark {
+  filter: brightness(0.86);
 }
 .dark .astro-code,
 .dark .astro-code span {

@@ -40,7 +40,12 @@ const { class: className = '' } = Astro.props;
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
       const dark = !root.classList.contains('dark');
-      apply(dark);
+      // With motion on, the other theme soaks in from the middle of the page
+      // like the ink between pages (the root view transition in global.css),
+      // instead of every colour snapping over at once.
+      const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      if (root.dataset.motion === 'on' && doc.startViewTransition) doc.startViewTransition(() => apply(dark));
+      else apply(dark);
       try {
         localStorage.setItem('theme', dark ? 'dark' : 'light');
       } catch {}
