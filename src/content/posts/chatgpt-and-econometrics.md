@@ -1,32 +1,50 @@
 ---
-title: "The Connection Between ChatGPT and Econometrics: Data, Models, and the Fusion of Intelligence"
-description: "What a language model and a regression have in common: data, probability and optimisation, and where causal inference sets them apart."
+title: "What ChatGPT and econometrics have in common"
+description: "A language model and a regression look like opposites. Both learn from data and both work with probability. They differ on one thing that matters a lot: cause and effect."
 date: 2024-10-31
 tags: ["ai"]
 archive: true
-note: "Written in 2024, in the first months of my MBA."
+note: "Written in 2024, in the first months of my MBA. I shortened it and rewrote it in plainer words in December 2026."
 cover: /src/assets/uploads/posts/chatgpt-and-econometrics.webp
 coverAlt: "Illustration linking language models and econometric charts"
 ---
 
-When talking about ChatGPT and econometrics, many might think these two fields are worlds apart. ChatGPT is a language model under modern AI technology, offering a near-natural human-machine dialogue experience; econometrics, on the other hand, is a blend of economics and statistics focused on revealing patterns and making predictions in economic phenomena through data. Yet, as we dive deeper into this data-driven intelligent era, the commonalities between these fields are surprising. They share a foundation in data analysis and mathematical modeling, and their goals resonate with each other: discovering patterns through data and exploring unknowns using probabilities and algorithms. The relationship between ChatGPT and econometrics is like an undercurrent beneath the surface—one we can’t easily define by appearances alone, but upon closer examination, the similarities and connections are intriguing.
+ChatGPT and econometrics seem to have nothing to do with each other. One is a chatbot. The other is statistics for economists: you take data about companies, markets or people, and try to find out what causes what.
 
-First, both ChatGPT and econometrics are driven by the power of data. For ChatGPT, data isn’t just a source of information but the very basis for constructing its “worldview.” From books, conversations, articles, and other text resources, ChatGPT doesn’t actually understand the meaning. Instead, it relies on countless analyses and comparisons to establish a kind of “mimicry” of language patterns. Similarly, econometrics relies on observational data for its analyses. Whether it’s corporate data, market trends, or the finer details of individual economic behaviors, data forms the foundation upon which econometric conclusions are drawn. Data drives the intelligent progression of both fields, establishing a bridge from samples to patterns.
+When I looked closer, I saw the same ideas in both. I also saw one big difference.
 
-Interestingly, although both fields rely heavily on data, their objectives in processing this data differ. Econometrics emphasizes causal relationships—the underlying causes and effects within the data—while ChatGPT is mainly searching for correlations. ChatGPT doesn’t analyze the real causation behind each sentence but instead focuses on predicting reasonable language combinations based on probability, treating the structure of language as a series of ordered segments. For ChatGPT, actual understanding isn’t necessary; what matters is whether the generated sentences sound convincing. Econometrics aims to explain reality, while ChatGPT aims for fluent, credible language generation. Thus, while both focus on patterns within the data, one does causal analysis, while the other performs “pattern simulation.”
+## Both start from data
 
-Multivariable and complexity modeling play crucial roles in both fields. In econometrics, multivariable models attempt to dissect the relationships between variables to understand the causes and trajectories of economic phenomena. The regression model is a classic example, analyzing correlations between variables to provide a basis for causal inference. Behind ChatGPT, we find the more complex Transformer architecture, which deconstructs and reconstructs language terms through layered neural networks. Rather than focusing on single terms, Transformer identifies complex relationships within text at a higher dimension, handling high-dimensional nonlinear data processing. By employing attention mechanisms, it captures semantic associations across long distances within context, making ChatGPT’s output logic more aligned with the natural flow of language.
+ChatGPT knows nothing except what was in its training text. An econometric model knows nothing except what is in the dataset. In both cases the model can only be as good as its data, and both go from a sample to a general pattern.
 
-However, despite these shared aspects in data modeling, we must admit that causal inference remains a distinct difference between them. Econometrics aims to draw causal relationships between variables, striving to help us understand the forces driving certain outcomes. ChatGPT, while capable of generating seemingly logical language, does not possess real causal inference abilities. It only forms a structure of “causal logic” through language patterns, creating an illusion of causality on the surface. Even if it successfully mimics human expression, it still fundamentally lacks true causal analysis. ChatGPT provides a plausible “language hypothesis” rather than genuine logical reasoning.
+## Both use many variables
 
-An even deeper similarity lies in probability analysis and uncertainty handling, which is practically their shared language. ChatGPT relies entirely on conditional probability when generating content; it analyzes previous text to predict the next likely word. This probabilistic distribution method uses mathematical tools to achieve a “reasonable” outcome. Similarly, econometrics also relies on conditional probability when handling uncertainty within data. For example, maximum likelihood estimation (MLE) is indispensable in optimizing both fields. Econometrics uses it to fine-tune model parameters so predictions better match actual data distribution, while ChatGPT uses MLE in its deep learning process to adjust language model parameters to ensure fluent and human-like text generation.
+In a regression, you look at several variables together, so that you can separate their effects. Does the price explain sales, or is it the season?
 
-Interestingly, although ChatGPT doesn’t directly employ Bayesian inference, the attention mechanism in its Transformer structure shares some similarities with Bayesian thinking. During generation, Transformer constantly updates “weights,” essentially acting as an “update of beliefs” process. Bayesian inference in econometrics works similarly, adjusting model predictions as new data arrives. This self-correcting mechanism provides both models with flexible adaptability in the face of uncertainty.
+ChatGPT does something similar on a much larger scale. Its model, the Transformer, looks at all the words in a text together and weighs how they relate to each other. The scale is very different: a regression has a handful of variables that you choose yourself, and a language model has billions of parameters that nobody chose by hand.
 
-Model optimization and error calibration is also a significant intersection. Both fields rely on gradient descent algorithms to minimize error during model training. ChatGPT optimizes neural network parameters using gradient descent to reduce language generation errors. Similarly, econometrics uses gradient descent in parameter estimation to ensure regression models fit the data more accurately. This error calibration enhances the accuracy of both models, especially in high-dimensional data applications. Furthermore, regularization plays an essential role in both fields, preventing data overfitting. ChatGPT and econometrics both introduce suitable regularization within models, allowing generated language or predictions to be more universally applicable and adaptive.
+## Both work with probability
 
-In essence, the ultimate goal for both fields is to explore unknown patterns to achieve both prediction and reasoning. Econometrics focuses on forecasting future developments in the real world, such as market trends or consumer behaviors, while ChatGPT focuses on language generation. However, they share the common ground of using known information to predict the unknown, with a similar logic in verifying their outputs’ validity. Econometrics relies on hypothesis testing to determine the validity of variable relationships, while ChatGPT could be seen as a “hypothesis generator,” crafting contextually appropriate responses and continually verifying its logical consistency.
+ChatGPT writes by predicting the next word. For each position it has a list of possible words, each with a probability.
 
-While their applications differ, both ChatGPT and econometrics aid in making informed decisions. Econometric models provide businesses and policymakers with market insights to support decision-making, while ChatGPT generates textual information to help users quickly access information, whether for content creation or educational support. In business, academia, or daily life, both fields offer new support in information generation and processing, making information more accessible.
+Econometrics also thinks in probabilities. A common method in both fields is maximum likelihood: you choose the model settings under which the data you observed is most probable. A logit model is estimated this way. A language model is trained on the same principle.
 
-In summary, ChatGPT and econometrics share profound connections in data analysis, model optimization, probability generation, and more. They reflect the trend of data-driven intelligence and demonstrate the flexible application of mathematical models across different domains. ChatGPT facilitates smoother human-machine communication through language simulation, while econometrics helps us better understand the economic world through data analysis. Though belonging to different application domains, they are fundamentally connected—representing a kind of data intelligence in the information era, exploring boundaries through the integration of mathematics, data, and models within their respective realms.
+## Both have to avoid overfitting
+
+A model can learn its data too well. It then describes the sample perfectly and fails on anything new. Both fields use the same kind of fix, called regularisation, which punishes a model for being more complicated than it needs to be. In econometrics this is ridge and lasso regression. Language models have their own versions of it.
+
+## The big difference: cause and effect
+
+This is where they go separate ways.
+
+Econometrics is about causes. It is not enough to see that two things move together. You want to know whether one causes the other, and a large part of the field is about how to tell the difference.
+
+ChatGPT only learns which words go together. It can write a sentence with "because" in it, and the sentence will sound logical, because it has seen many sentences like that. It has not worked out the cause.
+
+A regression can be wrong about a cause too. But you can see its assumptions and test them. With ChatGPT you cannot.
+
+## What I took from this
+
+Econometrics teaches you to be slow to believe a pattern, and that is useful with ChatGPT too. When it gives me an explanation, I ask the econometrics question: is this a cause, or do these things only appear together?
+
+ChatGPT is good for reading and writing faster. To know why something happened, you still need the data.

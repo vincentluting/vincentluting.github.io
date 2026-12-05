@@ -13,9 +13,9 @@ github: https://github.com/vincentluting
 deepDive: https://deepdive-pearl.vercel.app/en/quickdive
 portrait: /src/assets/uploads/portrait.webp
 url: https://vincentluting.github.io
-description: Vincent Lu is a project manager in Utrecht focused on digital delivery
-  and adoption. Read work stories, explore Deep Dive, and find writing on AI and
-  work.
+description: Vincent Lu is a project manager in Utrecht. On this site are case
+  studies from Tencent, Philips and Amazon, the career assessment tool Deep
+  Dive, and notes on AI and work.
 languages:
   - name: Mandarin
     level: Native

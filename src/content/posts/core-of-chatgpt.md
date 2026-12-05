@@ -1,28 +1,46 @@
 ---
-title: "What is the essence of ChatGPT"
-description: "Why ChatGPT's fluency comes from pattern recognition and probability rather than understanding, and what that means for how we use it."
+title: "What ChatGPT actually does"
+description: "ChatGPT writes well because it predicts the next word very well. It does not understand what it writes. A short explanation, and what that means for how I use it."
 date: 2024-09-29
 tags: ["ai"]
 archive: true
-note: "Written in 2024, in the first months of my MBA."
+note: "Written in 2024, in the first months of my MBA. I shortened it and rewrote it in plainer words in December 2026."
 cover: /src/assets/uploads/posts/core-of-chatgpt.png
 coverAlt: "Illustration of a neural network generating text"
 ---
 
-The arrival of ChatGPT makes the communication between humans and machines feel like it has bridged a significant divide. It’s not only capable of writing and answering questions but also of engaging in multi-layered dialogue with impressive fluidity. Many are astonished, believing it to have reached something akin to human thought. However, upon deeper examination, we find that the “intelligence” behind ChatGPT doesn’t stem from understanding or consciousness; instead, it’s a result of data, model structures, and probabilistic calculations that create an effect resembling “approximate intelligence.” Its essence isn’t about “understanding” language, but rather about purely relying on data patterns for generation and composition.
+ChatGPT can write emails, answer questions and keep up a long conversation. It is easy to believe that it thinks.
 
-ChatGPT can demonstrate this almost natural language ability primarily because it is data-driven on a massive scale. Its “knowledge” doesn’t come from direct human experience or logical training but rather from billions of language datasets—books, news, conversations, and so on, all of which provide a “map of language” within a large dataset. ChatGPT hasn’t learned the meaning behind these words but rather the patterns and rules that connect them. For instance, it predicts plausible sentence structures by recognizing word combination frequencies, contexts, and sentence structures. Fundamentally, it’s not comprehending content but rather “playing with patterns,” using probability as the core to predict the most likely arrangement of words and phrases.
+It does not. I wanted to understand what it does instead, so I wrote it down for myself.
 
-From a technical standpoint, ChatGPT’s “predictive ability” stems from a deep neural network architecture known as Transformer. The core mechanism of Transformer is an “attention mechanism” that enables the model to “weigh” the importance of different parts within a text segment. Traditional linear thought processes handle text sequentially, whereas Transformer can attend to multiple positions in a sentence simultaneously. This “attention” isn’t genuine understanding or emotional focus but rather a weighted allocation that ensures critical contextual details aren’t overlooked in generating responses. Ultimately, this mechanism helps it locate linguistic patterns within large contexts, generating seemingly cohesive text.
+## It learned from text
 
-Every time we ask ChatGPT a question or interact with it, what it’s actually doing is playing a probability game. ChatGPT doesn’t have logical reasoning capabilities; its operation can be seen as “word prediction.” Based on input information, it analyzes the contextual patterns of words and then uses that pattern to predict the next language combination. Each response is based on a probability ranking, choosing the most “suitable” option. This choice doesn’t rely on any real understanding but instead leverages probability distributions mined from vast amounts of data. In other words, ChatGPT’s responses may appear logical and fluent, but they lack genuine logical reasoning ability.
+ChatGPT was trained on a very large amount of text: books, news, websites, conversations. From that text it did not learn what words mean. It learned which words usually come after which other words, in which context.
 
-This mechanism of language generation through statistical probability leads to an interesting phenomenon: ChatGPT’s answers are smooth and reasonable but lack true causal logic. This creates a kind of “natural illusion,” where each word generated appears logical, yet there is no actual logical chain behind it. It doesn’t rely on causal relationships; rather, it recreates plausible text based on statistical patterns within the data, revealing its limitations.
+So it has no experience of the world. It has a very detailed map of how people write about the world.
 
-When faced with complex questions, the limitations of ChatGPT’s data-driven approach in terms of logical depth become apparent. Because it cannot understand the deeper meaning of a question or its true context, ChatGPT’s responses to questions involving in-depth reasoning, abstract concepts, or immediate decision-making are often vague or even erroneous. This limitation stems from its imitation of language patterns—it doesn’t respond on the level of understanding but simply pieces together answers that fit the syntax and context. This generation model also makes it prone to overfitting known language patterns when dealing with open-ended questions, producing biased answers influenced by data.
+## It predicts the next word
 
-From an external perspective, ChatGPT appears to possess an unlimited ability to generate language, but from an internal operational perspective, this ability is essentially based on the model’s “memory” and “reproduction” functions rather than true creativity. It doesn’t have independent intentions and cannot comprehend user needs or context during the generation process. Each sentence it generates is merely the result of statistical analysis and probabilistic selection of the best option, devoid of any emotions, intentions, or genuine reasoning capabilities.
+When you ask a question, ChatGPT looks at your text and works out which word is most likely to come next. Then it does the same for the word after that, and so on, until the answer is finished.
 
-Thus, ChatGPT’s essence is that of a highly complex “pattern recognizer” and “probability generator.” Its strength lies in its ability to simulate natural language patterns, providing us with an experience close to human conversation. But its limitation lies in the lack of real understanding. ChatGPT is an excellent language processing tool, but it is not a genuine thinking entity. Recognizing this helps us appreciate its value while also avoiding misunderstandings about its limitations and capabilities. Understanding this level of its operation enables us to use it more effectively while maintaining clarity about its nature as an intelligent tool.
+That is all. Each word is a choice based on probability. Nothing in the process checks whether the sentence is true.
 
-With these insights, we can use ChatGPT more accurately, enjoying its powerful language generation abilities without being misled by its language patterns. ChatGPT’s future may continue to improve, but its core characteristics of pattern recognition and probability-based generation will persist, providing a distinct form of “intelligence” that remains uniquely different from human cognition.
+## Attention
+
+The model behind ChatGPT is called a Transformer. Its main idea is "attention". Older models read a sentence word by word, in order. A Transformer looks at all the words at once and gives each one a weight: how important is this word for the word I am writing now?
+
+This is why ChatGPT can still use something you said ten sentences ago. The name is a little misleading, though. It is a calculation of weights, and has nothing to do with paying attention the way a person does.
+
+## Why it sounds right when it is wrong
+
+Because every word is the likely next word, the answer always reads well. The grammar is good and the tone is confident. But there is no chain of reasoning behind it. Text that explains why something happened looks, to the model, like any other text.
+
+So ChatGPT can give a wrong answer in exactly the same confident voice as a right one. This happens more often with hard questions: long reasoning, abstract ideas, or anything that depends on facts it has not seen.
+
+## How I use it
+
+Knowing this changed how I use it. It is very good at language: drafts, summaries, rewriting, explaining something in simpler words. I use it for those every day.
+
+For facts and for reasoning I check the answer myself, and I check more carefully when the answer sounds very sure.
+
+The models will keep getting better. I still find it useful to remember that the fluent text comes from predicting words, and that a person has to decide whether it is true.

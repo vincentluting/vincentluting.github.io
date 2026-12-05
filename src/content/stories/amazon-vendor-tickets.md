@@ -55,4 +55,4 @@ In my review that year my manager wrote that I "came up with multiple improvemen
 
 With the ticket automation, people saved 9 minutes per ticket, and within five weeks the time to close 90% of tickets went from 18.18 days to 7.9 days.
 
-What I like about both stories is the same thing. I did not wait for someone else to remove the daily friction. I learned what I needed and made the work easier for the whole team.
+Nobody asked me to do either of these. I saw something that slowed the team down every day, learned what I needed, and fixed it.

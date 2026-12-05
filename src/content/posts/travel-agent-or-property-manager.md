@@ -33,7 +33,7 @@ My work has mostly been projects between groups of people: a central IT team and
 
 The first four are things AI already helps me with. I use it every day for exactly this kind of work. The last four are the ones I still have to do myself.
 
-And here is the uncomfortable part. The first four are also the tasks that look most like what I studied. I did an MBA in AI, Data and Analytics. The analysis, the cost case, the clean summary: that is what a business degree trains you for. According to the report, that is also exactly what AI is used for most. Tasks people bring to Claude need on average about one year more education than the average task in the economy (14.4 years against 13.2). The report's own conclusion is that, for most jobs, taking out the AI tasks would leave work that needs less education, not more.
+What bothers me is that the first four are also the tasks that look most like what I studied. I did an MBA in AI, Data and Analytics. The analysis, the cost case, the clean summary: that is what a business degree trains you for. According to the report, that is also exactly what AI is used for most. Tasks people bring to Claude need on average about one year more education than the average task in the economy (14.4 years against 13.2). The report's own conclusion is that, for most jobs, taking out the AI tasks would leave work that needs less education, not more.
 
 ![Histogram of the years of education needed for all tasks in the economy, compared with the tasks Claude covers](../../assets/uploads/posts/ei-fig-4-5-task-education.webp)
 
@@ -41,7 +41,7 @@ And here is the uncomfortable part. The first four are also the tasks that look 
 
 So for most people, the travel agent is the normal case. The property manager is the lucky one.
 
-## Not how many tasks, but which ones
+## The task that fills the day
 
 Another idea in the report changed how I think about this. It is called "effective AI coverage", and the example is data entry clerks.
 
@@ -49,7 +49,7 @@ AI only covers two of their nine tasks. That sounds safe. But one of those two i
 
 Microbiologists are the opposite. AI covers half of their tasks, but not the one that takes most of their time: hands-on research in the lab.
 
-I like this way of thinking because it is very practical. The question is not "how many of my tasks can AI do?" It is "can AI do the thing that fills my Tuesday?" For a lot of project managers, the honest answer is: some of it. A big part of a normal week is writing things down and sending them to people. That part is getting smaller.
+I like this way of thinking because it is very practical. I used to ask how many of my tasks AI can do. Now I ask whether it can do the thing that fills my Tuesday. For a lot of project managers, the honest answer is: some of it. A big part of a normal week is writing things down and sending them to people. That part is getting smaller.
 
 ![Scatter plot of effective AI coverage against task coverage for each occupation, with data entry keyers above the line and microbiologists below it](../../assets/uploads/posts/ei-fig-4-4-effective-coverage.webp)
 
@@ -79,7 +79,7 @@ So maybe the analysis part of my job does not disappear. Maybe it changes from d
 
 One more finding I did not expect. The report measures how much education you need to understand a person's question, and how much you need to understand Claude's answer. Across 117 countries, these two numbers are almost the same (a correlation of 0.925).
 
-In plain words: a simple question gets a simple answer, and a smart question gets a smart answer. The AI meets you where you are.
+In plain words: a simple question gets a simple answer, and a smart question gets a smart answer.
 
 I recognise this from learning Dutch. In my first years, I could only ask simple questions, so I only got simple answers. People were not hiding anything from me. I just did not know enough to ask for more. With AI it seems to work the same way. It does not make the gap between people smaller by itself. If you already know a lot, you get more out of it.
 
@@ -91,7 +91,7 @@ For now, I think I am closer to the property manager. The parts of my work that 
 
 But I wrote "for now" for a reason. This report is one week of data from November 2025. I am reading it more than half a year later, and the models have changed again since then. Every new report will move the line a little.
 
-So my plan is not to guess where the line will be. My plan is to stay good at checking the work, and to get even better at the part that needs a person. The travel agent in the report keeps the tickets and the payments. I would rather keep the people.
+I can't guess where the line will be. What I can do is stay good at checking the work, and get better at the part that needs a person. The travel agent in the report keeps the tickets and the payments. I would rather keep the people.
 
 ---
 
