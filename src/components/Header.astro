@@ -57,12 +57,12 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
         aria-expanded="false"
         aria-controls="mobile-nav"
       >
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="nav-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
       </button>
     </div>
   </div>
 
-  <div id="mobile-nav" class="border-t border-line bg-paper md:hidden" data-nav-panel>
+  <div id="mobile-nav" class="absolute inset-x-0 top-full border-y border-line bg-paper shadow-[0_18px_30px_-24px_rgb(0_0_0/0.35)] md:hidden" data-nav-panel>
     <nav class="container-page flex flex-col py-3" aria-label="Mobile">
       {nav.map((item) => (
         <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class:list={['py-2.5 text-body', isActive(item.href) ? 'text-ink' : 'text-muted']}>
@@ -75,6 +75,18 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
 </header>
 
 <style>
+  /* The three lines of the menu button fold into a cross while it is open. */
+  .nav-icon path {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: transform 0.25s var(--ease-out-soft, ease-out), opacity 0.15s;
+  }
+  [data-nav-toggle][aria-expanded='true'] .nav-icon path:nth-child(1) { transform: rotate(45deg) translateY(5px); }
+  [data-nav-toggle][aria-expanded='true'] .nav-icon path:nth-child(2) { opacity: 0; }
+  [data-nav-toggle][aria-expanded='true'] .nav-icon path:nth-child(3) { transform: rotate(-45deg) translateY(-5px); }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-icon path { transition: none; }
+  }
   @media (width < 48rem) {
     header[data-nav-ready] [data-nav-toggle] { display: inline-flex; }
     header[data-nav-ready]:not(:has([data-nav-toggle][aria-expanded='true'])) [data-nav-panel] { display: none; }
