@@ -22,7 +22,7 @@ const made = about.made.filter((m) => !isDeepDive(m.href));
 
   {stories.length > 0 && (
     <GridSection title="Case studies" size="group" rule>
-      <ol class="divide-y divide-line border-y border-line">
+      <ol class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
         {stories.map((story) => (
           <li>
             <ListRow
@@ -41,7 +41,7 @@ const made = about.made.filter((m) => !isDeepDive(m.href));
 
   {(showDeepDive || made.length > 0) && (
     <GridSection id="made" title="Things I made" size="group" rule>
-      <ul class="divide-y divide-line border-y border-line">
+      <ul class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
         {showDeepDive && <li><DeepDive /></li>}
         {made.map((m) => (
           <li><ListRow href={m.href} title={m.name} description={m.what} size="lead" /></li>

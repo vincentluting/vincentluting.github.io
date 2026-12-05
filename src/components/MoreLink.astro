@@ -1,0 +1,19 @@
+---
+/**
+ * The small link under a list or a paragraph that leads on: "All work",
+ * "More about me". The words carry the ink underline and the arrow stands
+ * beside it, so the line never runs on under the gap and the arrow.
+ */
+import Arrow from './Arrow.astro';
+
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className = '' } = Astro.props;
+---
+
+<a href={href} class:list={['group inline-flex items-center gap-1.5 py-2 font-mono text-label', className]}>
+  <span class="ink-link"><slot /></span>
+  <Arrow class="text-accent transition-transform duration-300 ease-out-soft group-hover:translate-x-1" />
+</a>

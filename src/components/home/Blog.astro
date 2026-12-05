@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import GridSection from '../GridSection.astro';
 import ListRow from '../ListRow.astro';
+import MoreLink from '../MoreLink.astro';
 import FormattedDate from '../FormattedDate.astro';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft && !data.archive))
@@ -11,7 +12,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft && !data.a
 
 {posts.length > 0 && (
   <GridSection id="blog" eyebrow="Blog" title="Notes on AI, work and moving countries" rule>
-    <ol class="divide-y divide-line border-y border-line">
+    <ol class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
       {posts.map((post) => (
         <li>
           <ListRow href={`/posts/${post.id}/`} title={post.data.title} description={post.data.description}>
@@ -20,6 +21,6 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft && !data.a
         </li>
       ))}
     </ol>
-    <a href="/posts/" class="mt-6 inline-block py-2 font-mono text-label ink-link">All posts <span aria-hidden="true">→</span></a>
+    <MoreLink href="/posts/" class="mt-6">All posts</MoreLink>
   </GridSection>
 )}

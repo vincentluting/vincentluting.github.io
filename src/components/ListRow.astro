@@ -4,7 +4,13 @@
  * list uses it, so a row always reads the same way: a small meta line, the
  * title, an optional description, and an arrow that says where the link goes
  * (→ stays on this site, ↗ opens another site).
+ *
+ * The arrow sits on the title's line, not in the middle of the row, and the
+ * wash that spreads under the row on hover reaches a little past the text on
+ * both sides (the negative margin), so the text never touches its edge.
  */
+import Arrow from './Arrow.astro';
+
 interface Props {
   href: string;
   title: string;
@@ -30,22 +36,23 @@ const hasMeta = Boolean(meta) || Astro.slots.has('meta');
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
   data-ink-spread
-  class="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-5 sm:gap-6"
+  class="group -mx-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 rounded-sm px-3 py-5 sm:-mx-4 sm:gap-x-6 sm:px-4"
 >
-  <span class="min-w-0">
-    {hasMeta && <span class="block font-mono text-meta text-muted"><slot name="meta">{meta}</slot></span>}
-    <H
-      class:list={[
-        'font-medium transition-colors group-hover:text-accent',
-        hasMeta && 'mt-1',
-        size === 'title' ? 'text-lead md:text-title' : 'text-lead',
-      ]}
-      style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
-    >
-      {title}
-    </H>
-    {description && <span class="mt-1.5 block text-muted">{description}</span>}
-    {outcome && <span class="mt-1.5 block">{outcome}</span>}
-  </span>
-  <span class="text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">{external ? '↗' : '→'}</span>
+  {hasMeta && <span class="col-start-1 mb-1 block font-mono text-meta text-muted"><slot name="meta">{meta}</slot></span>}
+  <H
+    class:list={[
+      'col-start-1 font-medium transition-colors duration-300 group-hover:text-accent',
+      size === 'title' ? 'text-lead md:text-title' : 'text-lead',
+    ]}
+    style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
+  >
+    {title}
+    {external && <span class="sr-only"> (opens another site)</span>}
+  </H>
+  <Arrow
+    external={external}
+    class="col-start-2 self-center text-lead text-accent transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
+  />
+  {description && <span class="col-start-1 mt-1.5 block text-muted">{description}</span>}
+  {outcome && <span class="col-start-1 mt-1.5 block">{outcome}</span>}
 </a>

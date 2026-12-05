@@ -31,6 +31,7 @@ const { class: className = '' } = Astro.props;
 
   const apply = (dark: boolean) => {
     root.classList.toggle('dark', dark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#16140f' : '#f5f0e6');
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(dark)));
   };
 

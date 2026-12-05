@@ -1,5 +1,10 @@
 ---
 import { site } from '../data';
+// The two fonts every page shows above the fold. Preloading them means the
+// first paint is already in the right typeface instead of swapping from a
+// fallback a moment later.
+import newsreaderUrl from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import plexMonoUrl from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -31,6 +36,9 @@ const defaultImage = image === '/og-default.png';
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f5f0e6" />
+<link rel="preload" as="font" type="font/woff2" href={newsreaderUrl} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={plexMonoUrl} crossorigin />
 <script is:inline>
   (function () {
     var stored = null;
@@ -39,6 +47,10 @@ const defaultImage = image === '/og-default.png';
     var root = document.documentElement;
     root.classList.toggle('dark', dark);
     root.classList.add('js');
+    // The browser's own bar takes the colour of the paper, also after the
+    // visitor picked a theme that differs from the OS (see ThemeToggle).
+    var bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.content = dark ? '#16140f' : '#f5f0e6';
     // Motion: the visitor's own choice wins, then the OS reduced-motion setting.
     var motion = null;
     try { motion = localStorage.getItem('motion'); } catch (e) {}
@@ -52,8 +64,6 @@ const defaultImage = image === '/og-default.png';
 <meta name="description" content={description} />
 <meta name="author" content={site.fullName} />
 <link rel="canonical" href={canonical} />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f0e6" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16140f" />
 <meta name="color-scheme" content="light dark" />
 
 <link rel="icon" href="/favicon.ico" sizes="any" />

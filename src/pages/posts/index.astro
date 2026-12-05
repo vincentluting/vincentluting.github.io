@@ -21,7 +21,7 @@ const earlier = all.filter((p) => p.data.archive);
 
   {posts.length > 0 && (
     <GridSection title="Recent notes" size="group" rule>
-      <ol class="divide-y divide-line border-y border-line">
+      <ol class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
         {posts.map((post) => (
           <li>
             <ListRow href={`/posts/${post.id}/`} title={post.data.title} description={post.data.description}>
@@ -38,7 +38,7 @@ const earlier = all.filter((p) => p.data.archive);
       <p slot="label" class="mt-2 max-w-sm text-muted">
         From the first months of my MBA in 2024, when I was working out how the technology works underneath.
       </p>
-      <ol class="divide-y divide-line border-y border-line">
+      <ol class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
         {earlier.map((post) => (
           <li>
             <ListRow href={`/posts/${post.id}/`} title={post.data.title} size="lead">

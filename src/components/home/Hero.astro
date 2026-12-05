@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { resolveImage } from '../../lib/images';
 import Button from '../Button.astro';
+import Arrow from '../Arrow.astro';
 import InkWash from '../ink/InkWash.astro';
 import Seal from '../ink/Seal.astro';
 import { site } from '../../data';
@@ -24,7 +25,7 @@ const portrait = resolveImage(site.portrait);
         <div class="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
           <Button href="#work">
             Explore my work
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+            <Arrow class="transition-transform duration-300 group-hover:translate-x-0.5" />
           </Button>
           <Button href="#contact" variant="secondary">Get in touch</Button>
         </div>
@@ -39,7 +40,8 @@ const portrait = resolveImage(site.portrait);
               widths={[192, 352, 512, 704]}
               sizes="(min-width: 64rem) 330px, (min-width: 40rem) 30vw, 176px"
               loading="eager"
-              class="deckle aspect-square w-full object-cover object-[center_30%] sm:aspect-[4/5] sm:object-top"
+              fetchpriority="high"
+              class="deckle aspect-square w-full bg-line object-cover object-[center_30%] sm:aspect-[4/5] sm:object-top"
             />
           </div>
           <Seal size={48} class="absolute -right-2 -bottom-2 -rotate-4 sm:right-auto sm:-bottom-3 sm:-left-3" />

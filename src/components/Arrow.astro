@@ -1,0 +1,27 @@
+---
+/**
+ * The arrow after a link: → stays on this site, ↗ opens another site. Drawn
+ * as an SVG because neither font on the site has these characters, so as
+ * text they came from whatever fallback font the visitor's system has and
+ * looked different on every device. Sized in em, so it follows the text.
+ */
+interface Props {
+  external?: boolean;
+  class?: string;
+}
+const { external = false, class: className = '' } = Astro.props;
+---
+
+<svg
+  class:list={['inline-block size-[1em] shrink-0 align-[-0.14em]', className]}
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {external ? <path d="M4.5 11.5l7-7M5.5 4.5h6v6" /> : <path d="M2.5 8h11M9.5 4l4 4-4 4" />}
+</svg>

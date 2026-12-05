@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import MoreLink from '../components/MoreLink.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 
 const page = await getEntry('pages', 'how-i-work');
@@ -19,6 +20,6 @@ const { Content } = await render(page);
     <div class="prose mt-10">
       <Content />
     </div>
-    <a href="/stories/" class="mt-12 inline-block py-2 font-mono text-label ink-link">See my work <span aria-hidden="true">→</span></a>
+    <MoreLink href="/stories/" class="mt-12">See my work</MoreLink>
   </PageHeader>
 </BaseLayout>

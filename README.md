@@ -62,8 +62,13 @@ a page or a section.
   page frame (the bottom of the hero band, the top of the footer) runs edge to
   edge.
 - **Lists, not cards, for text.** Every list row is `ListRow`: a meta line,
-  the title, an optional description, and an arrow (→ on this site, ↗ to
-  another site).
+  the title, an optional description, and an arrow on the title's line (→ on
+  this site, ↗ to another site). A list that opens a section gets
+  `lg:-mt-5 lg:border-t-0`, so its first line starts level with the label on
+  the left. The link that leads on from a list or paragraph ("All work") is
+  `MoreLink`.
+- **Arrows are `Arrow`, never typed.** Neither font has → or ↗, so as text
+  they look different on every device.
 - **One word per thing.** The navigation word is the eyebrow of its section
   and page (Work, About, Blog, Contact). A teaser on the home page and the page
   it leads to share the same heading. Work items are called case studies. The

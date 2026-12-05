@@ -4,7 +4,8 @@
  * grid: its label (the eyebrow word and a heading) in the left four columns,
  * its content in the right eight. Below that the label stacks on top. Home
  * sections, the groups on the Work and Blog pages and the footer all follow
- * it, so every heading, list and paragraph shares the same two edges.
+ * it, so every heading, list and paragraph shares the same two edges. On
+ * wide screens the label stays in view while its content scrolls past.
  */
 import Section from './Section.astro';
 
@@ -23,7 +24,7 @@ const { id, eyebrow, title, size = 'section', rule = false, class: className = '
 
 <Section id={id} rule={rule} class={className}>
   <div class="page-grid">
-    <div class="lg:col-span-4">
+    <div class="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
       {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
       {title && <h2 class:list={['font-medium', size === 'section' ? 'text-h2' : 'text-title']}>{title}</h2>}
       <slot name="label" />

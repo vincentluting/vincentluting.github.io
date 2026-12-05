@@ -94,6 +94,7 @@ html[data-motion="off"] { scroll-behavior: auto; }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-paper text-ink font-sans antialiased;
@@ -124,6 +125,10 @@ html[data-motion="off"] { scroll-behavior: auto; }
     font-optical-sizing: auto;
     letter-spacing: -0.015em;
     text-wrap: balance;
+  }
+  /* No single word left alone on the last line of a paragraph. */
+  p, li, dd, figcaption {
+    text-wrap: pretty;
   }
   ::selection {
     background: var(--accent);
@@ -274,7 +279,16 @@ html[data-motion="off"] .animate-ping { animation: none; }
     height: 100vh;
     background: var(--accent);
     transform-origin: 50% 0;
+    /* Empty until the animation below takes over, so the thread is never
+       drawn at full height if the animation does not run. */
+    scale: 1 0;
     animation: read-progress linear both;
+  }
+  /* A rule of its own, with a different selector: the CSS minifier folds
+     animation-timeline into the animation shorthand when they share a rule,
+     browsers then drop the whole declaration, and the thread stood at full
+     height on every case study and post. */
+  html.js[data-motion="on"] .read-progress {
     animation-timeline: scroll(root);
   }
 }
@@ -414,7 +428,8 @@ html[data-motion="off"]::view-transition-new(root) {
   -webkit-box-decoration-break: clone;
   padding-bottom: 0.1em;
   transition: color 0.3s ease, background-size 0.6s var(--ease-ink);
-  &:hover {
+  /* Also when the pointer is on the link around it (see MoreLink.astro). */
+  &:hover, a:hover > & {
     color: var(--accent);
     background-position: 0% calc(100% - 0.02em);
     background-size: 100% 2px;
