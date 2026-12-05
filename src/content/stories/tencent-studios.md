@@ -3,7 +3,7 @@ title: "Helping three game studios adopt central IT services"
 shortTitle: "Helping three game studios use central IT"
 summary: "Tencent offered group deals and shared services. Three European game studios needed a point of contact to help them use those services and bring their needs back to central IT."
 company: Tencent
-role: Project Manager, Europe IT Center
+role: Customer Relationship IT Project Manager
 period: 2023 – 2025
 order: 1
 job: tencent-it
