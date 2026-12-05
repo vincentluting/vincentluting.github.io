@@ -525,7 +525,7 @@ html[data-motion="off"]::view-transition-new(root) {
 @media print {
   /* The site footer stays: it is the contact block (it prints the address as
      text). The footers of stories and posts are navigation, so they go. */
-  .site-header, article footer, fluid-ink, .read-progress,
+  .site-header, article footer, fluid-ink, .ink-mountains, .ink__fallback, .read-progress,
   [data-motion-toggle], [data-theme-toggle], [data-nav-toggle], [data-copy-email] {
     display: none !important;
   }

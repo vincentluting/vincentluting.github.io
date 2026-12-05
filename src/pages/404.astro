@@ -5,6 +5,7 @@ import Button from '../components/Button.astro';
 ---
 
 <BaseLayout title="Page not found" description="That page does not exist.">
+  <meta slot="head" name="robots" content="noindex" />
   <PageHeader eyebrow="404" title="This page does not exist." lead="The link might be old. Here are a couple of places to go instead.">
     <div class="mt-8 flex flex-wrap gap-3">
       <Button href="/">Back home</Button>
