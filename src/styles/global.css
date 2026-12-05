@@ -496,8 +496,9 @@ html[data-motion="off"]::view-transition-new(root) {
   border-radius: 4px;
   border: 1px solid var(--line);
 }
-/* Source line right under a figure */
-.prose :where(p:has(> img) + p > em:only-child) {
+/* Source line right under a figure, and the source note that closes a post
+   after a rule. */
+.prose :where(p:has(> img) + p > em:only-child, hr + p:last-child > em:only-child) {
   display: block;
   font-size: 0.8rem;
   line-height: 1.5;
