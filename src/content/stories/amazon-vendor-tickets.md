@@ -2,7 +2,7 @@
 title: "Building web tools for Amazon’s catalog team"
 summary: "New colleagues on Amazon’s Dutch catalog team needed a simpler way to find the right systems and diagnose product listing issues."
 company: Amazon
-role: Senior Catalog Associate, later Acting SME
+role: Senior Catalog Associate, then Subject Matter Expert
 period: 2019 – 2021
 order: 3
 job: amazon
@@ -14,12 +14,7 @@ tldr:
   myRole: "I taught myself basic web development and built two web tools myself. I also made smaller automations, such as a spell checker for Dutch catalog content."
   team: "The Dutch catalog team in Retail Business Services."
   stakeholders: "My colleagues in the catalog team, and later teams in other countries."
-  numbers:
-    - value: "2"
-      label: web tools I built myself
-    - value: "18.18 → 7.9"
-      label: days to close 90% of Andon Cord tickets, weeks 45 to 50 of 2020
-      how: "From my promotion document."
+  numbers: []
   skills:
     - Self-taught web development
     - Automation
@@ -45,14 +40,14 @@ I also made a few smaller things, such as a spell checker for Dutch catalog cont
 
 ## Applying the same approach to ticket automation
 
-In late 2020 I worked on a separate project to improve our Dutch Andon Cord ticket process. It took 18.18 days to close 90% of tickets, against a goal of 14. I compared our numbers with other countries and saw that they already had automations for the steps we did by hand. With a software engineer we brought those automations to the Netherlands. I wrote the SQL query and set up the tool myself.
+In late 2020 I worked on a separate project to improve a Dutch ticket process that took too long. I compared our numbers with other countries and saw that they already had automations for the steps we did by hand. I wrote the SQL query, and with a software engineer we brought those automations to the Netherlands.
 
 ## What came out of it
 
-Colleagues found the tools useful, and as far as I know, teams in Turkey, Sweden and Poland started using them too. The tools were part of the work behind my promotion to SME in 2021.
+Colleagues found the tools useful, and as far as I know, teams in Turkey, Sweden and Poland started using them too. The tools were part of the work behind my promotion to Subject Matter Expert in early 2021.
 
 In my review that year my manager wrote that I "came up with multiple improvements and small scale automations" for my processes.
 
-With the ticket automation, people saved 9 minutes per ticket, and within five weeks the time to close 90% of tickets went from 18.18 days to 7.9 days.
+With the ticket automation, tickets were closed much faster and people had less work to do by hand.
 
 Nobody asked me to do either of these. I saw something that slowed the team down every day, learned what I needed, and fixed it.
