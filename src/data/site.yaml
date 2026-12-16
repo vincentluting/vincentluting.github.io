@@ -1,7 +1,7 @@
 name: Vincent Lu
 preferredName: Ting
 fullName: Vincent Lu
-role: IT Project Manager
+role: Technical Project Manager
 tagline: Utrecht
 headline: I help teams put new systems and data tools to work.
 heroIntro: I work with the people who use the tools and the teams who build
@@ -13,7 +13,7 @@ github: https://github.com/vincentluting
 deepDive: https://deepdive-pearl.vercel.app/en/quickdive
 portrait: /src/assets/uploads/portrait.webp
 url: https://vincentluting.github.io
-description: Vincent Lu is an IT project manager in Utrecht. On this site are case
+description: Vincent Lu is a technical project manager in Utrecht. On this site are case
   studies from Tencent, Philips and Amazon, the career assessment tool Deep
   Dive, and notes on AI and work.
 languages:
