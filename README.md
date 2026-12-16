@@ -1,6 +1,6 @@
 # vincentluting.github.io
 
-Personal site of Vincent Lu, a project manager in Utrecht focused on digital delivery and adoption. It brings together selected work, the Deep Dive thesis project, and writing about AI, work and life between China and the Netherlands.
+Personal site of Vincent Lu, a technical project manager in Utrecht focused on IT, data and AI projects. It brings together selected work, the Deep Dive thesis project, and writing about AI, work and life between China and the Netherlands.
 Live at **https://vincentluting.github.io**.
 
 Built with [Astro 7](https://astro.build), Tailwind CSS 4 and self-hosted fonts (Newsreader +
