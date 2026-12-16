@@ -15,7 +15,6 @@ export const SiteSchema = z.object({
   email: str,
   linkedin: z.url(),
   github: z.url().optional().or(z.literal('').transform(() => undefined)),
-  deepDive: z.url(),
   cvPath: z.string().default(''),
   portrait: str,
   url: z.url(),
