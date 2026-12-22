@@ -36,6 +36,10 @@ const defaultImage = image === '/og-default.png';
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+{/* Allows the page transitions (their look is in global.css). It stands here
+    because Chrome drops a transition when the new page is first styled without
+    this rule, which happens now and then if it arrives with the stylesheet. */}
+<style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <meta name="theme-color" content="#f6f2ea" />
 <link rel="preload" as="font" type="font/woff2" href={newsreaderUrl} crossorigin />
 <link rel="preload" as="font" type="font/woff2" href={plexMonoUrl} crossorigin />

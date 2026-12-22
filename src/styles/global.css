@@ -100,7 +100,6 @@ html[data-motion="off"] { scroll-behavior: auto; }
 /* ---------- Base ---------- */
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
@@ -150,8 +149,10 @@ html[data-motion="off"] { scroll-behavior: auto; }
     outline-offset: 3px;
     border-radius: 2px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+  /* Smooth only from the visitor's first tap or key on (motion.ts). A page that
+     opens at a #place must jump there at once, or it stops halfway. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-smooth] { scroll-behavior: smooth; }
   }
 }
 
@@ -322,10 +323,8 @@ html[data-motion="off"] .animate-ping { animation: none; }
 .site-header.is-scrolled {
   box-shadow: 0 12px 28px -26px color-mix(in oklab, var(--ink) 45%, transparent);
 }
-/* Paper page transitions (Chromium and Safari; Firefox loads normally). */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
+/* Paper page transitions (Chromium and Safari; Firefox loads normally). The
+   rule that allows them, @view-transition, is in BaseHead.astro. */
 html[data-motion="off"]::view-transition-old(root),
 html[data-motion="off"]::view-transition-new(root) {
   animation: none;

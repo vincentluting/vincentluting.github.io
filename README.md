@@ -14,7 +14,7 @@ fetched afterwards, and only while motion is on:
 | Ink drifting through water behind the hero: three drops when the page opens, then the water comes to rest and answers the cursor and clicks (WebGL, desktop only; skipped on low-power devices, and it sleeps when off-screen or idle) | Home | `src/scripts/fluid-ink.ts`, adapted from [astro-sumi](https://github.com/kpab/astro-sumi) (MIT, © 2026 kpab) |
 | A painting hidden under the paper (Huang Gongwang, public domain) that the cursor uncovers like a wet brush. The hero shows one glimpse of it by itself, so people know it is there. It opens in the hero and in the margins beside the content, never under text | Home | `src/components/ink/PageInk.astro`, `src/scripts/fluid-ink.ts` (mode `page`) |
 | Ink-bleed title reveal, signature, seal stamp, scroll reveal | All pages | `src/scripts/motion.ts`, `src/styles/global.css` |
-| Page transitions: the new page spreads out like ink on wet paper | All pages | CSS `@view-transition` (Chrome, Edge, Safari) |
+| Page transitions: the new page spreads out like ink on wet paper | All pages | `@view-transition` in `src/components/BaseHead.astro`, the look in `src/styles/global.css` (Chrome, Edge, Safari) |
 | Headings revealed line by line, cards dropped onto the page, background parallax behind the hero, signature written as you scroll | All pages | `src/scripts/cinema.ts` ([GSAP](https://gsap.com) SplitText + ScrollTrigger) |
 | Magnetic buttons and cards that tip towards the pointer (mouse only, not on reading pages) | Home, About, Stories | `src/scripts/pointer.ts` |
 | Reading progress thread down the right edge | Stories, posts | `src/styles/global.css` (CSS only) |

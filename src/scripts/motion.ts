@@ -114,6 +114,13 @@ toggles.forEach((btn) =>
   }),
 );
 
+// ---- links to a #place ----------------------------------------------------------
+// Smooth only from the visitor's first tap or key on. While a page opens, GSAP
+// measures it and puts the scroll position back, which would stop a smooth
+// scroll halfway, so a link to a place on another page jumps there at once.
+for (const type of ['pointerdown', 'keydown'])
+  window.addEventListener(type, () => (root.dataset.smooth = ''), { once: true, capture: true, passive: true });
+
 // ---- the cinematic layer (GSAP line reveals, scroll scenes, pointer effects) ---
 // Loaded only while motion is on. If it cannot load, the cards it would have
 // placed are simply shown.
