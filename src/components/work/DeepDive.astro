@@ -6,27 +6,26 @@
  */
 import { Image } from 'astro:assets';
 import report from '../../assets/uploads/deep-dive-report.webp';
-import { site } from '../../data';
 ---
 
-<article id="deep-dive" class="grid scroll-mt-20 gap-6 py-5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8">
+<article id="deep-dive" class="grid scroll-mt-24 gap-x-8 gap-y-6 py-7 md:grid-cols-[9.5rem_minmax(0,1fr)] lg:grid-cols-[9.5rem_minmax(0,5fr)_minmax(0,5fr)]">
+  <p class="font-mono text-meta text-muted md:pt-[0.6rem]">MBA thesis project</p>
   <div>
-    <p class="font-mono text-meta text-muted">MBA thesis project</p>
-    <h3 class="mt-1 text-lead font-medium">Deep Dive</h3>
-    <p class="mt-2">A career exploration tool for people thinking about their next move.</p>
+    <h3 class="text-title font-normal">Deep Dive</h3>
+    <p class="mt-3">A career exploration tool for people thinking about their next move.</p>
     <p class="mt-2 text-muted">I designed the assessment and the experience, then built and tested the product with AI-assisted development.</p>
     <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
       <a href="https://github.com/vincentluting/DeepDive#readme" target="_blank" rel="noopener noreferrer" class="py-2 font-mono text-label ink-link">Project and research</a>
     </div>
   </div>
-  <figure>
+  <figure class="md:col-start-2 lg:col-start-3">
     <Image
       src={report}
       alt="Example Deep Dive report showing suggested career directions and why they may fit."
       widths={[384, 640, 960]}
       sizes="(min-width: 64rem) 390px, (min-width: 48rem) 55vw, 90vw"
-      class="dim-in-dark h-auto w-full rounded border border-line"
+      class="dim-in-dark h-auto w-full rounded-sm border border-line shadow-[0_30px_50px_-36px_rgb(0_0_0/0.5)]"
     />
-    <figcaption class="mt-2 font-mono text-meta text-muted">Example career report</figcaption>
+    <figcaption class="mt-3 font-mono text-meta text-muted">Example career report</figcaption>
   </figure>
 </article>

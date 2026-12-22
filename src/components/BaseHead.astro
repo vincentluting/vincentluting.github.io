@@ -36,7 +36,7 @@ const defaultImage = image === '/og-default.png';
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#f5f0e6" />
+<meta name="theme-color" content="#f6f2ea" />
 <link rel="preload" as="font" type="font/woff2" href={newsreaderUrl} crossorigin />
 <link rel="preload" as="font" type="font/woff2" href={plexMonoUrl} crossorigin />
 <script is:inline>
@@ -50,7 +50,7 @@ const defaultImage = image === '/og-default.png';
     // The browser's own bar takes the colour of the paper, also after the
     // visitor picked a theme that differs from the OS (see ThemeToggle).
     var bar = document.querySelector('meta[name="theme-color"]');
-    if (bar) bar.content = dark ? '#16140f' : '#f5f0e6';
+    if (bar) bar.content = dark ? '#131210' : '#f6f2ea';
     // Motion: the visitor's own choice wins, then the OS reduced-motion setting.
     var motion = null;
     try { motion = localStorage.getItem('motion'); } catch (e) {}

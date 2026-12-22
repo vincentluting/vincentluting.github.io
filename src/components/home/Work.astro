@@ -11,12 +11,13 @@ const stories = (await getStories()).slice(0, 3);
 
 {stories.length > 0 && (
   <GridSection id="work" eyebrow="Work" title="Selected work">
-    <ol class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
+    <ol class="divide-y divide-line border-y border-line lg:-mt-7 lg:border-t-0">
       {stories.map((story) => (
         <li>
           <ListRow
             href={`/stories/${story.id}/`}
-            meta={`${story.data.company} · ${story.data.period}`}
+            meta={story.data.company}
+            submeta={story.data.period}
             title={story.data.title}
             outcome={story.data.highlights?.outcome}
             transitionName={storyTransition(story.id)}
@@ -26,14 +27,14 @@ const stories = (await getStories()).slice(0, 3);
     </ol>
     {about.made.length > 0 && (
       <>
-        <h3 class="eyebrow mt-10 mb-3">Things I made</h3>
+        <h3 class="eyebrow mt-16 mb-5">Things I made</h3>
         <ul class="divide-y divide-line border-y border-line">
           {about.made.map((m) => (
-            <li><ListRow href={m.href} title={m.name} description={m.what} size="lead" headingLevel={4} /></li>
+            <li><ListRow href={m.href} title={m.name} description={m.what} headingLevel={4} indent /></li>
           ))}
         </ul>
       </>
     )}
-    <MoreLink href="/stories/" class="mt-6">All work</MoreLink>
+    <MoreLink href="/stories/" class="mt-8">All work</MoreLink>
   </GridSection>
 )}

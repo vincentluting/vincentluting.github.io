@@ -12,7 +12,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft && !data.a
 
 {posts.length > 0 && (
   <GridSection id="blog" eyebrow="Blog" title="Notes on AI, work and moving countries" rule>
-    <ol class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
+    <ol class="divide-y divide-line border-y border-line lg:-mt-7 lg:border-t-0">
       {posts.map((post) => (
         <li>
           <ListRow href={`/posts/${post.id}/`} title={post.data.title} description={post.data.description}>
@@ -21,6 +21,6 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft && !data.a
         </li>
       ))}
     </ol>
-    <MoreLink href="/posts/" class="mt-6">All posts</MoreLink>
+    <MoreLink href="/posts/" class="mt-8">All posts</MoreLink>
   </GridSection>
 )}

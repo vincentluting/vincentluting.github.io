@@ -11,40 +11,45 @@ const portrait = resolveImage(site.portrait);
 ---
 
 <InkWash class="border-b border-line">
-  <section class="container-page py-10 sm:py-14 lg:py-20" data-hero>
-    <!-- The same 12 columns as the page grid: text in eight, the portrait in four. -->
-    <div class="grid items-center gap-8 sm:grid-cols-12 sm:gap-x-6 md:gap-x-8 lg:gap-x-12">
+  <section class="container-page" data-hero>
+    <!-- The same 12 columns as the page grid: text in eight, the portrait in
+         four. On wide screens the band fills the first screen and both sit on
+         its bottom edge, so the greeting has the whole sheet above it. -->
+    <div class="grid gap-y-12 py-12 sm:grid-cols-12 sm:items-end sm:gap-x-8 sm:py-16 lg:min-h-[min(48rem,calc(100svh-4.5rem))] lg:gap-x-14 lg:pt-24 lg:pb-20">
       <div class="sm:col-span-8">
-        <p class="eyebrow mb-5">{site.role} <span aria-hidden="true">·</span> {site.tagline}</p>
-        <h1 class="text-h1 font-medium lg:text-display">
-          Hi, I’m <em class="font-normal text-accent">{site.preferredName}</em>.
+        <p class="eyebrow mb-6 flex items-center gap-3 lg:mb-8">
+          <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <span>{site.role} <span aria-hidden="true">·</span> {site.tagline}</span>
+        </p>
+        <h1 class="text-display font-normal">
+          Hi, I’m <em class="text-accent">{site.preferredName}</em>.
         </h1>
-        <p class="mt-4 max-w-2xl text-title font-medium md:mt-6 md:text-h2">{site.headline}</p>
-        {site.heroIntro && <p class="mt-4 max-w-xl text-muted md:text-lead">{site.heroIntro}</p>}
+        <p class="mt-6 max-w-[24ch] text-h3 font-normal md:mt-8">{site.headline}</p>
+        {site.heroIntro && <p class="mt-5 max-w-[30rem] text-muted">{site.heroIntro}</p>}
 
-        <div class="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
+        <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 md:mt-10">
           <Button href="#work">
             Explore my work
             <Arrow class="transition-transform duration-300 group-hover:translate-x-0.5" />
           </Button>
-          <Button href="#contact" variant="secondary">Get in touch</Button>
+          <a href="#contact" class="ink-link py-2 font-mono text-label tracking-[0.04em]">Get in touch</a>
         </div>
       </div>
 
-      <div class="px-3 sm:col-span-4 sm:px-0">
-        <figure class="relative w-full max-w-44 rotate-[1.2deg] sm:ml-auto sm:max-w-[22rem]" data-hero-sheet>
-          <div class="deckle bg-(--photo-paper) p-2 sm:p-3">
+      <div class="sm:col-span-4">
+        <figure class="relative w-[62%] max-w-[15rem] rotate-[1.2deg] sm:ml-auto sm:w-full sm:max-w-[21rem]" data-hero-sheet>
+          <div class="photo-print">
             <Image
               src={portrait}
               alt={site.fullName}
-              widths={[192, 352, 512, 704]}
-              sizes="(min-width: 64rem) 330px, (min-width: 40rem) 30vw, 176px"
+              widths={[240, 352, 512, 704]}
+              sizes="(min-width: 64rem) 336px, (min-width: 40rem) 30vw, 240px"
               loading="eager"
               fetchpriority="high"
-              class="deckle aspect-square w-full bg-line object-cover object-[center_30%] sm:aspect-[4/5] sm:object-top"
+              class="aspect-[4/5] w-full bg-line object-cover object-top"
             />
           </div>
-          <Seal size={48} class="absolute -right-2 -bottom-2 -rotate-4 sm:right-auto sm:-bottom-3 sm:-left-3" />
+          <Seal size={46} class="absolute -bottom-3 -left-3 -rotate-4" />
         </figure>
       </div>
     </div>

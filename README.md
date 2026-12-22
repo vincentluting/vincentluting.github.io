@@ -4,8 +4,8 @@ Personal site of Vincent Lu, a technical project manager in Utrecht focused on I
 Live at **https://vincentluting.github.io**.
 
 Built with [Astro 7](https://astro.build), Tailwind CSS 4 and self-hosted fonts (Newsreader +
-IBM Plex Mono). The design is "ink on handmade paper": a static paper grain, deckled photo edges,
-a vermilion VL seal, and motion that feels like ink and paper. There is no client-side framework.
+IBM Plex Mono). The design is "ink on paper", kept quiet: a fine paper grain, large serif type
+with a lot of room around it, a vermilion VL seal, and motion that feels like ink and paper. There is no client-side framework.
 About 7 KB of JavaScript (gzipped) runs on first load; a further cinematic layer (GSAP) is
 fetched afterwards, and only while motion is on:
 
@@ -13,7 +13,7 @@ fetched afterwards, and only while motion is on:
 |---|---|---|
 | Ink drifting through water behind the hero (WebGL, desktop only; skipped on low-power devices, and it sleeps when off-screen or idle) | Home | `src/scripts/fluid-ink.ts`, adapted from [astro-sumi](https://github.com/kpab/astro-sumi) (MIT, © 2026 kpab) |
 | A painting hidden under the paper (Huang Gongwang, public domain) that the cursor uncovers like a wet brush. It opens in the hero and in the margins beside the content, never under the text below the hero | Home | `src/components/ink/PageInk.astro`, `src/scripts/fluid-ink.ts` (mode `page`) |
-| Ink-bleed title reveal, brush strokes under page titles, signature, seal stamp, scroll reveal | All pages | `src/scripts/motion.ts`, `src/styles/global.css` |
+| Ink-bleed title reveal, signature, seal stamp, scroll reveal | All pages | `src/scripts/motion.ts`, `src/styles/global.css` |
 | Page transitions: the new page spreads out like ink on wet paper | All pages | CSS `@view-transition` (Chrome, Edge, Safari) |
 | Headings revealed line by line, cards dropped onto the page, background parallax behind the hero, signature written as you scroll | All pages | `src/scripts/cinema.ts` ([GSAP](https://gsap.com) SplitText + ScrollTrigger) |
 | Magnetic buttons and cards that tip towards the pointer (mouse only, not on reading pages) | Home, About, Stories | `src/scripts/pointer.ts` |
@@ -52,19 +52,28 @@ a page or a section.
   stacks on top. Use `GridSection` for home sections and page groups and
   `PageHeader` for page tops; the footer and the case study and post pages use
   the same `page-grid` utility. The home hero uses the same 12 columns (text 8,
-  portrait 4).
+  portrait 4) and fills the first screen on wide displays.
 - **One type scale.** Sizes come only from the tokens in
-  `src/styles/global.css`: `text-meta` (12), `text-label` (13), `text-body`
-  (18), `text-lead` (20), `text-title` (24), `text-h3` (30), `text-h2` (36),
-  `text-h1` (48), `text-display` (72). IBM Plex Mono is for labels and meta,
-  Newsreader for everything else.
+  `src/styles/global.css`. Two fixed mono sizes: `text-meta` (12) and
+  `text-label` (13). Body is `text-body` (18). The serif sizes grow with the
+  window: `text-lead` (20–22), `text-title` (22–28, list rows), `text-h3`
+  (26–34), `text-h2` (32–52, section and article titles), `text-h1` (40–76,
+  page titles) and `text-display` (52–124, the greeting). Headings are set in
+  the regular weight; size does the work, not boldness. IBM Plex Mono is for
+  labels and meta, Newsreader for everything else.
+- **Quiet paper.** The page is a fine, even grain and nothing else. Photos are
+  clean prints on a narrow mat (`photo-print`), not torn sheets, and page
+  titles carry no decoration. The ink lives in three places only: the hero,
+  the seal and the signature.
 - **Lines.** Dividers between sections are as wide as the content. Only the
   page frame (the bottom of the hero band, the top of the footer) runs edge to
   edge.
 - **Lists, not cards, for text.** Every list row is `ListRow`: a meta line,
-  the title, an optional description, and an arrow on the title's line (→ on
-  this site, ↗ to another site). A list that opens a section gets
-  `lg:-mt-5 lg:border-t-0`, so its first line starts level with the label on
+  the title, an optional description, and an arrow in a ring on the title's
+  line (→ on this site, ↗ to another site). From 48rem up the meta line stands
+  in its own narrow column left of the title; a row without meta takes
+  `indent` to stay aligned with the rows above it. A list that opens a section gets
+  `lg:-mt-7 lg:border-t-0`, so its first line starts level with the label on
   the left. The link that leads on from a list or paragraph ("All work") is
   `MoreLink`.
 - **Arrows are `Arrow`, never typed.** Neither font has → or ↗, so as text
@@ -73,8 +82,7 @@ a page or a section.
   and page (Work, About, Blog, Contact). A teaser on the home page and the page
   it leads to share the same heading. Work items are called case studies. The
   home page follows the order of the navigation.
-- **Ink.** The brush stroke marks page titles only, never section headings.
-  Vermilion means "you can click this" or "this is me" (the name, the seal,
+- **Ink.** Vermilion means "you can click this" or "this is me" (the name, the seal,
   the signature); labels that are not links are grey.
 - **Reading.** Long text (`.prose`) keeps about 70 characters a line (38rem).
 

@@ -14,7 +14,7 @@ const { id, class: className = '', rule = false } = Astro.props;
 ---
 
 <section id={id} class:list={['container-page', id && 'scroll-mt-16', className]}>
-  <div class:list={['py-12 md:py-16', rule && 'border-t border-line']}>
+  <div class:list={['py-14 md:py-20 lg:py-28', rule && 'border-t border-line']}>
     <slot />
   </div>
 </section>

@@ -18,16 +18,17 @@ const made = about.made.filter((m) => !isDeepDive(m.href));
 ---
 
 <BaseLayout title="Selected work" description={description}>
-  <PageHeader eyebrow="Work" title="Selected work" lead={description} brush={1} />
+  <PageHeader eyebrow="Work" title="Selected work" lead={description} />
 
   {stories.length > 0 && (
     <GridSection title="Case studies" size="group" rule>
-      <ol class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
+      <ol class="divide-y divide-line border-y border-line lg:-mt-7 lg:border-t-0">
         {stories.map((story) => (
           <li>
             <ListRow
               href={`/stories/${story.id}/`}
-              meta={`${story.data.company} · ${story.data.period}`}
+              meta={story.data.company}
+              submeta={story.data.period}
               title={story.data.title}
               description={story.data.summary}
               outcome={story.data.highlights?.outcome}
@@ -41,10 +42,10 @@ const made = about.made.filter((m) => !isDeepDive(m.href));
 
   {(showDeepDive || made.length > 0) && (
     <GridSection id="made" title="Things I made" size="group" rule>
-      <ul class="divide-y divide-line border-y border-line lg:-mt-5 lg:border-t-0">
+      <ul class="divide-y divide-line border-y border-line lg:-mt-7 lg:border-t-0">
         {showDeepDive && <li><DeepDive /></li>}
         {made.map((m) => (
-          <li><ListRow href={m.href} title={m.name} description={m.what} size="lead" /></li>
+          <li><ListRow href={m.href} title={m.name} description={m.what} indent /></li>
         ))}
       </ul>
     </GridSection>

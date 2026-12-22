@@ -5,27 +5,33 @@
  * title, an optional description, and an arrow that says where the link goes
  * (→ stays on this site, ↗ opens another site).
  *
- * The arrow sits on the title's line, not in the middle of the row, and the
- * wash that spreads under the row on hover reaches a little past the text on
- * both sides (the negative margin), so the text never touches its edge.
+ * From 48rem up the meta stands in its own narrow column to the left of the
+ * title, like the date column of an index; below that it sits above the
+ * title. The arrow sits in a ring on the title's line, and the wash that
+ * spreads under the row on hover reaches a little past the text on both sides
+ * (the negative margin), so the text never touches its edge.
  */
 import Arrow from './Arrow.astro';
 
 interface Props {
   href: string;
   title: string;
-  /** Small mono line above the title. Pass a `meta` slot instead for markup such as a date. */
+  /** Small mono line. Pass a `meta` slot instead for markup such as a date. */
   meta?: string;
+  /** A second meta line, e.g. the years under the company. */
+  submeta?: string;
   description?: string;
   /** The outcome of a case study, in ink under the description. */
   outcome?: string;
-  /** "title" (24px) for case studies and posts, "lead" (20px) for smaller items. */
+  /** "title" for case studies and posts, "lead" for smaller items. */
   size?: 'title' | 'lead';
   headingLevel?: 2 | 3 | 4;
+  /** Keep the meta column although this row has no meta, so its title lines up with the rows above. */
+  indent?: boolean;
   /** view-transition-name, so a case study title can grow into its page title. */
   transitionName?: string;
 }
-const { href, title, meta, description, outcome, size = 'title', headingLevel = 3, transitionName } = Astro.props;
+const { href, title, meta, submeta, description, outcome, size = 'title', headingLevel = 3, indent = false, transitionName } = Astro.props;
 const H = (`h${headingLevel}`) as 'h2' | 'h3' | 'h4';
 const external = /^https?:\/\//.test(href);
 const hasMeta = Boolean(meta) || Astro.slots.has('meta');
@@ -36,23 +42,32 @@ const hasMeta = Boolean(meta) || Astro.slots.has('meta');
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
   data-ink-spread
-  class="group -mx-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 rounded-sm px-3 py-5 sm:-mx-4 sm:gap-x-6 sm:px-4"
+  class:list={[
+    'list-row group -mx-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 rounded-sm px-4 py-6 sm:gap-x-8 lg:py-7',
+    (hasMeta || indent) && 'md:grid-cols-[9.5rem_minmax(0,1fr)_auto]',
+  ]}
 >
-  {hasMeta && <span class="col-start-1 mb-1 block font-mono text-meta text-muted"><slot name="meta">{meta}</slot></span>}
-  <H
-    class:list={[
-      'col-start-1 font-medium transition-colors duration-300 group-hover:text-accent',
-      size === 'title' ? 'text-lead md:text-title' : 'text-lead',
-    ]}
-    style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
-  >
-    {title}
-    {external && <span class="sr-only"> (opens another site)</span>}
-  </H>
-  <Arrow
-    external={external}
-    class="col-start-2 self-center text-lead text-accent transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
-  />
-  {description && <span class="col-start-1 mt-1.5 block text-muted">{description}</span>}
-  {outcome && <span class="col-start-1 mt-1.5 block">{outcome}</span>}
+  {hasMeta && (
+    <span class="col-span-2 mb-2 block font-mono text-meta text-muted md:col-span-1 md:mb-0 md:pt-[0.6rem]">
+      <slot name="meta">{meta}</slot>
+      {submeta && <><span class="md:hidden" aria-hidden="true"> · </span><span class="md:block">{submeta}</span></>}
+    </span>
+  )}
+  <span class:list={['block min-w-0', indent && !hasMeta && 'md:col-start-2']}>
+    <H
+      class:list={[
+        'font-normal transition-colors duration-300 group-hover:text-accent',
+        size === 'title' ? 'text-title' : 'text-lead',
+      ]}
+      style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
+    >
+      {title}
+      {external && <span class="sr-only"> (opens another site)</span>}
+    </H>
+    {description && <span class="mt-2 block max-w-[34rem] text-muted">{description}</span>}
+    {outcome && <span class:list={['mt-2 block max-w-[34rem]', !description && 'text-muted']}>{outcome}</span>}
+  </span>
+  <span class="row-arrow mt-0.5 grid size-9 place-items-center self-start rounded-full border border-line text-ink transition-[background-color,border-color,color] duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-paper sm:size-10" aria-hidden="true">
+    <Arrow external={external} class="text-[0.95rem] transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5" />
+  </span>
 </a>

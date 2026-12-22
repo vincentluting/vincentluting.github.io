@@ -11,10 +11,10 @@ const { href, variant = 'primary', external = false, download = false, class: cl
 const magnetic = variant !== 'ghost';
 
 const base =
-  'group inline-flex items-center gap-2 rounded-full font-mono text-label tracking-wide transition-[color,background-color,border-color,rotate,translate,scale,box-shadow] duration-300 ease-out-soft active:scale-[0.97] active:duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
+  'group inline-flex items-center gap-2 rounded-full font-mono text-label leading-none tracking-[0.04em] transition-[color,background-color,border-color,rotate,translate,scale,box-shadow] duration-300 ease-out-soft active:scale-[0.97] active:duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 const variants = {
-  primary: 'px-5 py-2.5 bg-ink text-paper hover:bg-accent hover:text-paper hover:-rotate-1 shadow-sm',
-  secondary: 'px-5 py-2.5 border border-ink/25 bg-paper/60 text-ink hover:border-ink hover:bg-paper',
+  primary: 'px-6 py-3.5 bg-ink text-paper hover:bg-accent hover:text-paper',
+  secondary: 'px-6 py-3.5 border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper',
   ghost: 'px-1 py-2.5 text-ink underline decoration-accent/60 decoration-[1.5px] underline-offset-4 hover:text-accent',
 };
 ---

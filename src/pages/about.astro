@@ -1,10 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import Arrow from '../components/Arrow.astro';
-import Brush from '../components/ink/Brush.astro';
 import Signature from '../components/ink/Signature.astro';
 import Seal from '../components/ink/Seal.astro';
 import JsonLd from '../components/JsonLd.astro';
@@ -27,24 +25,23 @@ const portrait = resolveImage(site.portrait);
       mainEntity: { '@id': `${site.url}/#person` },
     }}
   />
-  <Section>
+  <section class="container-page pt-14 pb-16 md:pt-20 md:pb-24 lg:pt-28 lg:pb-32">
     <!-- Wide screens: eyebrow, portrait and facts in the left four columns,
          the title and the story in the right eight. Phones: the story first. -->
     <div class="page-grid">
-      <p class="eyebrow lg:col-span-4 lg:pt-[1.3rem]">About</p>
+      <p class="eyebrow lg:col-span-4 lg:pt-[0.9rem]">About</p>
       <div class="min-w-0 lg:col-span-8">
-        <h1 class="text-h2 font-medium md:text-h1" data-ink-title>From Leiden to here</h1>
-        <Brush variant={0} />
+        <h1 class="text-h1 font-normal" data-ink-title>From Leiden to here</h1>
       </div>
 
       <div class="min-w-0 lg:col-span-8 lg:col-start-5 lg:row-start-2">
-        <div class="mt-4 max-w-[38rem] space-y-6 leading-[1.7] md:text-lead">
+        <div class="mt-6 max-w-[38rem] space-y-6 text-lead leading-[1.65] lg:mt-10">
           {about.intro.map((p, i) => (
             <p data-reveal style={`--d: ${i * 60}ms`} class:list={[i === 0 && 'first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-[3.6em] first-letter:leading-[0.85] first-letter:text-accent']}>{p}</p>
           ))}
         </div>
-        <Signature class="mt-8 h-20 w-auto max-w-full md:h-24" />
-        <div class="mt-8">
+        <Signature class="mt-10 h-20 w-auto max-w-full md:h-24" />
+        <div class="mt-10">
           <Button href="/stories/">
             See my work
             <Arrow class="transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -52,23 +49,23 @@ const portrait = resolveImage(site.portrait);
         </div>
       </div>
 
-      <aside class="mt-10 min-w-0 space-y-9 lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-4">
-        <figure class="relative mx-auto max-w-xs sm:-rotate-1 lg:mx-0" data-reveal style="--d: 100ms">
-          <div class="deckle bg-(--photo-paper) p-3 shadow-[0_18px_40px_-22px_rgb(0_0_0/0.45)]">
+      <aside class="mt-12 min-w-0 space-y-11 lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-10 lg:max-w-[17.5rem]">
+        <figure class="relative max-w-[17.5rem] -rotate-1" data-reveal style="--d: 100ms">
+          <div class="photo-print">
             <Image
               src={portrait}
               alt={site.fullName}
               widths={[256, 320, 512, 640]}
               sizes="(max-width: 23rem) calc(100vw - 3.5rem), 18.5rem"
               loading="eager"
-              class="deckle aspect-[4/5] w-full bg-line object-cover"
+              class="aspect-[4/5] w-full bg-line object-cover"
             />
           </div>
-          <Seal size={56} stamp class="absolute right-2 -bottom-4" />
+          <Seal size={46} stamp class="absolute -right-3 -bottom-3" />
         </figure>
         <div data-reveal style="--d: 160ms">
           <h2 class="eyebrow">Languages</h2>
-          <ul class="mt-3 divide-y divide-line border-y border-line">
+          <ul class="mt-4 divide-y divide-line border-y border-line">
             {site.languages.map((l) => (
               <li class="py-3">
                 <span class="block">{l.name}</span>
@@ -80,12 +77,12 @@ const portrait = resolveImage(site.portrait);
         {about.hobbies.length > 0 && (
           <div data-reveal style="--d: 200ms">
             <h2 class="eyebrow">Outside work</h2>
-            <ul class="mt-3 space-y-1.5">
+            <ul class="mt-4 divide-y divide-line border-y border-line [&>li]:py-2.5">
               {about.hobbies.map((h) => <li>{h}</li>)}
             </ul>
           </div>
         )}
       </aside>
     </div>
-  </Section>
+  </section>
 </BaseLayout>
