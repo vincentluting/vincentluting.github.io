@@ -11,23 +11,27 @@
  *     pigment pools at the edge of a wash the way it does when ink dries.
  *   • Paper. A paper texture (fibres, tooth, wicking) is rendered once; the
  *     ink granulates into its tooth and creeps a little along its fibres.
- *   • Gestures. Besides soft drops, the ambient flow paints tapered brush
- *     strokes, and now and then a small drop of vermilion. A click drops ink.
+ *   • A composed opening. A few soft drops bloom one after another in the open
+ *     sky above the greeting, then the water comes to rest. After that only
+ *     the visitor adds ink: a click drops some, every fourth one vermilion.
+ *   • Clean paper under the text. data-text names the greeting; behind it the
+ *     ink thins out to almost nothing, wherever the block stands.
  *   • The canvas is transparent, so the static mountains and the paper under
  *     it stay visible; only the ink is drawn.
  *   • A hidden painting. Moving the cursor works like a wet brush: its trail
  *     uncovers a painting that lies under the paper (Huang Gongwang, "Dwelling
  *     in the Fuchun Mountains", 1350, public domain), with a ragged, fibrous
  *     edge and a faint tide line of wash. The trail is carried by the water
- *     and closes again after a few seconds. Now and then the water uncovers a
- *     glimpse of it on its own. The dye's B channel holds this reveal.
+ *     and closes again after a few seconds. During the opening the water
+ *     uncovers one glimpse of it on its own, in the sky above the greeting.
+ *     The dye's B channel holds this reveal.
  *   • On the page layer (data-mode="page") the painting opens across the
  *     hero band and in the margins beside the content, never under the
  *     reading text further down (data-band names the hero).
  *
  * It follows the site's motion toggle (html[data-motion]) and the OS
  * reduced-motion setting, and does not start on small screens or without
- * WebGL2; the static ink wash underneath is shown instead.
+ * WebGL2; the static mountains underneath are the whole picture then.
  */
 
 const VERTEX = `attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*.5+.5;gl_Position=vec4(aPos,0.,1.);}`;
@@ -47,7 +51,7 @@ const FRAGMENT = {
   /* Rendered once per canvas size: R = long fibres, G = fine tooth, BA = wicking offset. */
   paper: `precision highp float;varying vec2 vUv;uniform float uAspect;${NOISE}void main(){vec2 p=vUv*vec2(uAspect,1.);float fib=fbm(p*vec2(7.,80.));float tooth=fbm(p*240.);vec2 w=vec2(fbm(p*vec2(3.,26.)+3.),fbm(p*vec2(3.,26.)+11.))-.5;gl_FragColor=vec4(fib,tooth,w);}`,
   /* The painting. Output is premultiplied alpha: only ink is drawn. */
-  display: `precision highp float;varying vec2 vUv;uniform sampler2D uDye,uPaper,uPainting;uniform vec3 uInk,uWash,uRed,uSilk;uniform vec2 uTexel,uCrop;uniform float uDither,uFade,uOpacity,uAspect,uTime,uHasPainting,uPaintOpacity,uPan;uniform vec4 uKeep;uniform vec2 uEdge;
+  display: `precision highp float;varying vec2 vUv;uniform sampler2D uDye,uPaper,uPainting;uniform vec3 uInk,uWash,uRed,uSilk;uniform vec2 uTexel,uCrop;uniform float uDither,uOpacity,uAspect,uTime,uHasPainting,uPaintOpacity,uPan;uniform vec4 uKeep,uText;uniform vec2 uEdge;
 ${NOISE}
 void main(){
   vec4 pa=texture2D(uPaper,vUv);
@@ -65,12 +69,13 @@ void main(){
   float r=1.-exp(-d.g*gran*2.8);
   vec3 col=uRed*r+ink*a*(1.-r);
   float alpha=r+a*(1.-r);
-  // Keep the text column readable: ink behind the text shows as a faint
-  // wash, while the left margin and the space above and below it get full ink.
-  float jitter=(pa.r-.5)*.08;
-  float column=smoothstep(.07,.12,vUv.x+jitter)*(1.-smoothstep(uFade,uFade+.2,vUv.x+jitter))*step(.001,uFade);
-  column*=smoothstep(.06,.14,vUv.y+jitter)*(1.-smoothstep(.86,.93,vUv.y+jitter));
-  float keep=1.-column*.68;
+  // The greeting stands on clean paper: behind the text (uText: left, right,
+  // bottom, top) the ink thins out to almost nothing. The edge is wide and a
+  // little uneven, so it reads as drier paper and never as a box.
+  float jitter=(pa.b+pa.a)*.06;
+  float column=smoothstep(uText.x-.08,uText.x,vUv.x+jitter)*(1.-smoothstep(uText.y-.04,uText.y+.06,vUv.x+jitter));
+  column*=smoothstep(uText.z-.1,uText.z,vUv.y+jitter)*(1.-smoothstep(uText.w,uText.w+.12,vUv.y+jitter));
+  float keep=1.-column*.9;
   col*=keep*uOpacity;alpha*=keep*uOpacity;
 
   // The hidden painting, uncovered where the brush (dye B) has passed. The
@@ -89,13 +94,13 @@ void main(){
       // uPan slides a long handscroll sideways (0 = its right end, 1 = its left).
       float L=texture2D(uPainting,vec2(vUv.x*uCrop.x+uPan*(1.-uCrop.x),(vUv.y-.5)*uCrop.y+.5)).r;
       float pig=(1.-smoothstep(.3,.84,L))*open;
-      float silkA=open*.06;
+      float silkA=open*.035;
       vec3 pc=uSilk*silkA;float pa2=silkA;
       pc=uInk*pig*.94+pc*(1.-pig*.94);pa2=pig*.94+pa2*(1.-pig*.94);
       float rimA=rim*.3*gran;
       pc=uWash*rimA+pc*(1.-rimA);pa2=rimA+pa2*(1.-rimA);
       // Behind the text the painting stays a little softer, but never hidden.
-      float k=(1.-column*.45)*uPaintOpacity;
+      float k=(1.-column*.6)*uPaintOpacity;
       // Page layer: the painting may open across the hero band (above uKeep.z)
       // and in the margins outside the content column (uKeep.x to uKeep.y),
       // never under the reading text below the hero. The edges are soft and
@@ -167,25 +172,27 @@ function parseCssColor(value: string, fallback: Rgb): Rgb {
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 
 /**
- * Where ink may appear, in canvas uv (y up). The text sits on the left and
- * the portrait in the middle of the right half, so the painting lives in the
- * space around them: the left margin, under the text, the gap between text
- * and photo, the right margin, and above and below the photo.
+ * The opening, drop by drop. The greeting and the portrait stand on the
+ * bottom edge of the hero, so the ink has the open sky above them: `height`
+ * runs from 0, just above the text, to 1, the top edge. Composed rather than
+ * random, so every visit opens on a good picture; only the bloom differs.
  */
-const ZONES = [
-  { x: [0.01, 0.08], y: [0.1, 0.9], weight: 2 },
-  { x: [0.1, 0.42], y: [0.02, 0.09], weight: 1 },
-  { x: [0.47, 0.57], y: [0.22, 0.86], weight: 3 },
-  { x: [0.89, 0.99], y: [0.12, 0.9], weight: 3 },
-  { x: [0.6, 0.95], y: [0.87, 0.97], weight: 1 },
-  { x: [0.58, 0.92], y: [0.03, 0.13], weight: 1 },
+const OPENING = [
+  { x: 0.71, height: 0.4, amount: 0.6, at: 500 },
+  { x: 0.88, height: 0.55, amount: 0.3, at: 2900 },
+  { x: 0.61, height: 0.5, amount: 0.3, at: 5400 },
 ] as const;
-const TOTAL_WEIGHT = ZONES.reduce((n, z) => n + z.weight, 0);
-function spot(): [number, number] {
-  let pick = Math.random() * TOTAL_WEIGHT;
-  const zone = ZONES.find((z) => (pick -= z.weight) < 0) ?? ZONES[0];
-  return [random(zone.x[0], zone.x[1]), random(zone.y[0], zone.y[1])];
-}
+/** When the water uncovers a glimpse of the hidden painting, in ms. */
+const GLIMPSE_AT = 1500;
+/**
+ * Where it does so: along the wooded slope near the right end of the scroll.
+ * Both ends are measured from that end, in heights of the painting.
+ */
+const SLOPE = { from: 1.58, to: 1.02 } as const;
+/** The water may come to rest once the opening is over … */
+const OPENING_FOR = 6000;
+/** … and nothing has touched it for this long: every trail has closed by then. */
+const SETTLE = 5500;
 const SMALL_SCREEN = "(max-width: 1023px)";
 
 class FluidInk extends HTMLElement {
@@ -200,7 +207,7 @@ class FluidInk extends HTMLElement {
   /** Restarts the frame loop after it went to sleep (off-screen, hidden tab, idle). */
   private wake: () => void = () => {};
 
-  /** Weak laptops and data-saver mode keep the static wash instead. */
+  /** Weak laptops and data-saver mode keep the static picture. */
   private static lowPower(): boolean {
     const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
     return (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || Boolean(nav.connection?.saveData);
@@ -222,7 +229,7 @@ class FluidInk extends HTMLElement {
     this.cleanups.push(() => window.removeEventListener("motionchange", onMotion));
 
     // On phones the hero is one column of text, so the ink would sit right
-    // behind it; the static wash is enough there, and it saves battery.
+    // behind it; the mountains are enough there, and it saves battery.
     if (window.matchMedia(SMALL_SCREEN).matches || FluidInk.lowPower()) return;
 
     if (document.documentElement.dataset.motion === "off") {
@@ -262,7 +269,6 @@ class FluidInk extends HTMLElement {
     if (!gl) return;
 
     this.appendChild(canvas);
-    this.setAttribute("data-ink-active", "");
     gl.getExtension("EXT_color_buffer_float");
 
     // ---- palette -------------------------------------------------------
@@ -291,7 +297,13 @@ class FluidInk extends HTMLElement {
       opacity = Number(getComputedStyle(this).getPropertyValue("--ink-opacity")) || 1;
     };
     readPalette();
-    const themeObserver = new MutationObserver(readPalette);
+    // Ink that has settled keeps its last frame; paint it again in the new colours.
+    let repaint = false;
+    const themeObserver = new MutationObserver(() => {
+      readPalette();
+      repaint = true;
+      this.wake();
+    });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     this.observers.push(themeObserver);
 
@@ -455,10 +467,29 @@ class FluidInk extends HTMLElement {
 
     // ---- splats --------------------------------------------------------
     const strength = Number(this.dataset.strength ?? "1") || 1;
-    const autoFlow = this.dataset.auto !== "0";
-    // Where the text column ends, as a fraction of the width. Ink behind
-    // the text is kept to a faint wash so it stays easy to read.
-    const fadeLeft = Number(this.dataset.clear ?? "0.4");
+    // The block of text that stays on clean paper, in canvas uv (y up): left,
+    // right, bottom, top. Without one, a box far outside the canvas.
+    const text = this.dataset.text ? document.querySelector<HTMLElement>(this.dataset.text) : null;
+    const textBox = (): [number, number, number, number] => {
+      if (!text) return [9, 9, 9, 9];
+      const host = this.getBoundingClientRect();
+      const box = text.getBoundingClientRect();
+      const x = (value: number) => (value - host.left) / host.width;
+      const y = (value: number) => 1 - (value - host.top) / host.height;
+      return [x(box.left), x(box.right), y(box.bottom), y(box.top)];
+    };
+    /**
+     * How far the scroll is already unrolled at the top of the page, in heights
+     * of the painting. A narrow window shows less of it, so it starts a little
+     * further in: the slope then still crosses the sky above the greeting.
+     */
+    const unrolled = () => Math.max(0, SLOPE.to - 0.63 * aspect);
+    /** The open sky above the text, from just above it to the top edge. */
+    const sky = (): [number, number] => [Math.min(textBox()[3] + 0.08, 0.88), 0.97];
+    const skyAt = (height: number) => {
+      const [floor, top] = sky();
+      return floor + (top - floor) * height;
+    };
     // "page": a fixed layer behind the whole page that only holds the hidden
     // painting. It listens to the pointer everywhere, paints no ink of its
     // own, and slides the handscroll along as the page scrolls.
@@ -471,7 +502,12 @@ class FluidInk extends HTMLElement {
     const queue: Splat[] = [];
     // Splats scheduled for later, so a brush stroke is laid down over time.
     const pending: { at: number; splat: Splat }[] = [];
+    // Simulated time in ms. It only runs while frames are drawn and never
+    // jumps, so on a slow machine the opening unfolds slower instead of
+    // pouring more ink into water that has not moved on yet.
     let elapsed = 0;
+    /** When something last touched the water. */
+    let touched = 0;
 
     const splat = (s: Partial<Splat> & { x: number; y: number }, delay = 0) => {
       const full: Splat = { dx: 0, dy: 0, ink: 0, red: 0, reveal: 0, size: 1, ...s };
@@ -480,6 +516,7 @@ class FluidInk extends HTMLElement {
     };
 
     const applySplat = (s: Splat) => {
+      touched = elapsed;
       const program = programs.splat;
       program.use();
       gl.uniform1f(program.uniform("uAspect"), aspect);
@@ -502,77 +539,59 @@ class FluidInk extends HTMLElement {
       }
     };
 
-    /** A drop of ink landing in water: a dense core that blooms outwards. */
-    const drop = (x: number, y: number, amount: number, vermilion = false, delay = 0) => {
+    /**
+     * A drop of ink landing in water: a dense core that blooms outwards.
+     * `energy` is how hard it lands: a click pushes harder than the opening.
+     */
+    const drop = (x: number, y: number, amount: number, { vermilion = false, energy = 0.7, delay = 0 } = {}) => {
       // Vermilion is used sparingly and stays small, like a seal on a painting.
       const core = vermilion ? { red: amount * 0.7, ink: amount * 0.03 } : { ink: amount * 0.8 };
+      const push = vermilion ? energy * 0.4 : energy;
       splat({ x, y, size: vermilion ? 0.8 : 1.5, ...core }, delay);
-      const spokes = 6;
+      const spokes = 9;
+      // The push comes over a few frames: all at once, the water breaks up into noise.
+      const pushes = 3;
       const turn = random(0, Math.PI * 2);
       for (let i = 0; i < spokes; i++) {
         const a = turn + (i / spokes) * Math.PI * 2;
         // Uneven spokes, so the bloom is never a perfect circle.
-        const v = random(30, 110);
+        const v = (random(40, 150) * push) / pushes;
         const r = random(0.006, 0.016);
-        splat({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, dx: Math.cos(a) * v * (vermilion ? 0.4 : 1), dy: Math.sin(a) * v * (vermilion ? 0.4 : 1), size: random(0.5, 0.9), ...(vermilion ? {} : { ink: amount * random(0.03, 0.09) }) }, delay + 30);
+        const jet = { x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, dx: Math.cos(a) * v, dy: Math.sin(a) * v, size: random(0.28, 0.55) };
+        for (let k = 0; k < pushes; k++) {
+          splat(k || vermilion ? jet : { ...jet, ink: amount * random(0.03, 0.09) }, delay + 30 + k * 24);
+        }
       }
     };
 
     /**
-     * A tapered brush stroke: pressure rises, holds and lifts off, and the
-     * path bends a little, so it reads as a hand, not a line.
+     * The water uncovers a glimpse of the painting on its own, like a wide
+     * wet brush passing over the paper, so visitors see there is something
+     * under it. It does not stir the water: the opening stays where it is and
+     * dries from its edges, instead of being torn into shreds.
      */
-    const stroke = (x: number, y: number, angle: number, length: number, amount: number, delay = 0) => {
-      const steps = 26;
+    const glimpse = (x: number, y: number, angle: number, length: number, width: number) => {
+      const steps = 48;
+      // A splat opens the paper about 1.5 times as far as its own radius.
+      const size = Math.pow(width / 3, 2) / 0.0012;
       let a = angle;
-      const bend = random(-0.9, 0.9) / steps;
+      const bend = random(-0.2, 0.2) / steps;
       let px = x;
       let py = y;
       for (let i = 0; i < steps; i++) {
         const t = i / (steps - 1);
-        const pressure = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 0.7) * (1 - 0.45 * t);
-        a += bend;
-        const step = length / steps;
-        px += (Math.cos(a) * step) / aspect;
-        py += Math.sin(a) * step;
-        // Dry brush: the stroke breaks up a little towards the end.
-        const dry = t > 0.7 && Math.random() < (t - 0.7) * 1.6 ? 0.25 : 1;
-        splat(
-          { x: px, y: py, dx: Math.cos(a) * 170 * pressure, dy: Math.sin(a) * 170 * pressure, ink: amount * 0.5 * pressure * dry, size: 0.22 + pressure * 0.45 },
-          delay + i * 24,
-        );
-      }
-    };
-
-    /**
-     * The water uncovers a short glimpse of the painting on its own, like a
-     * brush passing over the paper, so visitors see there is something under it.
-     */
-    const glimpse = (x: number, y: number, angle: number, length: number, delay = 0) => {
-      const steps = 30;
-      let a = angle;
-      const bend = random(-0.6, 0.6) / steps;
-      let px = x;
-      let py = y;
-      for (let i = 0; i < steps; i++) {
-        const t = i / (steps - 1);
-        const pressure = Math.sin(Math.PI * Math.min(1, t * 1.1));
+        const pressure = Math.sin(Math.PI * Math.min(1, t * 1.05));
         a += bend;
         px += (Math.cos(a) * length) / steps / aspect;
         py += (Math.sin(a) * length) / steps;
-        splat({ x: px, y: py, dx: Math.cos(a) * 40, dy: Math.sin(a) * 40, reveal: 0.22 * pressure + 0.04, size: 2.4 + pressure * 2.2 }, delay + i * 30);
+        splat({ x: px, y: py, reveal: 0.2 * pressure + 0.02, size: size * (0.45 + 0.55 * pressure) }, i * 38);
       }
     };
 
-    // Opening composition: a long vertical stroke down the right margin,
-    // like the edge of a hanging scroll, a bloom in the gap beside the text,
-    // a lighter one below the photo, and one vermilion drop, like a seal.
     const opening = () => {
-      stroke(0.94, 0.92, -Math.PI / 2 - 0.08, 0.8, 1, 150);
-      stroke(0.045, 0.2, Math.PI / 2 + 0.06, 0.65, 0.85, 600);
-      drop(0.52, 0.62, 0.9, false, 900);
-      drop(0.74, 0.08, 0.5, false, 1400);
-      drop(0.9, 0.93, 0.6, true, 2000);
+      for (const { x, height, amount, at } of OPENING) {
+        drop(x + random(-0.02, 0.02), skyAt(height), amount, { energy: 0.32, delay: at });
+      }
     };
 
     // ---- input ---------------------------------------------------------
@@ -587,8 +606,6 @@ class FluidInk extends HTMLElement {
       };
       const onPointerMove = (event: PointerEvent) => {
         const { x, y } = toUv(event);
-        lastInput = performance.now();
-        this.wake();
         if (last) {
           const dx = (x - last.x) * 900;
           const dy = (y - last.y) * 900;
@@ -597,6 +614,7 @@ class FluidInk extends HTMLElement {
           if (speed > 0.01) splat({ x, y, dx, dy, ink: pageMode ? 0 : speed * 0.03, size: 0.7 });
         }
         last = { x, y };
+        this.wake();
         if (!paintingSrc) return;
 
         const rect = this.getBoundingClientRect();
@@ -629,10 +647,9 @@ class FluidInk extends HTMLElement {
         const target = event.target as Element | null;
         if (target?.closest("a, button, img, h1, p, dl")) return;
         const { x, y } = toUv(event);
-        lastInput = performance.now();
-        this.wake();
         clicks += 1;
-        drop(x, y, 0.9, clicks % 4 === 0);
+        drop(x, y, 0.9, { vermilion: clicks % 4 === 0 });
+        this.wake();
       };
       if (pageMode) {
         const ac = new AbortController();
@@ -658,10 +675,11 @@ class FluidInk extends HTMLElement {
 
     // ---- frame loop ----------------------------------------------------
     // The loop sleeps (no requestAnimationFrame at all) while the hero is
-    // off-screen, the tab is hidden, motion is off, or nobody has touched the
-    // ink for a while after the opening. The last frame stays on screen.
+    // off-screen, the tab is hidden, motion is off, or the water has come to
+    // rest after the opening. The last frame stays on screen, so it only
+    // stops once the painting has closed again: a trail frozen half open
+    // stood behind the greeting like a stain.
     let visible = true;
-    let lastInput = performance.now();
     const visibility = new IntersectionObserver((entries) => {
       visible = entries[0]?.isIntersecting ?? false;
       if (visible) this.wake();
@@ -673,8 +691,6 @@ class FluidInk extends HTMLElement {
     };
     document.addEventListener("visibilitychange", onVisibility);
     this.cleanups.push(() => document.removeEventListener("visibilitychange", onVisibility));
-    const IDLE_AFTER = 14000; // ms since the opening began
-    const IDLE_INPUT = 9000; // ms without pointer input
 
     const resize = (): boolean => {
       const rect = this.getBoundingClientRect();
@@ -693,12 +709,9 @@ class FluidInk extends HTMLElement {
       return true;
     };
 
-    let openingDone = false;
-    let nextDrop = 2600;
-    let nextStroke = 5200;
-    let nextGlimpse = 3200;
+    let opened = false;
+    let glimpsed = false;
     let lastFrame = performance.now();
-    let started = lastFrame;
 
     const frame = (now: number) => {
       this.frameHandle = 0;
@@ -706,14 +719,14 @@ class FluidInk extends HTMLElement {
       if (!compiled) {
         lastFrame = now;
         this.frameHandle = requestAnimationFrame(frame);
-        if (!programsReady()) return;
-        compiled = true;
-        started = now;
+        if (programsReady()) compiled = true;
         return;
       }
 
       if (this.paused || !visible || document.hidden) return;
-      if (now - started > IDLE_AFTER && now - lastInput > IDLE_INPUT) return;
+      const still = !queue.length && elapsed > OPENING_FOR && elapsed - touched > SETTLE;
+      if (still && !repaint) return;
+      repaint = false;
       this.frameHandle = requestAnimationFrame(frame);
       if (!resize()) {
         lastFrame = now;
@@ -722,41 +735,22 @@ class FluidInk extends HTMLElement {
 
       const dt = Math.min(0.033, (now - lastFrame) / 1000);
       lastFrame = now;
-      elapsed = now - started;
+      elapsed += dt * 1000;
 
-      if (!openingDone) {
-        openingDone = true;
-        if (autoFlow) opening();
+      if (!opened) {
+        opened = true;
+        if (!pageMode) opening();
       }
 
-      if (autoFlow) {
-        // Keep the painting on the right, around the portrait, so the text
-        // on the left stays easy to read.
-        if (elapsed > nextDrop) {
-          nextDrop = elapsed + random(2400, 4200);
-          const [x, y] = spot();
-          drop(x, y, random(0.4, 0.8), Math.random() < 0.08);
+      // Not before the painting has loaded, and only while the hero is there.
+      if (painting && !glimpsed && elapsed > GLIMPSE_AT) {
+        glimpsed = true;
+        if (window.scrollY < 80) {
+          const start = Math.max(0.02, 1 - (SLOPE.from - unrolled()) / aspect);
+          const end = 1 - (SLOPE.to - unrolled()) / aspect;
+          const [floor, top] = sky();
+          glimpse(start, skyAt(0.62), random(-0.12, -0.06), (end - start) * aspect, (top - floor) * 1.2);
         }
-        if (elapsed > nextStroke) {
-          nextStroke = elapsed + random(6500, 10000);
-          // Either a vertical stroke down the left margin or one of the
-          // gaps on the right, or a horizontal sweep under the photo.
-          if (Math.random() < 0.65) {
-            const side = Math.random();
-            const x = side < 0.34 ? random(0.02, 0.07) : side < 0.67 ? random(0.49, 0.55) : random(0.9, 0.97);
-            stroke(x, random(0.75, 0.9), -Math.PI / 2 + random(-0.15, 0.15), random(0.4, 0.65), random(0.7, 1));
-          } else {
-            stroke(random(0.58, 0.66), random(0.06, 0.12), random(-0.1, 0.12), random(0.5, 0.75), random(0.6, 0.9));
-          }
-        }
-      }
-
-      if (paintingSrc && elapsed > nextGlimpse) {
-        nextGlimpse = elapsed + random(7000, 11000);
-        // Away from the middle of the screen, where the text usually is.
-        const x = Math.random() < 0.5 ? random(0.04, 0.2) : random(0.8, 0.96);
-        const y = random(0.15, 0.85);
-        glimpse(x, y, random(-0.4, 0.4) + (x < 0.5 ? 0 : Math.PI), random(0.2, 0.32));
       }
 
       for (let i = pending.length - 1; i >= 0; i--) {
@@ -778,7 +772,7 @@ class FluidInk extends HTMLElement {
       gl.uniform1i(programs.vorticity.uniform("uVel"), velocity.read.attach(0));
       gl.uniform1i(programs.vorticity.uniform("uCurl"), curl.attach(1));
       gl.uniform1f(programs.vorticity.uniform("uDt"), dt);
-      gl.uniform1f(programs.vorticity.uniform("uEps"), 18);
+      gl.uniform1f(programs.vorticity.uniform("uEps"), 12);
       blit(velocity.write);
       velocity.swap();
 
@@ -832,7 +826,7 @@ class FluidInk extends HTMLElement {
       gl.uniform3f(programs.display.uniform("uWash"), wash[0], wash[1], wash[2]);
       gl.uniform3f(programs.display.uniform("uRed"), red[0], red[1], red[2]);
       gl.uniform1f(programs.display.uniform("uDither"), 1 / 255);
-      gl.uniform1f(programs.display.uniform("uFade"), fadeLeft);
+      gl.uniform4f(programs.display.uniform("uText"), ...textBox());
       gl.uniform1f(programs.display.uniform("uOpacity"), opacity);
       gl.uniform1f(programs.display.uniform("uAspect"), aspect);
       gl.uniform1f(programs.display.uniform("uTime"), now / 1000);
@@ -840,7 +834,9 @@ class FluidInk extends HTMLElement {
       gl.uniform1f(programs.display.uniform("uPaintOpacity"), paintOpacity);
       gl.uniform1f(programs.display.uniform("uHasPainting"), painting ? 1 : 0);
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      gl.uniform1f(programs.display.uniform("uPan"), pageMode && scrollable > 0 ? 1 - Math.min(1, window.scrollY / scrollable) : 0.5);
+      const read = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+      const rightEnd = 1 - unrolled() / Math.max(1, paintingAspect - aspect);
+      gl.uniform1f(programs.display.uniform("uPan"), pageMode ? rightEnd * (1 - read) : 0.5);
       // Cover the canvas with the painting, cropping whichever side is too long.
       gl.uniform2f(programs.display.uniform("uCrop"), Math.min(aspect / paintingAspect, 1), Math.min(paintingAspect / aspect, 1));
       if (band && bandEdge) {

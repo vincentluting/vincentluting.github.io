@@ -62,21 +62,23 @@ const layers = [
 </svg>
 
 <style>
+  /* Always in its own proportions: stretched to the width of a large screen,
+     the far peaks ran out of the box and were cut off flat. It stands on the
+     right and dissolves to the left, so it need not reach the other side. */
   .ink-mountains {
     position: absolute;
     right: 0;
     bottom: 0;
-    width: 100%;
     height: 78%;
+    aspect-ratio: 8 / 3;
+    max-width: none;
     pointer-events: none;
   }
-  /* In the one-column layout, keep the range's proportions and let it run
-     along the bottom, behind the photo, instead of stretching it. */
+  /* In the one-column layout it runs along the bottom, behind the photo. */
   @media (width < 64rem) {
     .ink-mountains {
       width: 200%;
       height: auto;
-      aspect-ratio: 8 / 3;
     }
   }
 </style>

@@ -2,8 +2,8 @@
 /**
  * A band of paper with an ink painting in it: static mountains in mist, and
  * live ink moving through water on top (WebGL, see src/scripts/fluid-ink.ts).
- * The static wash is what visitors see without WebGL2, on phones, with
- * motion off, and while the simulation starts up.
+ * Without WebGL2, on phones and with motion off, visitors see the mountains
+ * on clean paper; that is the picture the live ink is added to.
  */
 import InkMountains from './InkMountains.astro';
 interface Props {
@@ -13,9 +13,8 @@ const { class: className = '' } = Astro.props;
 ---
 
 <div class:list={['ink', className]}>
-  <div class="ink__fallback" aria-hidden="true"></div>
   <InkMountains />
-  <fluid-ink class="ink__sim" data-strength="0.85" data-auto="1" data-clear="0.5" aria-hidden="true"></fluid-ink>
+  <fluid-ink class="ink__sim" data-strength="0.85" data-text="[data-hero-text]" aria-hidden="true"></fluid-ink>
   <div class="ink__content">
     <slot />
   </div>
@@ -31,33 +30,11 @@ const { class: className = '' } = Astro.props;
     isolation: isolate;
     overflow: hidden;
   }
-  .ink__fallback {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background:
-      radial-gradient(34% 44% at 80% 34%, color-mix(in oklab, var(--ink-wash) 18%, transparent), transparent 72%),
-      radial-gradient(30% 34% at 64% 70%, color-mix(in oklab, var(--ink-pigment) 7%, transparent), transparent 72%);
-    transition: opacity 2s ease;
-  }
-  /* Once live ink is painting, the static wash gives way to it. */
-  .ink:has(fluid-ink[data-ink-active]) .ink__fallback {
-    opacity: 0;
-  }
   .ink__sim {
     position: absolute;
     inset: 0;
     z-index: 1;
     display: block;
-  }
-  /* The canvas is opaque, so lay the paper grain back over it. */
-  .ink__sim::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: var(--paper-fibres), var(--paper-grain);
-    background-size: 640px 640px, 220px 220px;
-    pointer-events: none;
   }
   :global(html[data-motion='off']) .ink__sim {
     display: none;

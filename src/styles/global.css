@@ -157,15 +157,12 @@ html[data-motion="off"] { scroll-behavior: auto; }
 
 :root {
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.26'/%3E%3C/svg%3E");
-  /* The long horizontal fibres read as banding on large screens, so the paper
-     keeps only its grain. (InkWash still layers this variable.) */
-  --paper-fibres: linear-gradient(transparent, transparent);
 }
 .dark {
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .86 0 0 0 0 .78 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.12'/%3E%3C/svg%3E");
 }
 
-/* ---------- Paper sheets and deckled edges ---------- */
+/* ---------- Paper sheets ---------- */
 @utility sheet {
   background-color: color-mix(in oklab, var(--surface) 70%, var(--paper));
   background-image: var(--paper-grain);
@@ -186,14 +183,6 @@ html[data-motion="off"] { scroll-behavior: auto; }
     0 38px 60px -34px color-mix(in oklab, #000 55%, transparent);
   & img { border-radius: 1px; }
 }
-/* Torn / deckled edge. The mask is an SVG with a displaced rectangle, so the
-   edge wobbles like handmade paper. Rendered once, never animated. */
-@utility deckle {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' seed='9'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3C/filter%3E%3Crect x='8' y='8' width='384' height='484' fill='%23000' filter='url(%23d)'/%3E%3C/svg%3E");
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-}
-
 /* ---------- Motion ----------
    Motion is on unless the visitor turned it off with the toggle, or the OS
    asks for reduced motion and they have not chosen otherwise. The inline
@@ -209,8 +198,7 @@ html[data-motion="off"] { scroll-behavior: auto; }
 .js[data-motion="on"][data-reveal-armed] [data-reveal].is-visible {
   opacity: 1;
   translate: 0 0;
-  /* none, not blur(0): a leftover filter layer paints the deckle-masked
-     portrait on /about/ black in Chromium. */
+  /* none, not blur(0), so no filter layer is left behind. */
   filter: none;
 }
 
@@ -269,23 +257,26 @@ html[data-motion="off"] .animate-ping { animation: none; }
 /* Split lines keep descenders and italics inside their mask. */
 .split-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
 
-/* Drop cap: a wet blot of vermilion that dries into a crisp letter. */
+/* Drop cap: the first letter of the About story, in vermilion, two lines deep.
+   initial-letter sets its top level with the capitals of the first line and
+   its foot on the second baseline; Firefox has no initial-letter yet and gets
+   a float of about the same size. */
 .dropcap::first-letter {
   float: left;
-  margin-right: 0.5rem;
-  font-family: var(--font-display);
-  font-size: 3.6em;
-  line-height: 0.85;
+  margin-right: 0.12em;
+  font-size: 3.4em;
+  line-height: 0.86;
   color: var(--accent);
 }
-.js[data-motion="on"][data-reveal-armed] .dropcap::first-letter {
-  color: transparent;
-  text-shadow: 0 0 18px color-mix(in oklab, var(--accent) 80%, transparent);
-  transition: color 1.4s var(--ease-ink) 0.2s, text-shadow 1.6s var(--ease-ink) 0.2s;
-}
-.js[data-motion="on"][data-reveal-armed] .dropcap.is-visible::first-letter {
-  color: var(--accent);
-  text-shadow: 0 0 0 transparent;
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .dropcap::first-letter {
+    float: none;
+    margin-right: 0.14em;
+    font-size: inherit;
+    line-height: inherit;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+  }
 }
 
 /* Reading progress: a thin vermilion thread down the right edge. Driven by
@@ -320,12 +311,15 @@ html[data-motion="off"] .animate-ping { animation: none; }
   to { scale: 1 1; }
 }
 
-/* Darken the header paper when content scrolls behind it. */
+/* The header is the top of the same sheet, so it carries the same grain; text
+   passes under it instead of shining through. It lifts off the page a little
+   once content scrolls behind it. */
 .site-header {
-  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  background-image: var(--paper-grain);
+  background-size: 220px 220px;
+  transition: background-color 0.3s ease, box-shadow 0.4s ease;
 }
 .site-header.is-scrolled {
-  background-color: color-mix(in oklab, var(--paper) 94%, transparent);
   box-shadow: 0 12px 28px -26px color-mix(in oklab, var(--ink) 45%, transparent);
 }
 /* Paper page transitions (Chromium and Safari; Firefox loads normally). */
@@ -431,8 +425,43 @@ html[data-motion="off"]::view-transition-new(root) {
   text-transform: uppercase;
   color: var(--muted);
 }
-@utility hairline {
-  border-color: var(--line);
+/* A list of rows (ListRow.astro) with hairlines between them. On wide screens
+   the first title sits level with the section's label beside it, and a line
+   closes the list. On phones the line stands on top instead: at the bottom it
+   would double the rule of the next section. */
+@utility row-list {
+  border-top: 1px solid var(--line);
+  & > li + li { border-top: 1px solid var(--line); }
+  @media (width >= 64rem) {
+    margin-top: -1.75rem;
+    border-top-width: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+/* The ring around a row's arrow. Its font size is the title's, so 1lh is one
+   line of the title and the ring is centred on the first line. */
+@utility row-arrow {
+  --ring: 2.25rem;
+  width: var(--ring);
+  height: var(--ring);
+  margin-top: calc((1lh - var(--ring)) / 2);
+  @media (width >= 40rem) { --ring: 2.5rem; }
+}
+/* A small link or button keeps its size but is easy to hit: the area around
+   its middle is at least 24px each way, and 44px on touch screens. */
+@utility tap-area {
+  --tap: 1.5rem;
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--tap));
+    height: max(100%, var(--tap));
+    translate: -50% -50%;
+  }
+  @media (pointer: coarse) { --tap: 2.75rem; }
 }
 /* A faint rule under the link; on hover a vermilion stroke is drawn over it
    from the left, and on leaving it is lifted off to the right. */
@@ -543,25 +572,37 @@ html[data-motion="off"]::view-transition-new(root) {
    Print shows everything in black on white, without the paper and the ink. */
 @media print {
   /* The site footer stays: it is the contact block (it prints the address as
-     text). The footers of stories and posts are navigation, so they go. */
-  .site-header, article footer, fluid-ink, .ink-mountains, .ink__fallback, .read-progress,
-  [data-motion-toggle], [data-theme-toggle], [data-nav-toggle], [data-copy-email] {
+     text). The footers of stories and posts are navigation, so they go, and
+     so do buttons, arrows and "All work" links (print:hidden). */
+  .site-header, article footer, fluid-ink, .ink-mountains, .read-progress,
+  .row-arrow, [data-copy-email] {
     display: none !important;
   }
   :root, .dark {
     --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #bbb;
-    --accent: #8a2f1f; --accent-ink: #8a2f1f;
-    --paper-grain: none; --paper-fibres: none;
+    --accent: #8a2f1f; --accent-ink: #8a2f1f; --photo-paper: #fff;
+    --paper-grain: none;
+    /* Or the margins of the sheet come out black from the dark theme. */
+    color-scheme: light;
   }
   body { background: #fff !important; color: #000; font-size: 11pt; }
   body::before { display: none; }
-  [data-reveal], [data-drop], .split-line, .brush, .signature, .seal-stamp, .dropcap::first-letter {
+  [data-reveal], [data-drop], .split-line, .brush, .signature, .seal-stamp {
     opacity: 1 !important; translate: none !important; transform: none !important;
-    filter: none !important; clip-path: none !important; color: inherit;
+    filter: none !important; clip-path: none !important;
   }
-  .sheet { box-shadow: none; background: #fff; }
-  .sheet, li[id], figure, #contact { break-inside: avoid; }
-  h1, h2, h3 { break-after: avoid; }
+  .sheet, .photo-print { box-shadow: none; }
+  .sheet, .list-row, li[id], figure, #contact { break-inside: avoid; }
+  h1, h2, h3, .eyebrow { break-after: avoid; }
+  /* Paper needs less air than a screen, and the contact block is a closing
+     line, not a page of its own. */
+  article.container-page, section.container-page { padding-block: 0; }
+  section > .page-grid, section.container-page > div { padding-block: 1.75rem; }
+  .prose { font-size: 11.5pt; }
+  #contact { margin-top: 1.75rem; }
+  #contact .page-grid { padding-block: 1.25rem 0; gap: 0; }
+  #contact :is(.eyebrow, h2 + p) { display: none; }
+  #contact h2 { font-size: 1.375rem; letter-spacing: -0.018em; }
   a[href^="mailto:"]::after, a[href*="linkedin.com"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
   @page { margin: 18mm; }
 }

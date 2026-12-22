@@ -8,7 +8,7 @@ intro:
 # Things I made, shown under Work: in the Work section of the home page and
 # on the Work page (/stories/). Links can be a URL or a page on this site.
 # The item that links to /stories/#deep-dive is shown on the Work page as a
-# larger block with the demo and a screenshot.
+# larger block with a screenshot.
 made:
   - name: Deep Dive
     what: A career assessment platform I designed for my MBA thesis and built with AI-assisted development.

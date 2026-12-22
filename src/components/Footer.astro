@@ -4,8 +4,8 @@
  * "Contact" scrolls here (#contact) instead of jumping back to the home page,
  * and the email and LinkedIn links appear once instead of twice.
  */
-import Arrow from './Arrow.astro';
 import CopyEmail from './CopyEmail.astro';
+import MoreLink from './MoreLink.astro';
 import Seal from './ink/Seal.astro';
 import { site, cvUrl } from '../data';
 const year = new Date().getFullYear();
@@ -21,7 +21,7 @@ const links = [
 <footer id="contact" class="scroll-mt-16 border-t border-line">
   <div class="container-page">
     <div class="page-grid py-16 md:py-24 lg:py-32">
-      <div class="lg:col-span-4 lg:pt-[0.9rem]">
+      <div class="lg:col-span-4 lg:-mt-[3px]">
         <p class="eyebrow">Contact</p>
       </div>
       <div class="min-w-0 lg:col-span-8">
@@ -31,28 +31,31 @@ const links = [
         </p>
         <CopyEmail large class="mt-10 print:hidden md:mt-12" />
         <ul class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-1 print:hidden">
-          <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 py-2 font-mono text-label tracking-[0.04em]"><span class="ink-link">LinkedIn</span><Arrow external class="text-accent" /><span class="sr-only"> (opens another site)</span></a></li>
-          {site.github && <li><a href={site.github} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 py-2 font-mono text-label tracking-[0.04em]"><span class="ink-link">GitHub</span><Arrow external class="text-accent" /><span class="sr-only"> (opens another site)</span></a></li>}
-          {cvUrl && <li><a href={cvUrl} download class="group inline-flex items-center gap-1.5 py-2 font-mono text-label tracking-[0.04em]"><span class="ink-link">CV (PDF)</span></a></li>}
+          <li><MoreLink href={site.linkedin}>LinkedIn</MoreLink></li>
+          {site.github && <li><MoreLink href={site.github}>GitHub</MoreLink></li>}
+          {cvUrl && <li><MoreLink href={cvUrl} arrow={false}>CV (PDF)</MoreLink></li>}
         </ul>
         <p class="mt-4 hidden font-mono text-label print:block">{site.email} · {linkedinShort}</p>
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-line py-8 print:hidden">
-      <a href="/" class="flex items-center gap-3" aria-label={`${site.fullName}, home`}>
+    <!-- On the same columns as the page, so the links start under the text above. -->
+    <div class="page-grid items-center border-t border-line py-8 print:hidden">
+      <a href="/" class="tap-area flex items-center gap-3 justify-self-start lg:col-span-4" aria-label={`${site.fullName}, home`}>
         <Seal size={30} stamp />
         <span class="font-display text-[1.1875rem] leading-none font-medium tracking-[-0.01em]">{site.fullName}</span>
       </a>
-      <nav aria-label="Footer">
-        <ul class="-mx-3 -my-2 flex flex-wrap font-mono text-label tracking-[0.04em]">
-          {links.map((l) => (
-            <li><a class="inline-block px-3 py-3 text-muted transition-colors duration-300 hover:text-ink" href={l.href}>{l.label}</a></li>
-          ))}
-          <li><a class="inline-block px-3 py-3 text-muted transition-colors duration-300 hover:text-ink" href="/rss.xml">RSS</a></li>
-        </ul>
-      </nav>
-      <p class="w-full font-mono text-meta text-muted lg:w-auto">© {year} {site.fullName} · Made in Utrecht, with Astro</p>
+      <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 lg:col-span-8">
+        <nav aria-label="Footer">
+          <ul class="-mx-3 -my-2 flex flex-wrap font-mono text-label tracking-[0.04em]">
+            {links.map((l) => (
+              <li><a class="inline-block px-3 py-3 text-muted transition-colors duration-300 hover:text-ink" href={l.href}>{l.label}</a></li>
+            ))}
+            <li><a class="inline-block px-3 py-3 text-muted transition-colors duration-300 hover:text-ink" href="/rss.xml">RSS</a></li>
+          </ul>
+        </nav>
+        <p class="w-full font-mono text-meta text-muted sm:w-auto">© {year} {site.fullName} · Made in Utrecht, with Astro</p>
+      </div>
     </div>
   </div>
 </footer>

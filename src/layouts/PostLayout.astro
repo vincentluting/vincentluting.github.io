@@ -42,8 +42,8 @@ const canonical = new URL(`/posts/${post.id}/`, site.url).toString();
   <article class="container-page pt-14 pb-16 md:pt-20 md:pb-24 lg:pt-28 lg:pb-32">
     <div class="page-grid">
       <!-- Meta on the left (on one line on phones), the post on the right. -->
-      <div class="lg:sticky lg:top-28 lg:col-span-4 lg:self-start lg:pt-[0.55rem]">
-        <p class="eyebrow"><a href="/posts/" class="ink-link">Blog</a></p>
+      <div class="mb-3 lg:sticky lg:top-28 lg:col-span-4 lg:-mt-[2px] lg:mb-0 lg:self-start">
+        <p class="eyebrow"><a href="/posts/" class="tap-area inline-block"><span class="ink-link">Blog</span></a></p>
         <ul class="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-mono text-meta text-muted lg:mt-5 lg:flex-col lg:gap-y-1.5">
           <li><FormattedDate date={date} /></li>
           {tags.length > 0 && <li aria-hidden="true" class="lg:hidden">·</li>}
@@ -55,7 +55,7 @@ const canonical = new URL(`/posts/${post.id}/`, site.url).toString();
         <header class="max-w-[44rem]">
           <h1 class="text-h2 font-normal" data-ink-title>{title}</h1>
           <p class="mt-6 max-w-[38rem] text-lead text-muted md:mt-8">{description}</p>
-          {note && <p class="mt-4 border-l-2 border-accent pl-3 font-mono text-meta text-muted">{note}</p>}
+          {note && <p class="mt-6 max-w-[38rem] border-t border-line pt-4 font-mono text-meta text-pretty text-muted">{note}</p>}
         </header>
 
         {cover && (
@@ -68,7 +68,7 @@ const canonical = new URL(`/posts/${post.id}/`, site.url).toString();
           <slot />
         </div>
 
-        <footer class="mt-20 max-w-[44rem]">
+        <footer class="mt-20 max-w-[38rem]">
           <p class="flex items-center gap-3 border-t border-line pt-6 text-muted">
             <Seal size={32} stamp />
             <span>Written by <a href="/about/" class="ink-link">{site.fullName}</a>.</span>

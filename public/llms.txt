@@ -16,7 +16,7 @@
 
 ## Things I made
 
-- [Deep Dive](https://vincentluting.github.io/stories/#deep-dive): a career exploration product designed for my MBA thesis, with a demo and research notes
+- [Deep Dive](https://vincentluting.github.io/stories/#deep-dive): a career exploration product designed for my MBA thesis, with research notes
 
 ## Contact
 

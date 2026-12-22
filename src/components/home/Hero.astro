@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { resolveImage } from '../../lib/images';
 import Button from '../Button.astro';
 import Arrow from '../Arrow.astro';
+import MoreLink from '../MoreLink.astro';
 import InkWash from '../ink/InkWash.astro';
 import Seal from '../ink/Seal.astro';
 import { site } from '../../data';
@@ -16,7 +17,7 @@ const portrait = resolveImage(site.portrait);
          four. On wide screens the band fills the first screen and both sit on
          its bottom edge, so the greeting has the whole sheet above it. -->
     <div class="grid gap-y-12 py-12 sm:grid-cols-12 sm:items-end sm:gap-x-8 sm:py-16 lg:min-h-[min(48rem,calc(100svh-4.5rem))] lg:gap-x-14 lg:pt-24 lg:pb-20">
-      <div class="sm:col-span-8">
+      <div class="sm:col-span-8" data-hero-text>
         <p class="eyebrow mb-6 flex items-center gap-3 lg:mb-8">
           <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
           <span>{site.role} <span aria-hidden="true">·</span> {site.tagline}</span>
@@ -32,7 +33,7 @@ const portrait = resolveImage(site.portrait);
             Explore my work
             <Arrow class="transition-transform duration-300 group-hover:translate-x-0.5" />
           </Button>
-          <a href="#contact" class="ink-link py-2 font-mono text-label tracking-[0.04em]">Get in touch</a>
+          <MoreLink href="#contact" arrow={false}>Get in touch</MoreLink>
         </div>
       </div>
 

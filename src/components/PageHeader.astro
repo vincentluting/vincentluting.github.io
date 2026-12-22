@@ -2,8 +2,10 @@
 /**
  * The top of an inner page, on the same grid as everything else: the eyebrow
  * (the navigation word) and any meta lines on the left, the title and an
- * optional lead on the right. The title is the largest thing on the page and
- * stands on its own, without decoration.
+ * optional lead on the right. Side by side, their capitals start level; the
+ * -3px makes up for the different line boxes of 12px mono and 76px serif.
+ * The title is the largest thing on the page and stands on its own, without
+ * decoration.
  */
 interface Props {
   eyebrow: string;
@@ -17,8 +19,8 @@ const { eyebrow, eyebrowHref, title, lead } = Astro.props;
 
 <section class="container-page">
   <div class="page-grid pt-14 pb-14 md:pt-20 md:pb-20 lg:pt-28">
-    <div class="lg:col-span-4 lg:pt-[0.9rem]">
-      <p class="eyebrow">{eyebrowHref ? <a href={eyebrowHref} class="ink-link">{eyebrow}</a> : eyebrow}</p>
+    <div class="lg:col-span-4 lg:-mt-[3px]">
+      <p class="eyebrow">{eyebrowHref ? <a href={eyebrowHref} class="tap-area inline-block"><span class="ink-link">{eyebrow}</span></a> : eyebrow}</p>
       <slot name="meta" />
     </div>
     <div class="min-w-0 lg:col-span-8">

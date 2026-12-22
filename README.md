@@ -11,20 +11,21 @@ fetched afterwards, and only while motion is on:
 
 | Effect | Where | Code |
 |---|---|---|
-| Ink drifting through water behind the hero (WebGL, desktop only; skipped on low-power devices, and it sleeps when off-screen or idle) | Home | `src/scripts/fluid-ink.ts`, adapted from [astro-sumi](https://github.com/kpab/astro-sumi) (MIT, © 2026 kpab) |
-| A painting hidden under the paper (Huang Gongwang, public domain) that the cursor uncovers like a wet brush. It opens in the hero and in the margins beside the content, never under the text below the hero | Home | `src/components/ink/PageInk.astro`, `src/scripts/fluid-ink.ts` (mode `page`) |
+| Ink drifting through water behind the hero: three drops when the page opens, then the water comes to rest and answers the cursor and clicks (WebGL, desktop only; skipped on low-power devices, and it sleeps when off-screen or idle) | Home | `src/scripts/fluid-ink.ts`, adapted from [astro-sumi](https://github.com/kpab/astro-sumi) (MIT, © 2026 kpab) |
+| A painting hidden under the paper (Huang Gongwang, public domain) that the cursor uncovers like a wet brush. The hero shows one glimpse of it by itself, so people know it is there. It opens in the hero and in the margins beside the content, never under text | Home | `src/components/ink/PageInk.astro`, `src/scripts/fluid-ink.ts` (mode `page`) |
 | Ink-bleed title reveal, signature, seal stamp, scroll reveal | All pages | `src/scripts/motion.ts`, `src/styles/global.css` |
 | Page transitions: the new page spreads out like ink on wet paper | All pages | CSS `@view-transition` (Chrome, Edge, Safari) |
 | Headings revealed line by line, cards dropped onto the page, background parallax behind the hero, signature written as you scroll | All pages | `src/scripts/cinema.ts` ([GSAP](https://gsap.com) SplitText + ScrollTrigger) |
 | Magnetic buttons and cards that tip towards the pointer (mouse only, not on reading pages) | Home, About, Stories | `src/scripts/pointer.ts` |
-| Drop cap drying into ink, reading progress thread | About, stories, posts | `src/styles/global.css` (CSS only) |
+| Reading progress thread down the right edge | Stories, posts | `src/styles/global.css` (CSS only) |
 
 Everything is decoration on top of a complete page. Scrolling is native (no smooth-scroll
 library), and reveal animations only hide text that is still off-screen when the script runs, so
-a failed script never leaves text invisible. Print shows every page in black on white. Visitors can switch it off with the wave
+a failed script never leaves text invisible. Visitors can switch the motion off with the wave
 button in the header (saved in their browser), and it is off by default for people whose system
-asks for reduced motion. The brush strokes and signature are fixed SVG paths in
-`src/lib/shapes.ts` (made once with perfect-freehand and the OFL font Mrs Saint Delafield).
+asks for reduced motion. Print shows every page in black on white, without buttons and
+navigation, also from the dark theme. The signature is a fixed SVG path in `src/lib/shapes.ts`
+(made once with the OFL font Mrs Saint Delafield).
 
 ## Develop
 
@@ -61,10 +62,15 @@ a page or a section.
   page titles) and `text-display` (52–124, the greeting). Headings are set in
   the regular weight; size does the work, not boldness. IBM Plex Mono is for
   labels and meta, Newsreader for everything else.
-- **Quiet paper.** The page is a fine, even grain and nothing else. Photos are
-  clean prints on a narrow mat (`photo-print`), not torn sheets, and page
-  titles carry no decoration. The ink lives in three places only: the hero,
-  the seal and the signature.
+- **Quiet paper.** The page is a fine, even grain and nothing else, and the
+  header is the top of the same sheet. Photos are clean prints on a narrow mat
+  (`photo-print`), not torn sheets, and page titles carry no decoration. The
+  ink lives in three places only: the hero, the seal and the signature. The
+  share image (`public/og-default.png`) follows the hero.
+- **Level lines.** Things that stand side by side share a line: the label and
+  the page title start at the same height, a row's meta line and its title
+  stand on the same baseline, and the ring is centred on the title's first
+  line.
 - **Lines.** Dividers between sections are as wide as the content. Only the
   page frame (the bottom of the hero band, the top of the footer) runs edge to
   edge.
@@ -72,10 +78,13 @@ a page or a section.
   the title, an optional description, and an arrow in a ring on the title's
   line (→ on this site, ↗ to another site). From 48rem up the meta line stands
   in its own narrow column left of the title; a row without meta takes
-  `indent` to stay aligned with the rows above it. A list that opens a section gets
-  `lg:-mt-7 lg:border-t-0`, so its first line starts level with the label on
-  the left. The link that leads on from a list or paragraph ("All work") is
-  `MoreLink`.
+  `indent` to stay aligned with the rows above it. The list itself takes
+  `row-list`: on wide screens the first title starts level with the label on
+  the left and a line closes the list, on phones the line stands on top. The
+  link that leads on from a list or paragraph ("All work") is `MoreLink`, also
+  for profiles and other sites.
+- **Easy to hit.** Every small link or button carries `tap-area`: it looks the
+  same, but the area around it is at least 44px each way on touch screens.
 - **Arrows are `Arrow`, never typed.** Neither font has → or ↗, so as text
   they look different on every device.
 - **One word per thing.** The navigation word is the eyebrow of its section
@@ -106,7 +115,7 @@ You can also edit the same files directly on github.com (pencil icon on a file).
 | Name, the short intro on the home page, contact links, portrait, Search Console code | `src/data/site.yaml` |
 | Case studies (the Work page) | `src/content/stories/<slug>.md`. `order` sets the order and the first three appear on the home page |
 | Things I made (Work page and the Work section of the home page) | `made` in `src/data/about.yaml` |
-| Deep Dive block on the Work page | `src/components/work/DeepDive.astro`, with the demo URL in `src/data/site.yaml` |
+| Deep Dive block on the Work page | `src/components/work/DeepDive.astro` |
 | About page story and hobbies | `src/data/about.yaml`. `homeIntro` is the short introduction on the home page |
 | Contact block (the footer of every page) | `src/components/Footer.astro` |
 | Working methods draft | `src/content/pages/how-i-work.md` (unlisted at `/how-i-work/`) |

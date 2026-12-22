@@ -17,7 +17,7 @@
 import painting from '../../assets/ink/fuchun-scroll.webp';
 ---
 
-<fluid-ink class="page-ink" data-mode="page" data-band="[data-hero]" data-auto="0" data-clear="0" data-painting={painting.src} aria-hidden="true"></fluid-ink>
+<fluid-ink class="page-ink" data-mode="page" data-band="[data-hero]" data-text="[data-hero-text]" data-painting={painting.src} aria-hidden="true"></fluid-ink>
 
 <script>
   import '../../scripts/fluid-ink';
@@ -34,7 +34,7 @@ import painting from '../../assets/ink/fuchun-scroll.webp';
     --ink-reveal-opacity: 0.5;
   }
   :global(.dark) .page-ink {
-    --ink-reveal-opacity: 0.62;
+    --ink-reveal-opacity: 0.54;
   }
   :global(html[data-motion='off']) .page-ink {
     display: none;

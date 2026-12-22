@@ -11,7 +11,7 @@ const { href, variant = 'primary', external = false, download = false, class: cl
 const magnetic = variant !== 'ghost';
 
 const base =
-  'group inline-flex items-center gap-2 rounded-full font-mono text-label leading-none tracking-[0.04em] transition-[color,background-color,border-color,rotate,translate,scale,box-shadow] duration-300 ease-out-soft active:scale-[0.97] active:duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
+  'group tap-area inline-flex items-center gap-2 rounded-full font-mono text-label leading-none tracking-[0.04em] transition-[color,background-color,border-color,rotate,translate,scale,box-shadow] duration-300 ease-out-soft active:scale-[0.97] active:duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent print:hidden';
 const variants = {
   primary: 'px-6 py-3.5 bg-ink text-paper hover:bg-accent hover:text-paper',
   secondary: 'px-6 py-3.5 border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper',

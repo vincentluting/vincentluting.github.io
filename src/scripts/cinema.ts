@@ -76,7 +76,7 @@ function heroScene() {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (!hero) return;
   const sheet = hero.querySelector('[data-hero-sheet]');
-  const ink = hero.closest('.ink')?.querySelectorAll('.ink__sim, .ink-mountains, .ink__fallback');
+  const ink = hero.closest('.ink')?.querySelectorAll('.ink__sim, .ink-mountains');
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },

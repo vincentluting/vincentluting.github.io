@@ -15,7 +15,7 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
 ---
 
-<header class="site-header sticky top-0 z-40 border-b border-line/60 bg-paper/80 backdrop-blur-md" data-header>
+<header class="site-header sticky top-0 z-40 border-b border-line/60 bg-paper" data-header>
   <div class="container-page flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
     <a href="/" class="group -my-2 flex items-center gap-3 py-2 text-ink" aria-label={`${site.fullName}, home`}>
       <Seal size={28} class="transition-transform duration-500 ease-stamp group-hover:rotate-[-12deg]" />
@@ -52,7 +52,7 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
       <button
         type="button"
         data-nav-toggle
-        class="hidden size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface"
+        class="tap-area hidden size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-nav"

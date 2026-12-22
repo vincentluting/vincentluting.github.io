@@ -1,22 +1,21 @@
 ---
 /**
- * Deep Dive, shown on the Work page as the first of the things I made, with
- * the demo, the research and a screenshot. (On the home page it is one row
- * of the "Things I made" list, linking here.)
+ * Deep Dive, shown on the Work page as the first of the things I made, with a
+ * link to the research and a screenshot. (On the home page it is one row of
+ * the "Things I made" list, linking here.)
  */
 import { Image } from 'astro:assets';
+import MoreLink from '../MoreLink.astro';
 import report from '../../assets/uploads/deep-dive-report.webp';
 ---
 
 <article id="deep-dive" class="grid scroll-mt-24 gap-x-8 gap-y-6 py-7 md:grid-cols-[9.5rem_minmax(0,1fr)] lg:grid-cols-[9.5rem_minmax(0,5fr)_minmax(0,5fr)]">
-  <p class="font-mono text-meta text-muted md:pt-[0.6rem]">MBA thesis project</p>
-  <div>
+  <p class="font-mono text-meta text-muted md:self-baseline">MBA thesis project</p>
+  <div class="md:self-baseline">
     <h3 class="text-title font-normal">Deep Dive</h3>
     <p class="mt-3">A career exploration tool for people thinking about their next move.</p>
-    <p class="mt-2 text-muted">I designed the assessment and the experience, then built and tested the product with AI-assisted development.</p>
-    <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-      <a href="https://github.com/vincentluting/DeepDive#readme" target="_blank" rel="noopener noreferrer" class="py-2 font-mono text-label ink-link">Project and research</a>
-    </div>
+    <p class="mt-2 text-balance text-muted">I designed the assessment and the experience, then built and tested the product with <span class="whitespace-nowrap">AI-assisted</span> development.</p>
+    <MoreLink href="https://github.com/vincentluting/DeepDive#readme" class="mt-4">Project and research</MoreLink>
   </div>
   <figure class="md:col-start-2 lg:col-start-3">
     <Image

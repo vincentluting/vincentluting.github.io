@@ -1,19 +1,37 @@
 ---
 /**
- * The small link under a list or a paragraph that leads on: "All work",
- * "More about me". The words carry the ink underline and the arrow stands
- * beside it, so the line never runs on under the gap and the arrow.
+ * A small text link that stands on its own: "All work" under a list, the
+ * profiles in the footer, "Get in touch" in the hero. The words carry the ink
+ * underline and the arrow stands beside it, so the line never runs on under
+ * the gap and the arrow. → stays on this site, ↗ opens another one.
  */
 import Arrow from './Arrow.astro';
 
 interface Props {
   href: string;
+  /** Leave the arrow out, e.g. next to a button that already has one. */
+  arrow?: boolean;
   class?: string;
 }
-const { href, class: className = '' } = Astro.props;
+const { href, arrow = true, class: className = '' } = Astro.props;
+const external = /^https?:\/\//.test(href);
 ---
 
-<a href={href} class:list={['group inline-flex items-center gap-1.5 py-2 font-mono text-label', className]}>
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={['group tap-area inline-flex items-center gap-1.5 py-2 font-mono text-label tracking-[0.04em] print:hidden', className]}
+>
   <span class="ink-link"><slot /></span>
-  <Arrow class="text-accent transition-transform duration-300 ease-out-soft group-hover:translate-x-1" />
+  {arrow && (
+    <Arrow
+      external={external}
+      class:list={[
+        'text-accent transition-transform duration-300 ease-out-soft',
+        external ? 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5' : 'group-hover:translate-x-1',
+      ]}
+    />
+  )}
+  {external && <span class="sr-only"> (opens another site)</span>}
 </a>

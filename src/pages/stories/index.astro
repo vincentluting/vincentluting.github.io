@@ -11,7 +11,7 @@ const stories = await getStories();
 const description = 'Case studies from studio IT, advertising analytics and catalog operations, and a few things I made.';
 
 // The thing I made that links to #deep-dive is shown here as a larger block
-// with the demo and a screenshot; the others are ordinary rows.
+// with a screenshot; the others are ordinary rows.
 const isDeepDive = (href: string) => href.endsWith('#deep-dive');
 const showDeepDive = about.made.some((m) => isDeepDive(m.href));
 const made = about.made.filter((m) => !isDeepDive(m.href));
@@ -22,7 +22,7 @@ const made = about.made.filter((m) => !isDeepDive(m.href));
 
   {stories.length > 0 && (
     <GridSection title="Case studies" size="group" rule>
-      <ol class="divide-y divide-line border-y border-line lg:-mt-7 lg:border-t-0">
+      <ol class="row-list">
         {stories.map((story) => (
           <li>
             <ListRow
@@ -42,7 +42,7 @@ const made = about.made.filter((m) => !isDeepDive(m.href));
 
   {(showDeepDive || made.length > 0) && (
     <GridSection id="made" title="Things I made" size="group" rule>
-      <ul class="divide-y divide-line border-y border-line lg:-mt-7 lg:border-t-0">
+      <ul class="row-list">
         {showDeepDive && <li><DeepDive /></li>}
         {made.map((m) => (
           <li><ListRow href={m.href} title={m.name} description={m.what} indent /></li>

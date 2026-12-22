@@ -43,8 +43,8 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
   <article class="container-page pt-14 pb-16 md:pt-20 md:pb-24 lg:pt-28 lg:pb-32">
     <div class="page-grid">
       <!-- Meta on the left (on one line on phones), the case study on the right. -->
-      <div class="lg:sticky lg:top-28 lg:col-span-4 lg:self-start lg:pt-[0.55rem]">
-        <p class="eyebrow"><a href="/stories/" class="ink-link">Work</a></p>
+      <div class="mb-3 lg:sticky lg:top-28 lg:col-span-4 lg:-mt-[2px] lg:mb-0 lg:self-start">
+        <p class="eyebrow"><a href="/stories/" class="tap-area inline-block"><span class="ink-link">Work</span></a></p>
         <ul class="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-mono text-meta text-muted lg:mt-5 lg:flex-col lg:gap-y-1.5">
           <li>{company}</li>
           <li aria-hidden="true" class="lg:hidden">·</li>
@@ -64,11 +64,11 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
             <dl class="mt-10 max-w-[38rem] divide-y divide-line border-y border-line [&>div]:py-4">
               <div class="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
                 <dt class="eyebrow sm:pt-[0.4rem]">What I did</dt>
-                <dd>{highlights.contribution}</dd>
+                <dd class="text-balance">{highlights.contribution}</dd>
               </div>
               <div class="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
                 <dt class="eyebrow sm:pt-[0.4rem]">What changed</dt>
-                <dd>{highlights.outcome}</dd>
+                <dd class="text-balance">{highlights.outcome}</dd>
               </div>
             </dl>
           )}
@@ -78,7 +78,7 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
           <Content />
         </div>
 
-        <footer class="mt-20 max-w-[44rem]">
+        <footer class="mt-20 max-w-[38rem]">
           <p class="flex items-center gap-3 border-t border-line pt-6 text-muted">
             <Seal size={32} stamp />
             <span>Written by <a href="/about/" class="ink-link">{site.fullName}</a>.</span>

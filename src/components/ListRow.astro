@@ -6,10 +6,11 @@
  * (→ stays on this site, ↗ opens another site).
  *
  * From 48rem up the meta stands in its own narrow column to the left of the
- * title, like the date column of an index; below that it sits above the
- * title. The arrow sits in a ring on the title's line, and the wash that
- * spreads under the row on hover reaches a little past the text on both sides
- * (the negative margin), so the text never touches its edge.
+ * title and on the same baseline, like the date column of an index; below
+ * that it sits above the title. The arrow sits in a ring on the title's line,
+ * and the wash that spreads under the row on hover reaches a little past the
+ * text on both sides (the negative margin), so the text never touches its
+ * edge.
  */
 import Arrow from './Arrow.astro';
 
@@ -35,6 +36,7 @@ const { href, title, meta, submeta, description, outcome, size = 'title', headin
 const H = (`h${headingLevel}`) as 'h2' | 'h3' | 'h4';
 const external = /^https?:\/\//.test(href);
 const hasMeta = Boolean(meta) || Astro.slots.has('meta');
+const titleSize = size === 'title' ? 'text-title' : 'text-lead leading-[1.35]';
 ---
 
 <a
@@ -48,16 +50,16 @@ const hasMeta = Boolean(meta) || Astro.slots.has('meta');
   ]}
 >
   {hasMeta && (
-    <span class="col-span-2 mb-2 block font-mono text-meta text-muted md:col-span-1 md:mb-0 md:pt-[0.6rem]">
+    <span class="col-span-2 mb-2 block font-mono text-meta text-muted md:col-span-1 md:mb-0 md:self-baseline">
       <slot name="meta">{meta}</slot>
       {submeta && <><span class="md:hidden" aria-hidden="true"> · </span><span class="md:block">{submeta}</span></>}
     </span>
   )}
-  <span class:list={['block min-w-0', indent && !hasMeta && 'md:col-start-2']}>
+  <span class:list={['block min-w-0 md:self-baseline', indent && !hasMeta && 'md:col-start-2']}>
     <H
       class:list={[
         'font-normal transition-colors duration-300 group-hover:text-accent',
-        size === 'title' ? 'text-title' : 'text-lead',
+        titleSize,
       ]}
       style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
     >
@@ -67,7 +69,7 @@ const hasMeta = Boolean(meta) || Astro.slots.has('meta');
     {description && <span class="mt-2 block max-w-[34rem] text-muted">{description}</span>}
     {outcome && <span class:list={['mt-2 block max-w-[34rem]', !description && 'text-muted']}>{outcome}</span>}
   </span>
-  <span class="row-arrow mt-0.5 grid size-9 place-items-center self-start rounded-full border border-line text-ink transition-[background-color,border-color,color] duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-paper sm:size-10" aria-hidden="true">
+  <span class:list={['row-arrow grid place-items-center self-start rounded-full border border-line text-ink transition-[background-color,border-color,color] duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-paper', titleSize]} aria-hidden="true">
     <Arrow external={external} class="text-[0.95rem] transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5" />
   </span>
 </a>
