@@ -119,7 +119,7 @@ You can also edit the same files directly on github.com (pencil icon on a file).
 | Name, the short intro on the home page, contact links, portrait, Search Console code | `src/data/site.yaml` |
 | Case studies (the Work page) | `src/content/stories/<slug>.md`. `order` sets the order and the first three appear on the home page |
 | Things I made (Work page and the Work section of the home page) | `made` in `src/data/about.yaml`. Leave `href` out for something without a page |
-| Deep Dive block on the Work page | `src/components/work/DeepDive.astro` |
+| Deep Dive and Echo blocks on the Work page | `src/components/work/DeepDive.astro`, `src/components/work/Echo.astro` |
 | About page story and hobbies | `src/data/about.yaml`. `homeIntro` is the short introduction on the home page |
 | Contact block (the footer of every page) | `src/components/Footer.astro` |
 | Working methods draft | `src/content/pages/how-i-work.md` (unlisted at `/how-i-work/`) |

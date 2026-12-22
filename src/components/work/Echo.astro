@@ -1,0 +1,18 @@
+---
+/**
+ * Echo on the Work page. On the home page it is one row of "Things I made",
+ * linking here. The picture shows two real screens with made-up example data.
+ */
+import MadeBlock from './MadeBlock.astro';
+import screens from '../../assets/uploads/echo-app.webp';
+---
+
+<MadeBlock
+  id="echo"
+  label="Own project"
+  name="Echo"
+  what="An app for notes, to-dos and a diary, saved as plain files on your own device."
+  image={screens}
+  alt="Two screens of the Echo app: Today, with a short list of to-dos, and Life, with a wheel that scores ten areas of life."
+  caption="Today and Life, with example data"
+>I decide what it does, and AI writes the code. I use it every day, but it is not released yet.</MadeBlock>

@@ -4,17 +4,17 @@ import PageHeader from '../../components/PageHeader.astro';
 import GridSection from '../../components/GridSection.astro';
 import ListRow from '../../components/ListRow.astro';
 import DeepDive from '../../components/work/DeepDive.astro';
+import Echo from '../../components/work/Echo.astro';
 import { getStories, storyTransition } from '../../lib/stories';
 import { about } from '../../data';
 
 const stories = await getStories();
 const description = 'Case studies from studio IT, advertising analytics and catalog operations, and a few things I made.';
 
-// The thing I made that links to #deep-dive is shown here as a larger block
-// with a screenshot; the others are ordinary rows.
-const isDeepDive = (href?: string) => Boolean(href?.endsWith('#deep-dive'));
-const showDeepDive = about.made.some((m) => isDeepDive(m.href));
-const made = about.made.filter((m) => !isDeepDive(m.href));
+// Something I made that links to its own block on this page is shown as that
+// block, with a picture; the others are ordinary rows.
+const blocks = new Map([['/stories/#deep-dive', DeepDive], ['/stories/#echo', Echo]]);
+const made = about.made.map((m) => ({ ...m, Block: blocks.get(m.href ?? '') }));
 ---
 
 <BaseLayout title="Selected work" description={description}>
@@ -40,12 +40,11 @@ const made = about.made.filter((m) => !isDeepDive(m.href));
     </GridSection>
   )}
 
-  {(showDeepDive || made.length > 0) && (
+  {made.length > 0 && (
     <GridSection id="made" title="Things I made" size="group" rule>
       <ul class="row-list">
-        {showDeepDive && <li><DeepDive /></li>}
-        {made.map((m) => (
-          <li><ListRow href={m.href} title={m.name} description={m.what} indent /></li>
+        {made.map(({ Block, name, what, href }) => (
+          <li>{Block ? <Block /> : <ListRow href={href} title={name} description={what} indent />}</li>
         ))}
       </ul>
     </GridSection>

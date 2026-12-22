@@ -73,7 +73,7 @@ content:
         fields:
           - { name: name, label: Name, type: string, required: true }
           - { name: what, label: What it is, type: string, required: true, description: 一句话 }
-          - { name: href, label: Link, type: string, description: '网址，或站内链接；没有页面就留空，那一行不显示箭头。链接为 /stories/#deep-dive 的那一项会在 Work 页显示成带截图的大块' }
+          - { name: href, label: Link, type: string, description: '网址，或站内链接；没有页面就留空，那一行不显示箭头。链接为 /stories/#deep-dive 或 /stories/#echo 的那一项会在 Work 页显示成带截图的大块' }
 
   - name: stories
     label: Case studies (Work page)

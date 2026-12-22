@@ -18,6 +18,7 @@
 ## Things I made
 
 - [Deep Dive](https://vincentluting.github.io/stories/#deep-dive): a career exploration product designed for my MBA thesis, with research notes
+- [Echo](https://vincentluting.github.io/stories/#echo): an app for notes, to-dos and a diary, in development; I decide what it does, and AI writes the code
 
 ## Contact
 
