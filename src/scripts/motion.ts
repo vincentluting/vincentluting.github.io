@@ -75,6 +75,14 @@ if (!motionOn() || !('IntersectionObserver' in window)) {
 const title = document.querySelector<HTMLElement>('[data-ink-title]');
 const anims = document.querySelectorAll<SVGAnimateElement>('[data-ink-anim]');
 if (title && anims.length && motionOn()) {
+  // The filter is written for 72px letters and works in pixels: smaller type
+  // gets less of it, or the title cannot be read on a phone.
+  const strength = Math.min(1, parseFloat(getComputedStyle(title).fontSize) / 72);
+  anims.forEach((a) => {
+    const values = a.getAttribute('values')!.split(';').map((v) => Number(v) * strength);
+    a.setAttribute('values', values.join(';'));
+    a.parentElement?.setAttribute(a.getAttribute('attributeName')!, String(values[0]));
+  });
   title.classList.add('is-bleeding');
   requestAnimationFrame(() => anims.forEach((a) => a.beginElement()));
   window.setTimeout(() => title.classList.remove('is-bleeding'), 1700);
