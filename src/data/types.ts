@@ -23,8 +23,8 @@ export const SiteSchema = z.object({
   googleSiteVerification: z.string().default(''),
 });
 
-/** Something I made, with a link to it or to the story about it. */
-export const MadeSchema = z.object({ name: str, what: str, href: str });
+/** Something I made, with a link to it or to the story about it, if there is one. */
+export const MadeSchema = z.object({ name: str, what: str, href: optStr });
 
 export const AboutSchema = z.object({
   intro: z.array(str).default([]),

@@ -71,6 +71,9 @@ a page or a section.
   the page title start at the same height, a row's meta line and its title
   stand on the same baseline, and the ring is centred on the title's first
   line.
+- **Clean breaks.** Titles of rows, case studies and posts go through
+  `TitleText`, so a line never ends on a small word ("of a") and never splits a
+  name ("Amazon Ads") or a short compound ("self-service").
 - **Lines.** Dividers between sections are as wide as the content. Only the
   page frame (the bottom of the hero band, the top of the footer) runs edge to
   edge.
@@ -78,7 +81,8 @@ a page or a section.
   the title, an optional description, and an arrow in a ring on the title's
   line (→ on this site, ↗ to another site). From 48rem up the meta line stands
   in its own narrow column left of the title; a row without meta takes
-  `indent` to stay aligned with the rows above it. The list itself takes
+  `indent` to stay aligned with the rows above it, and a row without a link has
+  no arrow. The list itself takes
   `row-list`: on wide screens the first title starts level with the label on
   the left and a line closes the list, on phones the line stands on top. The
   link that leads on from a list or paragraph ("All work") is `MoreLink`, also
@@ -114,7 +118,7 @@ You can also edit the same files directly on github.com (pencil icon on a file).
 |---|---|
 | Name, the short intro on the home page, contact links, portrait, Search Console code | `src/data/site.yaml` |
 | Case studies (the Work page) | `src/content/stories/<slug>.md`. `order` sets the order and the first three appear on the home page |
-| Things I made (Work page and the Work section of the home page) | `made` in `src/data/about.yaml` |
+| Things I made (Work page and the Work section of the home page) | `made` in `src/data/about.yaml`. Leave `href` out for something without a page |
 | Deep Dive block on the Work page | `src/components/work/DeepDive.astro` |
 | About page story and hobbies | `src/data/about.yaml`. `homeIntro` is the short introduction on the home page |
 | Contact block (the footer of every page) | `src/components/Footer.astro` |

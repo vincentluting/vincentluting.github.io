@@ -4,7 +4,7 @@ summary: "New colleagues on Amazon’s Dutch catalog team needed a simpler way t
 company: Amazon
 role: Senior Catalog Associate, then Subject Matter Expert
 period: 2019 – 2021
-order: 3
+order: 4
 job: amazon
 highlights:
   contribution: "I taught myself HTML, CSS and JavaScript and built two internal web tools, one for finding systems and one for investigating catalog issues."
@@ -44,10 +44,10 @@ In late 2020 I worked on a separate project to improve a Dutch ticket process th
 
 ## What came out of it
 
-Colleagues found the tools useful, and as far as I know, teams in Turkey, Sweden and Poland started using them too. The tools were part of the work behind my promotion to Subject Matter Expert in early 2021.
+Colleagues found the tools useful, and as far as I know, teams in Turkey, Sweden and Poland started using them too.
 
-In my review that year my manager wrote that I "came up with multiple improvements and small scale automations" for my processes.
+In my review in early 2021 my manager wrote that I "came up with multiple improvements and small scale automations" for my processes.
 
 With the ticket automation, tickets were closed much faster and people had less work to do by hand.
 
-Nobody asked me to do either of these. I saw something that slowed the team down every day, learned what I needed, and fixed it.
+I dislike repetitive manual work. If I do the same thing three times, I try to make a tool for it.

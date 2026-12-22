@@ -5,6 +5,7 @@ import JsonLd from '../../components/JsonLd.astro';
 import Seal from '../../components/ink/Seal.astro';
 import Button from '../../components/Button.astro';
 import ListRow from '../../components/ListRow.astro';
+import TitleText from '../../components/TitleText.astro';
 import MoreLink from '../../components/MoreLink.astro';
 import { getStories, storyTransition, type Story } from '../../lib/stories';
 import { site } from '../../data';
@@ -55,9 +56,9 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
       </div>
 
       <div class="min-w-0 lg:col-span-8">
-        <header class="max-w-[44rem]">
+        <header class="max-w-[46rem]">
           <h1 class="text-h2 font-normal" style={`view-transition-name: ${storyTransition(story.id)}`} data-ink-title>
-            {title}
+            <TitleText text={title} />
           </h1>
           <p class="mt-6 max-w-[38rem] text-lead text-muted md:mt-8">{summary}</p>
           {highlights && (

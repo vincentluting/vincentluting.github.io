@@ -5,7 +5,7 @@ summary: "Philips’ global Amazon media team worked with manual Excel reports o
 company: Philips (via OMD)
 role: Product Owner, Amazon Marketing Cloud
 period: 2021 – 2023
-order: 2
+order: 3
 job: philips
 highlights:
   contribution: "As product owner, I turned the marketing team’s needs into requirements, planned the work with the analytics lead and worked out the data flow with engineers in India."

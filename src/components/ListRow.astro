@@ -3,7 +3,8 @@
  * One row of any list on the site: case studies, things I made, posts. Every
  * list uses it, so a row always reads the same way: a small meta line, the
  * title, an optional description, and an arrow that says where the link goes
- * (→ stays on this site, ↗ opens another site).
+ * (→ stays on this site, ↗ opens another site). A row without `href` is plain
+ * text: no arrow and no wash, so nothing about it says "click me".
  *
  * From 48rem up the meta stands in its own narrow column to the left of the
  * title and on the same baseline, like the date column of an index; below
@@ -13,9 +14,10 @@
  * edge.
  */
 import Arrow from './Arrow.astro';
+import TitleText from './TitleText.astro';
 
 interface Props {
-  href: string;
+  href?: string;
   title: string;
   /** Small mono line. Pass a `meta` slot instead for markup such as a date. */
   meta?: string;
@@ -34,18 +36,20 @@ interface Props {
 }
 const { href, title, meta, submeta, description, outcome, size = 'title', headingLevel = 3, indent = false, transitionName } = Astro.props;
 const H = (`h${headingLevel}`) as 'h2' | 'h3' | 'h4';
-const external = /^https?:\/\//.test(href);
+const Row = href ? 'a' : 'div';
+const external = /^https?:\/\//.test(href ?? '');
 const hasMeta = Boolean(meta) || Astro.slots.has('meta');
 const titleSize = size === 'title' ? 'text-title' : 'text-lead leading-[1.35]';
 ---
 
-<a
+<Row
   href={href}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
-  data-ink-spread
+  data-ink-spread={href ? '' : undefined}
   class:list={[
-    'list-row group -mx-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 rounded-sm px-4 py-6 sm:gap-x-8 lg:py-7',
+    href && 'group',
+    'list-row -mx-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 rounded-sm px-4 py-6 sm:gap-x-8 lg:py-7',
     (hasMeta || indent) && 'md:grid-cols-[9.5rem_minmax(0,1fr)_auto]',
   ]}
 >
@@ -63,13 +67,13 @@ const titleSize = size === 'title' ? 'text-title' : 'text-lead leading-[1.35]';
       ]}
       style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
     >
-      {title}
+      <TitleText text={title} />
       {external && <span class="sr-only"> (opens another site)</span>}
     </H>
     {description && <span class="mt-2 block max-w-[34rem] text-muted">{description}</span>}
-    {outcome && <span class:list={['mt-2 block max-w-[34rem]', !description && 'text-muted']}>{outcome}</span>}
+    {outcome && <span class:list={['mt-2 block max-w-[34rem] text-balance', !description && 'text-muted']}>{outcome}</span>}
   </span>
-  <span class:list={['row-arrow grid place-items-center self-start rounded-full border border-line text-ink transition-[background-color,border-color,color] duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-paper', titleSize]} aria-hidden="true">
+  {href && <span class:list={['row-arrow grid place-items-center self-start rounded-full border border-line text-ink transition-[background-color,border-color,color] duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-paper', titleSize]} aria-hidden="true">
     <Arrow external={external} class="text-[0.95rem] transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5" />
-  </span>
-</a>
+  </span>}
+</Row>

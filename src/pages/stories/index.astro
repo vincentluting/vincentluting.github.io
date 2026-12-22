@@ -12,7 +12,7 @@ const description = 'Case studies from studio IT, advertising analytics and cata
 
 // The thing I made that links to #deep-dive is shown here as a larger block
 // with a screenshot; the others are ordinary rows.
-const isDeepDive = (href: string) => href.endsWith('#deep-dive');
+const isDeepDive = (href?: string) => Boolean(href?.endsWith('#deep-dive'));
 const showDeepDive = about.made.some((m) => isDeepDive(m.href));
 const made = about.made.filter((m) => !isDeepDive(m.href));
 ---

@@ -1,0 +1,20 @@
+---
+/**
+ * A title with clean line breaks. A line never ends on a small word ("roll-out
+ * of a / machine-learning programme"), and a name ("Amazon Ads") or a short
+ * compound ("self-service") is never split. A long compound may still break at
+ * its hyphen, or it would not fit on a phone. (inline-block and not nowrap:
+ * Chrome stops balancing the lines of a title that holds a nowrap span.)
+ */
+interface Props {
+  text: string;
+}
+const SMALL_WORD = /(?<![\p{L}\p{N}’'-])(a|an|the|of|in|on|at|to|for|and|or|by|I) (?=\S)/giu;
+const NAME = /\b(Amazon) (Ads)\b/g;
+const COMPOUND = /([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/u;
+
+// Splitting on a captured group puts the compounds at the odd positions.
+const parts = Astro.props.text.replace(SMALL_WORD, '$1\u00a0').replace(NAME, '$1\u00a0$2').split(COMPOUND);
+---
+
+{parts.map((part, i) => (i % 2 === 1 && part.length <= 12 ? <span class="inline-block">{part}</span> : part))}

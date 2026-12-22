@@ -5,7 +5,7 @@ summary: "Three European game studios needed someone to help them use Tencent’
 company: Tencent
 role: IT Project Manager
 period: 2023 – 2025
-order: 1
+order: 2
 job: tencent-it
 highlights:
   contribution: "I was the customer relationship manager for IT: the main technical contact in Europe for three game studios. I also led the Europe part of a global email migration."
@@ -25,7 +25,7 @@ tldr:
 
 ## The situation
 
-In August 2023 I joined Tencent's Europe IT Center in Amsterdam as an IT project manager. I became the main technical contact in Europe for three game studios.
+In August 2023 I joined Tencent's Europe IT Center in Amsterdam as an IT project manager. I became the main technical contact in Europe for three game studios. Two were studios Tencent had invested in, and one was its own.
 
 Central IT had good offers for the studios, such as version control for large game files, security services and cloud services. My job was to make sure the studios knew about them, could use them, and always had someone to ask.
 
@@ -43,4 +43,8 @@ One colleague described me as "the gateway between studio PM and product owner".
 
 ## A global email migration
 
-I was also the local project manager for the Europe part of a global email migration, run from the US. Most people who had to do something did not report to me. I wrote the guides, briefed people online, and sat with the ones who got stuck. We went live on time.
+I was also the local project manager for the Europe part of a global email migration, run from the US. Most people who had to do something did not report to me. I wrote the guides, briefed people online, and sat with the ones who got stuck.
+
+One team did not want to move. They shared files with outside partners, and with a new email address they would lose that access. I could have gone to their management. I went to their contact person and asked what worried them. They needed time, so I asked my own manager to help extend their licences. It took more than ten rounds, but everyone in that team had moved before the deadline.
+
+We went live on time.

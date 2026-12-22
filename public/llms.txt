@@ -10,6 +10,7 @@
 
 ## Case studies
 
+- [Leading the Dutch roll-out of a machine-learning programme](https://vincentluting.github.io/stories/amazon-machine-learning/): Amazon, 2020
 - [Helping three game studios adopt central IT services](https://vincentluting.github.io/stories/tencent-studios/): Tencent, 2023 – 2025
 - [Building self-service Amazon Ads dashboards for Philips](https://vincentluting.github.io/stories/philips-amazon-marketing-cloud/): Philips via OMD, 2021 – 2023
 - [Building web tools for Amazon’s catalog team](https://vincentluting.github.io/stories/amazon-vendor-tickets/): Amazon, 2019 – 2021
