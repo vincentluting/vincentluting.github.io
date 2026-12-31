@@ -15,7 +15,7 @@ made:
     what: A career assessment platform I designed for my MBA thesis and built with AI-assisted development.
     href: /stories/#deep-dive
   - name: Echo
-    what: One app for money, work, health and people, where any past day opens again. I decide what it does, and AI writes the code. Not released yet, but you can try it in your browser.
+    what: One app for money, work, health and people, made to replace a row of separate ones. I decide what it does, and AI writes the code. Not released yet, but you can try it in your browser.
     href: /stories/#echo
   - name: Tournament report workflow
     what: A small n8n workflow for Tencent’s esports team. A language model drafted the reports, and I checked each one before it went out.
