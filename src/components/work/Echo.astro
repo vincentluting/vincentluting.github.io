@@ -1,7 +1,8 @@
 ---
 /**
  * Echo on the Work page. On the home page it is one row of "Things I made",
- * linking here. The picture shows two real screens with made-up example data.
+ * linking here. The picture shows two real screens with the made-up example
+ * life from the product website.
  */
 import MadeBlock from './MadeBlock.astro';
 import screens from '../../assets/uploads/echo-app.webp';
@@ -11,9 +12,12 @@ import screens from '../../assets/uploads/echo-app.webp';
   id="echo"
   label="Own project"
   name="Echo"
-  what="An app for notes, to-dos and a diary, saved as plain files on your own device."
-  link={{ href: 'https://huixiang-app.github.io/', text: 'Product website' }}
+  what="One app for money, work, health and people. Every day you keep opens again, years later."
+  links={[
+    { href: 'https://huixiang-app.github.io/try/', text: 'Try it in your browser' },
+    { href: 'https://huixiang-app.github.io/', text: 'Product website' },
+  ]}
   image={screens}
-  alt="Two screens of the Echo app: Today, with a short list of to-dos, and Life, with a wheel that scores ten areas of life."
-  caption="Today and Life, with example data"
->I decide what it does, and AI writes the code. I use it every day, but it is not released yet.</MadeBlock>
+  alt="Two screens of the Echo app: Finance, with savings that last 7.4 months, and one day in 2019, with its to-dos and journal lines."
+  caption="Finance and one past day, with example data"
+>What you write stays in plain text files on your own device, with no account. I decide what it does, and AI writes the code. I use it every day on my Mac and iPhone. It is not released yet, but you can try a copy.</MadeBlock>

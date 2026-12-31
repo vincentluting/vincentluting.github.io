@@ -18,7 +18,7 @@
 ## Things I made
 
 - [Deep Dive](https://vincentluting.github.io/stories/#deep-dive): a career exploration product designed for my MBA thesis, with research notes
-- [Echo](https://vincentluting.github.io/stories/#echo): an app for notes, to-dos and a diary, in development; I decide what it does, and AI writes the code
+- [Echo](https://vincentluting.github.io/stories/#echo): one app for money, work, health and people, kept in plain text files on your own device; in development, with a copy to try in the browser at https://huixiang-app.github.io/try/; I decide what it does, and AI writes the code
 
 ## Contact
 
