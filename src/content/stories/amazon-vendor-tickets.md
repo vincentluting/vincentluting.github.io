@@ -2,7 +2,7 @@
 title: "Building web tools for Amazon’s catalog team"
 summary: "New colleagues on Amazon’s Dutch catalog team needed a simpler way to find the right systems and diagnose product listing issues."
 company: Amazon
-role: Senior Catalog Associate, then Subject Matter Expert
+role: E-Commerce Analyst, then Subject Matter Expert
 period: 2019 – 2021
 order: 4
 job: amazon

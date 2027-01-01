@@ -3,7 +3,7 @@ title: "Leading the Dutch roll-out of a machine-learning programme"
 shortTitle: "Leading a machine-learning roll-out at Amazon"
 summary: "Amazon’s Retail team asked us to fully enrich a long list of top products for the new Dutch store. The goal was at risk, because our process was manual."
 company: Amazon
-role: Senior Catalog Associate, then Subject Matter Expert
+role: E-Commerce Analyst, then Subject Matter Expert
 period: "2020"
 order: 1
 job: amazon

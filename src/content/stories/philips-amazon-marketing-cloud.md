@@ -3,7 +3,7 @@ title: "Building self-service Amazon Ads dashboards for Philips"
 shortTitle: "Amazon Ads dashboards for Philips"
 summary: "Philips’ global Amazon media team worked with manual Excel reports on its advertising. The team needed dashboards that people could use themselves."
 company: Philips (via OMD)
-role: Product Owner, Amazon Marketing Cloud
+role: Product Owner
 period: 2021 – 2023
 order: 3
 job: philips
