@@ -23,6 +23,17 @@ export const SiteSchema = z.object({
   googleSiteVerification: z.string().default(''),
 });
 
+/** What is written differently on the Chinese pages (site.zh.yaml). */
+export const SiteZhSchema = SiteSchema.pick({
+  role: true,
+  tagline: true,
+  headline: true,
+  heroIntro: true,
+  location: true,
+  description: true,
+  languages: true,
+});
+
 /** Something I made, with a link to it or to the story about it, if there is one. */
 export const MadeSchema = z.object({ name: str, what: str, href: optStr });
 

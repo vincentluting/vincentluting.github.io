@@ -43,6 +43,36 @@ Requires Node 22.12+ (see `.nvmrc`).
 `scripts/check-dist.mjs`, which fails the build if a `TODO(Vincent)` note, a drafting remark or a
 phone number reaches `dist/`. The notes stay in the Markdown source; they are never published.
 
+## Two languages
+
+English is at `/`, Chinese at `/zh/`. Both use the same templates
+(`src/pages/[...locale]/`), so a change to the design applies to both.
+
+- **Texts are written per language, not translated line by line.** They live in separate files:
+
+| | English | Chinese |
+|---|---|---|
+| Name, contact links, portrait | `src/data/site.yaml` | the same file |
+| Job title, home page intro, description | `src/data/site.yaml` | `src/data/site.zh.yaml` |
+| About, things I made | `src/data/about.yaml` | `src/data/about.zh.yaml` |
+| Posts | `src/content/posts/` | `src/content/zh/posts/` |
+| Case studies | `src/content/stories/` | `src/content/zh/stories/` |
+| Buttons, labels, page titles | `src/i18n/ui.ts` | the same file |
+| Deep Dive and Echo blocks | `src/components/work/` | the same files |
+| Share image | `public/og-default.png` | `public/og-zh.png` |
+
+- **A post does not need a translation.** Two posts with the same `slug` (or file name) are a
+  pair: the language switch goes from one to the other, and search engines are told (`hreflang`).
+  For a post without a twin the switch goes to the blog page of the other language, and that page
+  shows a link to the posts it does not have.
+- **Chinese font.** Noto Serif SC, cut down after the build to the characters each page uses
+  (`src/integrations/chinese-font.mjs`, under 100 KB a page). Sizes and line heights for Chinese are in
+  the `:lang(zh)` block of `src/styles/global.css`.
+
+How the Chinese should read: like telling a friend. Short everyday words, the facts first, no dashes, no
+"不是……而是……" for effect, no rows of three, no closing slogan. Never turn a translated quotation back into
+Chinese as if it were the original: paraphrase it or look the original up.
+
 ## Design rules
 
 A few fixed rules keep the site orderly as it grows. Follow them when you add

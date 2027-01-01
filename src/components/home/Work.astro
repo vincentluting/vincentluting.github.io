@@ -3,19 +3,21 @@ import GridSection from '../GridSection.astro';
 import ListRow from '../ListRow.astro';
 import MoreLink from '../MoreLink.astro';
 import { getStories, storyTransition } from '../../lib/stories';
-import { about } from '../../data';
+import { i18n } from '../../i18n';
+
+const { locale, t, l, about } = i18n(Astro.url);
 
 // The first three case studies (by `order`), then the things I made.
-const stories = (await getStories()).slice(0, 3);
+const stories = (await getStories(locale)).slice(0, 3);
 ---
 
 {stories.length > 0 && (
-  <GridSection id="work" eyebrow="Work" title="Selected work">
+  <GridSection id="work" eyebrow={t.nav.work} title={t.work.title}>
     <ol class="row-list">
       {stories.map((story) => (
         <li>
           <ListRow
-            href={`/stories/${story.id}/`}
+            href={l(`/stories/${story.id}/`)}
             meta={story.data.company}
             submeta={story.data.period}
             title={story.data.title}
@@ -27,14 +29,14 @@ const stories = (await getStories()).slice(0, 3);
     </ol>
     {about.made.length > 0 && (
       <>
-        <h3 class="eyebrow mt-16 mb-5">Things I made</h3>
+        <h3 class="eyebrow mt-16 mb-5">{t.work.made}</h3>
         <ul class="row-list lg:mt-0 lg:border-t">
           {about.made.map((m) => (
-            <li><ListRow href={m.href} title={m.name} description={m.what} headingLevel={4} indent /></li>
+            <li><ListRow href={m.href && l(m.href)} title={m.name} description={m.what} headingLevel={4} indent /></li>
           ))}
         </ul>
       </>
     )}
-    <MoreLink href="/stories/" class="mt-2 lg:mt-8">All work</MoreLink>
+    <MoreLink href={l('/stories/')} class="mt-2 lg:mt-8">{t.work.all}</MoreLink>
   </GridSection>
 )}

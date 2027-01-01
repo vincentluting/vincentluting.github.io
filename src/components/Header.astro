@@ -2,14 +2,23 @@
 import ThemeToggle from './ThemeToggle.astro';
 import MotionToggle from './MotionToggle.astro';
 import Seal from './ink/Seal.astro';
-import { site, cvUrl } from '../data';
+import { cvUrl } from '../data';
+import { LANG, i18n, other } from '../i18n';
+
+interface Props {
+  /** This page in the other language. */
+  twin: string;
+}
+const { twin } = Astro.props;
+const { locale, t, l, site } = i18n(Astro.url);
+const twinLang = LANG[other(locale)];
 
 const nav = [
-  { label: 'Work', href: '/stories/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Blog', href: '/posts/' },
+  { label: t.nav.work, href: l('/stories/') },
+  { label: t.nav.about, href: l('/about/') },
+  { label: t.nav.blog, href: l('/posts/') },
   // The footer on every page is the contact section.
-  { label: 'Contact', href: '#contact' },
+  { label: t.nav.contact, href: '#contact' },
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
@@ -17,12 +26,12 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
 
 <header class="site-header sticky top-0 z-40 border-b border-line/60 bg-paper" data-header>
   <div class="container-page flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
-    <a href="/" class="group -my-2 flex items-center gap-3 py-2 text-ink" aria-label={`${site.fullName}, home`}>
+    <a href={l('/')} class="group -my-2 flex items-center gap-3 py-2 text-ink" aria-label={t.home(site.fullName)}>
       <Seal size={28} class="transition-transform duration-500 ease-stamp group-hover:rotate-[-12deg]" />
       <span class="font-display text-[1.1875rem] leading-none font-medium tracking-[-0.01em]"><span class="sm:hidden">{site.name}</span><span class="hidden sm:inline">{site.fullName}</span></span>
     </a>
 
-    <nav class="ml-auto hidden items-center gap-1 md:flex" aria-label="Primary">
+    <nav class="ml-auto hidden items-center gap-1 md:flex" aria-label={t.navLabel}>
       {nav.map((item) => (
         <a
           href={item.href}
@@ -42,18 +51,28 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
         href={cvUrl}
         download
         class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-label text-ink transition-colors hover:border-ink sm:px-3.5"
-        aria-label="Download my CV (PDF)"
+        aria-label={t.downloadCv}
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
         CV
       </a>}
+      {/* The narrowest phones have no room for it here; it is in the menu as well. */}
+      <a
+        href={twin}
+        lang={twinLang}
+        hreflang={twinLang}
+        aria-label={`${t.switchTo}: ${t.switchLabel}`}
+        class="lang-switch tap-area hidden h-10 items-center justify-center rounded-full px-1.5 font-mono text-label text-muted transition-colors duration-300 hover:bg-surface hover:text-ink min-[22.5rem]:inline-flex sm:px-3"
+      >{t.switchTo}</a>
       <MotionToggle />
       <ThemeToggle />
       <button
         type="button"
         data-nav-toggle
         class="tap-area hidden size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface"
-        aria-label="Open menu"
+        aria-label={t.openMenu}
+        data-open={t.openMenu}
+        data-close={t.closeMenu}
         aria-expanded="false"
         aria-controls="mobile-nav"
       >
@@ -63,13 +82,14 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
   </div>
 
   <div id="mobile-nav" class="absolute inset-x-0 top-full border-y border-line bg-paper shadow-[0_18px_30px_-24px_rgb(0_0_0/0.35)] md:hidden" data-nav-panel>
-    <nav class="container-page flex flex-col pt-2 pb-5" aria-label="Mobile">
+    <nav class="container-page flex flex-col pt-2 pb-5" aria-label={t.navMobile}>
       {nav.map((item) => (
         <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class:list={['border-b border-line/70 py-3.5 font-display text-h3 last:border-b-0', isActive(item.href) ? 'text-accent' : 'text-ink']}>
           {item.label}
         </a>
       ))}
-      {cvUrl && <a href={cvUrl} download class="py-2.5 text-body text-accent">Download CV</a>}
+      <a href={twin} lang={twinLang} hreflang={twinLang} class="py-3.5 text-body text-muted min-[22.5rem]:hidden">{t.switchLabel}</a>
+      {cvUrl && <a href={cvUrl} download class="py-2.5 text-body text-accent">{t.downloadCv}</a>}
     </nav>
   </div>
 </header>
@@ -118,7 +138,7 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.close : toggle.dataset.open) ?? '');
     };
     toggle.addEventListener('click', () => setOpen(!isOpen()));
     panel.addEventListener('click', (event) => {

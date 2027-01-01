@@ -10,9 +10,11 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'astro/zod';
 import siteRaw from './site.yaml?raw';
+import siteZhRaw from './site.zh.yaml?raw';
 import aboutRaw from './about.yaml?raw';
+import aboutZhRaw from './about.zh.yaml?raw';
 import testimonialsRaw from './testimonials.yaml?raw';
-import { AboutSchema, TestimonialsFileSchema, SiteSchema } from './types';
+import { AboutSchema, TestimonialsFileSchema, SiteSchema, SiteZhSchema } from './types';
 
 function load<T extends z.ZodTypeAny>(file: string, schema: T, raw: string): z.infer<T> {
   let data: unknown;
@@ -43,6 +45,18 @@ export const cvUrl: string | undefined = (() => {
   return encodeURI(path);
 })();
 export const about = load('about.yaml', AboutSchema, aboutRaw);
+
+/**
+ * The texts of both languages. site.zh.yaml only holds what is written
+ * differently in Chinese; name, email, links and portrait come from site.yaml.
+ */
+export const content = {
+  en: { site, about },
+  zh: {
+    site: { ...site, ...load('site.zh.yaml', SiteZhSchema, siteZhRaw) },
+    about: load('about.zh.yaml', AboutSchema, aboutZhRaw),
+  },
+};
 export const testimonials = load('testimonials.yaml', TestimonialsFileSchema, testimonialsRaw).items;
 
 export type * from './types';

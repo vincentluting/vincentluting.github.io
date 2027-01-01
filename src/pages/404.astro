@@ -4,12 +4,14 @@ import PageHeader from '../components/PageHeader.astro';
 import Button from '../components/Button.astro';
 ---
 
-<BaseLayout title="Page not found" description="That page does not exist.">
+<BaseLayout title="Page not found" description="That page does not exist." translated={false}>
   <meta slot="head" name="robots" content="noindex" />
   <PageHeader eyebrow="404" title="This page does not exist." lead="The link might be old. Here are a couple of places to go instead.">
     <div class="mt-8 flex flex-wrap gap-3">
       <Button href="/">Back home</Button>
       <Button href="/stories/" variant="secondary">Work</Button>
     </div>
+    {/* GitHub Pages serves this one page for every wrong address, also under /zh/. */}
+    <p lang="zh-Hans" class="mt-10 text-muted">这个页面不存在，可能是链接旧了。<a href="/zh/" class="ink-link">去中文首页</a></p>
   </PageHeader>
 </BaseLayout>

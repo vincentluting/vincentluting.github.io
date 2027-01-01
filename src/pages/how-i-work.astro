@@ -10,7 +10,7 @@ if (!page) throw new Error('src/content/pages/how-i-work.md is missing');
 const { Content } = await render(page);
 ---
 
-<BaseLayout title={page.data.title} description={page.data.description}>
+<BaseLayout title={page.data.title} description={page.data.description} translated={false}>
   {/* Keep this draft unlisted while Vincent reviews it. */}
   <meta slot="head" name="robots" content="noindex" />
   <PageHeader eyebrow="How I work" title={page.data.title}>

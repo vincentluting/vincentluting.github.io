@@ -200,3 +200,114 @@ content:
         label: Body
         type: rich-text
         options: { format: markdown, media: images, path: posts }
+
+  # ---- 中文版 ----
+  - name: posts-zh
+    label: 中文文章
+    type: collection
+    path: src/content/zh/posts
+    filename: "{fields.slug}.md"
+    view:
+      primary: title
+      sort: date
+      order: desc
+      fields: [title, date, draft]
+    fields:
+      - { name: slug, label: 网址, type: string, required: true, description: '只用小写英文字母、数字和连字符，例如 first-winter-in-leiden。要是同一篇也有英文版，就写成和英文版一样的文件名，两边会自动互相链接' }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text, description: 文章列表和分享预览里显示的一两句话 }
+      - name: date
+        label: Date
+        type: date
+        options: { format: "yyyy-MM-dd" }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: draft, label: Draft (hide from site), type: boolean, default: false }
+      - { name: archive, label: Earlier note (list at the end of the blog page, not on the home page), type: boolean, default: false }
+      - { name: note, label: Note at the top, type: string, description: '例如 "Written in 2024, in the first months of my MBA."' }
+      - name: cover
+        label: Cover image
+        type: image
+        options: { media: images, path: posts }
+      - { name: coverAlt, label: Cover image description, type: string }
+      - name: body
+        label: Body
+        type: rich-text
+        options: { format: markdown, media: images, path: posts }
+
+  - name: site-zh
+    label: 中文首页和简介
+    type: file
+    path: src/data/site.zh.yaml
+    format: yaml
+    fields:
+      - { name: role, label: 职位, type: string, required: true }
+      - { name: tagline, label: 职位后面的小字, type: string }
+      - { name: headline, label: 首页大字介绍, type: text }
+      - { name: heroIntro, label: 首页说明, type: text }
+      - { name: location, label: 所在地, type: string }
+      - { name: description, label: 搜索引擎里的介绍, type: text, description: 最好不超过 80 个汉字 }
+      - name: languages
+        label: 语言
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 语言, type: string }
+          - { name: level, label: 水平, type: string }
+
+  - name: about-zh
+    label: 中文「关于我」
+    type: file
+    path: src/data/about.zh.yaml
+    format: yaml
+    fields:
+      - { name: intro, label: Story paragraphs, type: text, list: true, description: 每一项是一段 }
+      - { name: homeIntro, label: Short introduction for the home page, type: text }
+      - { name: hobbies, label: Outside work, type: string, list: true }
+      - name: made
+        label: Things I made (Work page and the Work section of the home page)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: what, label: What it is, type: string, required: true, description: 一句话 }
+          - { name: href, label: Link, type: string, description: '网址，或站内链接；没有页面就留空，那一行不显示箭头。链接为 /stories/#deep-dive 或 /stories/#echo 的那一项会在 Work 页显示成带截图的大块' }
+
+  - name: stories-zh
+    label: 中文案例（工作页）
+    type: collection
+    path: src/content/zh/stories
+    filename: "{fields.slug}.md"
+    view:
+      primary: title
+      sort: order
+      order: asc
+      fields: [title, company, order, draft]
+    fields:
+      - { name: slug, label: 网址, type: string, required: true, description: '只用小写英文字母、数字和连字符，例如 first-winter-in-leiden。要是同一篇也有英文版，就写成和英文版一样的文件名，两边会自动互相链接' }
+      - { name: title, label: Title, type: string, required: true, description: 像讲故事一样的标题，例如 "把机器学习项目带到亚马逊荷兰站" }
+      - { name: shortTitle, label: Short title for Google and the browser tab, type: string, description: '标题的缩短版，意思要和标题一致，最多约 45 个字符。标题本身不超过 45 个字符时留空' }
+      - { name: summary, label: Summary, type: text, required: true, description: Work 页列表和案例顶部的两三句话，忙的人只看这一段 }
+      - { name: company, label: Company, type: string, required: true }
+      - { name: role, label: My role / title, type: string, required: true }
+      - { name: period, label: Period, type: string, description: 例如 "2019 – 2021" }
+      - { name: order, label: Order, type: number, description: 数字越小越靠前 }
+      - { name: draft, label: Draft (hide from site), type: boolean, default: false }
+      - name: highlights
+        label: Public highlights
+        type: object
+        description: 用案例正文已有、可以公开的事实，各写一两句。
+        fields:
+          - { name: contribution, label: What I did, type: text, required: true }
+          - { name: outcome, label: What changed, type: text, required: true }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: href, label: URL, type: string }
+      - name: body
+        label: Story
+        type: rich-text
+        description: "建议小标题：当时的情况 / 我做了什么 / 结果，中间按事情本身起标题"
+        options: { format: markdown, media: images, path: stories }

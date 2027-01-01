@@ -1,6 +1,5 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import JsonLd from '../components/JsonLd.astro';
@@ -8,29 +7,33 @@ import ListRow from '../components/ListRow.astro';
 import TitleText from '../components/TitleText.astro';
 import MoreLink from '../components/MoreLink.astro';
 import Seal from '../components/ink/Seal.astro';
-import { site } from '../data';
+import { LANG, i18n, other } from '../i18n';
+import { getPosts, type Post } from '../lib/posts';
 import { resolveImage } from '../lib/images';
 
 interface Props {
-  post: CollectionEntry<'posts'>;
-  prev?: CollectionEntry<'posts'>;
-  next?: CollectionEntry<'posts'>;
+  post: Post;
+  prev?: Post;
+  next?: Post;
 }
 const { post, prev, next } = Astro.props;
+const { locale, t, l, site } = i18n(Astro.url);
+const translated = (await getPosts(other(locale))).some((p) => p.id === post.id);
 const { title, description, date, tags, coverAlt, note } = post.data;
 const cover = resolveImage(post.data.cover);
 
 const og = cover ? await getImage({ src: cover, format: 'jpg', width: 1200, quality: 82 }) : undefined;
-const ogPath = og?.src ?? '/og-default.png';
-const canonical = new URL(`/posts/${post.id}/`, site.url).toString();
+const ogPath = og?.src ?? (locale === 'zh' ? '/og-zh.png' : '/og-default.png');
+const canonical = new URL(l(`/posts/${post.id}/`), site.url).toString();
 ---
 
-<BaseLayout title={title} description={description} image={ogPath} type="article" publishedTime={date.toISOString()}>
+<BaseLayout title={title} description={description} image={ogPath} type="article" publishedTime={date.toISOString()} translated={translated} fallback="/posts/">
   <JsonLd
     slot="head"
     data={{
       '@type': 'BlogPosting',
       headline: title,
+      inLanguage: LANG[locale],
       description,
       datePublished: date.toISOString(),
       image: new URL(ogPath, site.url).toString(),
@@ -44,7 +47,7 @@ const canonical = new URL(`/posts/${post.id}/`, site.url).toString();
     <div class="page-grid">
       <!-- Meta on the left (on one line on phones), the post on the right. -->
       <div class="mb-3 lg:sticky lg:top-28 lg:col-span-4 lg:-mt-[2px] lg:mb-0 lg:self-start">
-        <p class="eyebrow"><a href="/posts/" class="tap-area inline-block"><span class="ink-link">Blog</span></a></p>
+        <p class="eyebrow"><a href={l('/posts/')} class="tap-area inline-block"><span class="ink-link">{t.nav.blog}</span></a></p>
         <ul class="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-mono text-meta text-muted lg:mt-5 lg:flex-col lg:gap-y-1.5">
           <li><FormattedDate date={date} /></li>
           {tags.length > 0 && <li aria-hidden="true" class="lg:hidden">·</li>}
@@ -72,15 +75,15 @@ const canonical = new URL(`/posts/${post.id}/`, site.url).toString();
         <footer class="mt-20 max-w-[38rem]">
           <p class="flex items-center gap-3 border-t border-line pt-6 text-muted">
             <Seal size={32} stamp />
-            <span>Written by <a href="/about/" class="ink-link">{site.fullName}</a>.</span>
+            <span>{t.writtenBy.before}<a href={l('/about/')} class="ink-link">{site.fullName}</a>{t.writtenBy.after}</span>
           </p>
           {(prev || next) && (
-            <ul class="mt-8 divide-y divide-line border-y border-line" aria-label="Other posts">
-              {prev && <li><ListRow href={`/posts/${prev.id}/`} meta="Older" title={prev.data.title} headingLevel={2} /></li>}
-              {next && <li><ListRow href={`/posts/${next.id}/`} meta="Newer" title={next.data.title} headingLevel={2} /></li>}
+            <ul class="mt-8 divide-y divide-line border-y border-line" aria-label={t.blog.others}>
+              {prev && <li><ListRow href={l(`/posts/${prev.id}/`)} meta={t.blog.older} title={prev.data.title} headingLevel={2} /></li>}
+              {next && <li><ListRow href={l(`/posts/${next.id}/`)} meta={t.blog.newer} title={next.data.title} headingLevel={2} /></li>}
             </ul>
           )}
-          <MoreLink href="/posts/" class="mt-6">All posts</MoreLink>
+          <MoreLink href={l('/posts/')} class="mt-6">{t.blog.all}</MoreLink>
         </footer>
       </div>
     </div>

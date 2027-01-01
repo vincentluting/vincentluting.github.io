@@ -5,7 +5,13 @@
  * compound ("self-service") is never split. A long compound may still break at
  * its hyphen, or it would not fit on a phone. (inline-block and not nowrap:
  * Chrome stops balancing the lines of a title that holds a nowrap span.)
+ *
+ * Chinese has no spaces, so a browser may break a line in the middle of a
+ * word (机器学 / 习). There the title is cut into words at build time, and a
+ * line can only break between two of them.
  */
+import { localeOf } from '../i18n';
+
 interface Props {
   text: string;
 }
@@ -13,8 +19,20 @@ const SMALL_WORD = /(?<![\p{L}\p{N}’'-])(a|an|the|of|in|on|at|to|for|and|or|by
 const NAME = /\b(Amazon) (Ads)\b/g;
 const COMPOUND = /([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/u;
 
+const zh = localeOf(Astro.url) === 'zh';
+const words: string[] = [];
+if (zh) {
+  for (const { segment } of new Intl.Segmenter('zh', { granularity: 'word' }).segment(Astro.props.text)) {
+    // Punctuation stays with the word before it, an opening mark with the word after it.
+    const joins = /^[\s，。？！：；、）》」”’…·]+$/u.test(segment) || /[（《「“‘]$/u.test(words.at(-1) ?? '');
+    if (joins && words.length) words[words.length - 1] += segment;
+    else words.push(segment);
+  }
+}
+
 // Splitting on a captured group puts the compounds at the odd positions.
 const parts = Astro.props.text.replace(SMALL_WORD, '$1\u00a0').replace(NAME, '$1\u00a0$2').split(COMPOUND);
 ---
 
-{parts.map((part, i) => (i % 2 === 1 && part.length <= 12 ? <span class="inline-block">{part}</span> : part))}
+{zh && <span class="[word-break:keep-all] [overflow-wrap:anywhere]">{words.map((word, i) => <>{i > 0 && <wbr />}{word}</>)}</span>}
+{!zh && parts.map((part, i) => (i % 2 === 1 && part.length <= 12 ? <span class="inline-block">{part}</span> : part))}

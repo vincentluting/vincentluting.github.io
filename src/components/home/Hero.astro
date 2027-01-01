@@ -6,7 +6,10 @@ import Arrow from '../Arrow.astro';
 import MoreLink from '../MoreLink.astro';
 import InkWash from '../ink/InkWash.astro';
 import Seal from '../ink/Seal.astro';
-import { site } from '../../data';
+import TitleText from '../TitleText.astro';
+import { i18n } from '../../i18n';
+
+const { t, site } = i18n(Astro.url);
 
 const portrait = resolveImage(site.portrait);
 ---
@@ -23,17 +26,17 @@ const portrait = resolveImage(site.portrait);
           <span>{site.role} <span aria-hidden="true">·</span> {site.tagline}</span>
         </p>
         <h1 class="text-display font-normal">
-          Hi, I’m <em class="text-accent">{site.preferredName}</em>.
+          {t.hero.hello}<span class="inline-block">{t.hero.before}<em class="text-accent">{site.preferredName}</em>{t.hero.after}</span>
         </h1>
-        <p class="mt-6 max-w-[24ch] text-h3 font-normal md:mt-8">{site.headline}</p>
+        <p class="mt-6 max-w-[24ch] text-h3 font-normal md:mt-8"><TitleText text={site.headline} /></p>
         {site.heroIntro && <p class="mt-5 max-w-[30rem] text-muted">{site.heroIntro}</p>}
 
         <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 md:mt-10">
           <Button href="#work">
-            Explore my work
+            {t.hero.work}
             <Arrow class="transition-transform duration-300 group-hover:translate-x-0.5" />
           </Button>
-          <MoreLink href="#contact" arrow={false}>Get in touch</MoreLink>
+          <MoreLink href="#contact" arrow={false}>{t.hero.contact}</MoreLink>
         </div>
       </div>
 

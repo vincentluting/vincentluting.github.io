@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../../../layouts/PostLayout.astro';
+import { LOCALES, localeParam } from '../../../i18n';
+import { getPosts, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const perLocale = await Promise.all(
+    LOCALES.map(async (locale) => {
+      const posts = (await getPosts(locale)).reverse();
+      return posts.map((post, i) => ({
+        params: { locale: localeParam(locale), id: post.id },
+        props: { post, prev: posts[i - 1], next: posts[i + 1] },
+      }));
+    }),
+  );
+  return perLocale.flat();
+}
+
+interface Props {
+  post: Post;
+  prev?: Post;
+  next?: Post;
+}
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+---
+
+<PostLayout post={post} prev={prev} next={next}>
+  <Content />
+</PostLayout>

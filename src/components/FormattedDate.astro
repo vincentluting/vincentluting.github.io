@@ -1,4 +1,6 @@
 ---
+import { localeOf } from '../i18n';
+
 interface Props {
   date: Date;
   class?: string;
@@ -7,5 +9,5 @@ const { date, class: className = '' } = Astro.props;
 ---
 
 <time datetime={date.toISOString()} class={className}>
-  {date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
+  {date.toLocaleDateString(localeOf(Astro.url) === 'zh' ? 'zh-CN' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
 </time>

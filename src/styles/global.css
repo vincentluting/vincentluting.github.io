@@ -25,6 +25,12 @@
      lighter than the page, or the torn border reads as a black hole. */
   --photo-paper: #fbf8f2;
   color-scheme: light;
+  /* "VL Song" holds only the Chinese characters a page uses; the build makes
+     it (src/integrations/chinese-font.mjs). The names after it are for
+     `npm run dev` and for a visitor whose browser did not get the font. */
+  --song: "VL Song", "Noto Serif SC", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun";
+  --font-serif-stack: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, var(--song), serif;
+  --font-mono-stack: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, var(--song), monospace;
 }
 .dark {
   --paper: #131210;
@@ -50,9 +56,9 @@
 html[data-motion="off"] { scroll-behavior: auto; }
 
 @theme inline {
-  --font-display: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--font-serif-stack);
+  --font-sans: var(--font-serif-stack);
+  --font-mono: var(--font-mono-stack);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -565,6 +571,51 @@ html[data-motion="off"]::view-transition-new(root) {
   color: var(--shiki-dark) !important;
   background-color: var(--shiki-dark-bg) !important;
 }
+
+/* ---------- Chinese pages (/zh/) ----------
+   Chinese characters fill their whole square, so the same size looks larger
+   and the same line height looks tighter than in English. Headings are a step
+   smaller, lines further apart, and nothing is letterspaced closer. The song
+   face comes first for Chinese quotation marks, which share their code with
+   the English ones; it has no Latin letters, so those stay in Newsreader. */
+:root:lang(zh) {
+  --font-serif-stack: "VL Song", "Newsreader Variable", Georgia, var(--song), serif;
+  --font-mono-stack: "VL Song", "IBM Plex Mono", ui-monospace, Menlo, var(--song), monospace;
+  --text-meta: 0.8125rem;
+  --text-label: 0.875rem;
+  --text-body--line-height: 1.85;
+  --text-lead: clamp(1.1875rem, 1.13rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.8;
+  --text-title: clamp(1.25rem, 1.12rem + 0.6vw, 1.5625rem);
+  --text-title--line-height: 1.45;
+  --text-h3: clamp(1.4375rem, 1.26rem + 0.75vw, 1.8125rem);
+  --text-h3--line-height: 1.5;
+  --text-h2: clamp(1.75rem, 1.32rem + 1.8vw, 2.75rem);
+  --text-h2--line-height: 1.32;
+  --text-h1: clamp(2.125rem, 1.42rem + 3vw, 3.75rem);
+  --text-h1--line-height: 1.25;
+  --text-display: clamp(2.625rem, 1.2rem + 6vw, 6rem);
+  --text-display--line-height: 1.12;
+  line-break: strict;
+  text-autospace: normal; /* a little air between 中文 and Latin, also where no space was typed */
+}
+body:lang(zh) { line-height: 1.85; }
+:is(h1, h2, h3, .font-display, .text-h1, .text-h2, .text-display):lang(zh) { letter-spacing: 0; }
+.eyebrow:lang(zh) { font-size: 0.8125rem; letter-spacing: 0.1em; }
+.prose:lang(zh) { line-height: 1.95; }
+.prose:lang(zh) :where(h2, h3) { font-weight: 600; line-height: 1.5; }
+.prose:lang(zh) :where(h2) { font-size: 1.375rem; }
+@media (width >= 48rem) {
+  .prose:lang(zh) { font-size: 1.1875rem; }
+  .prose:lang(zh) :where(h2) { font-size: 1.625rem; }
+}
+/* Balanced lines of running text break in the middle of words; only titles,
+   which are cut into words (TitleText.astro), are balanced. */
+.text-balance:lang(zh) { text-wrap: pretty; }
+/* Chinese has no italics; a slanted character is a distorted one. */
+.prose:lang(zh) :where(em, blockquote) { font-style: normal; }
+/* One square character fills the two lines of the drop cap. */
+.dropcap:lang(zh)::first-letter { margin-right: 0.1em; }
 
 /* ---------- Print ----------
    Hiring managers print or save a story or the CV page before an interview.

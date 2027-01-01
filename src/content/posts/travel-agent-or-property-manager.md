@@ -12,7 +12,7 @@ Printing tickets and collecting payment.
 
 Now imagine you manage buildings. The same kind of tool takes over your sales records and checks your rents against the market. What is left for you? Negotiating with architects, getting loans, and meeting with the board.
 
-Same technology, opposite result. The travel agent loses the interesting part of the job and keeps the simple part. The property manager loses the paperwork and keeps the part that needs experience.
+The technology is the same, but the two jobs go in opposite directions. The travel agent loses the interesting part of the job and keeps the simple part. The property manager loses the paperwork and keeps the part that needs experience.
 
 These two examples come from the fourth Economic Index report by Anthropic, the company that makes the AI model Claude. They looked at one million conversations with Claude from one week in November 2025 and asked what kind of work people were bringing to it. Most of the report is about numbers. But this small exercise, removing the tasks AI can do and looking at what is left, is the part I keep coming back to.
 
@@ -91,7 +91,7 @@ For now, I think I am closer to the property manager. The parts of my work that 
 
 But I wrote "for now" for a reason. This report is one week of data from November 2025. I am reading it more than half a year later, and the models have changed again since then. Every new report will move the line a little.
 
-I can't guess where the line will be. What I can do is stay good at checking the work, and get better at the part that needs a person. The travel agent in the report keeps the tickets and the payments. I would rather keep the people.
+I can't guess where the line will be. What I can do is stay good at checking the work, and get better at the part that needs a person. The travel agent in the report is left with tickets and payments. I would like to be left with the part that is about people.
 
 ---
 

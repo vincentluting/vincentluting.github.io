@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import chineseFont from './src/integrations/chinese-font.mjs';
 
 /**
  * Stories and pages keep `<!-- TODO(Vincent): ... -->` notes in their
@@ -41,20 +42,27 @@ export default defineConfig({
   devToolbar: { enabled: false },
   prefetch: true,
   // /how-i-work/ remains unlisted while Vincent reviews the draft.
-  integrations: [sitemap({ filter: (page) => !page.includes('/how-i-work/') }), stripHtmlComments()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/how-i-work/'),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-Hans' } },
+    }),
+    stripHtmlComments(),
+    chineseFont(),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
   redirects: {
-    '/notes': '/posts',
-    '/tags': '/posts',
-    '/tags/ai': '/posts',
-    '/projects': '/stories',
-    '/experience': '/about',
-    '/now': '/about',
-    '/stories/huawei-forecasting': '/stories',
-    '/stories/mailbox-migration': '/stories',
-    '/stories/deep-dive': '/stories',
+    '/notes': '/posts/',
+    '/tags': '/posts/',
+    '/tags/ai': '/posts/',
+    '/projects': '/stories/',
+    '/experience': '/about/',
+    '/now': '/about/',
+    '/stories/huawei-forecasting': '/stories/',
+    '/stories/mailbox-migration': '/stories/',
+    '/stories/deep-dive': '/stories/',
   },
   markdown: {
     shikiConfig: {

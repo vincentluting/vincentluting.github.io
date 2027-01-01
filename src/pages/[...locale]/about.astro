@@ -1,27 +1,30 @@
 ---
 import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '../components/Button.astro';
-import Arrow from '../components/Arrow.astro';
-import Signature from '../components/ink/Signature.astro';
-import Seal from '../components/ink/Seal.astro';
-import JsonLd from '../components/JsonLd.astro';
-import { resolveImage } from '../lib/images';
-import { about, site } from '../data';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import Arrow from '../../components/Arrow.astro';
+import Signature from '../../components/ink/Signature.astro';
+import Seal from '../../components/ink/Seal.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { resolveImage } from '../../lib/images';
+import { i18n, localePaths } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const { t, l, about, site } = i18n(Astro.url);
 
 const portrait = resolveImage(site.portrait);
 ---
 
 <BaseLayout
-  title="About"
-  fullTitle={`About ${site.fullName}`}
-  description="How I came to the Netherlands to study Dutch and stayed: where I come from, what I like doing, and life outside work."
+  title={t.nav.about}
+  fullTitle={t.about.fullTitle(site.fullName)}
+  description={t.about.description}
 >
   <JsonLd
     slot="head"
     data={{
       '@type': 'ProfilePage',
-      url: `${site.url}/about/`,
+      url: `${site.url}${l('/about/')}`,
       mainEntity: { '@id': `${site.url}/#person` },
     }}
   />
@@ -30,9 +33,9 @@ const portrait = resolveImage(site.portrait);
          the title and the story in the right eight. Below that the story comes
          first; on tablets the facts then stand beside the portrait. -->
     <div class="page-grid">
-      <p class="eyebrow lg:col-span-4 lg:-mt-[3px]">About</p>
+      <p class="eyebrow lg:col-span-4 lg:-mt-[3px]">{t.nav.about}</p>
       <div class="min-w-0 lg:col-span-8">
-        <h1 class="text-h1 font-normal" data-ink-title>From Leiden to here</h1>
+        <h1 class="text-h1 font-normal" data-ink-title>{t.about.title}</h1>
       </div>
 
       <div class="min-w-0 lg:col-span-8 lg:col-start-5 lg:row-start-2">
@@ -43,8 +46,8 @@ const portrait = resolveImage(site.portrait);
         </div>
         <Signature class="mt-10 h-20 w-auto max-w-full md:h-24" />
         <div class="mt-10">
-          <Button href="/stories/">
-            See my work
+          <Button href={l('/stories/')}>
+            {t.about.seeWork}
             <Arrow class="transition-transform duration-300 group-hover:translate-x-0.5" />
           </Button>
         </div>
@@ -65,7 +68,7 @@ const portrait = resolveImage(site.portrait);
           <Seal size={46} stamp class="absolute -right-3 -bottom-3" />
         </figure>
         <div data-reveal style="--d: 160ms">
-          <h2 class="eyebrow">Languages</h2>
+          <h2 class="eyebrow">{t.about.languages}</h2>
           <ul class="mt-4 divide-y divide-line border-y border-line">
             {site.languages.map((l) => (
               <li class="py-3">
@@ -80,7 +83,7 @@ const portrait = resolveImage(site.portrait);
         </div>
         {about.hobbies.length > 0 && (
           <div data-reveal style="--d: 200ms">
-            <h2 class="eyebrow">Outside work</h2>
+            <h2 class="eyebrow">{t.about.hobbies}</h2>
             <ul class="mt-4 divide-y divide-line border-y border-line [&>li]:py-2.5">
               {about.hobbies.map((h) => <li>{h}</li>)}
             </ul>

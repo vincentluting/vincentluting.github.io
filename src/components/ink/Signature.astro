@@ -1,13 +1,14 @@
 ---
-import { site } from '../../data';
+import { i18n } from '../../i18n';
 import { signature, signatureBox } from '../../lib/shapes';
 
 interface Props {
   class?: string;
 }
+const { t, site } = i18n(Astro.url);
 const { class: className = '' } = Astro.props;
 ---
 
-<svg class:list={['signature text-ink', className]} viewBox={signatureBox} role="img" aria-label={`Signed, ${site.preferredName}`}>
+<svg class:list={['signature text-ink', className]} viewBox={signatureBox} role="img" aria-label={t.signed(site.preferredName)}>
   <path d={signature} fill="currentColor"></path>
 </svg>

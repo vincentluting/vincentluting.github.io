@@ -4,7 +4,7 @@
  * A mailto link alone dead-ends for people without a mail app; the text and
  * the link keep working with JavaScript off, the button only adds copying.
  */
-import { site } from '../data';
+import { i18n } from '../i18n';
 
 interface Props {
   class?: string;
@@ -12,6 +12,7 @@ interface Props {
   large?: boolean;
 }
 const { class: className = '', large = false } = Astro.props;
+const { t, site } = i18n(Astro.url);
 ---
 
 <p class:list={['flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-label', className]} data-copy-email>
@@ -19,10 +20,12 @@ const { class: className = '', large = false } = Astro.props;
   <button
     type="button"
     class="tap-area hidden min-h-8 rounded-full border border-line px-3.5 text-meta tracking-[0.04em] text-muted transition-colors duration-300 hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    aria-label="Copy email address"
+    aria-label={t.copyLabel}
     data-copy={site.email}
+    data-copied={t.copied}
+    data-failed={t.copyFailed}
   >
-    Copy
+    {t.copy}
   </button>
   <span class="text-meta text-muted" aria-live="polite" data-copy-status></span>
 </p>
@@ -35,9 +38,9 @@ const { class: className = '', large = false } = Astro.props;
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.copy ?? '');
-        if (status) status.textContent = 'Copied';
+        if (status) status.textContent = btn.dataset.copied ?? '';
       } catch {
-        if (status) status.textContent = 'Select the address to copy it';
+        if (status) status.textContent = btn.dataset.failed ?? '';
       }
       window.setTimeout(() => status && (status.textContent = ''), 2500);
     });

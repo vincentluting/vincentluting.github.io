@@ -1,14 +1,17 @@
 ---
 import { getImage } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import JsonLd from '../components/JsonLd.astro';
-import Hero from '../components/home/Hero.astro';
-import Work from '../components/home/Work.astro';
-import About from '../components/home/About.astro';
-import Blog from '../components/home/Blog.astro';
-import PageInk from '../components/ink/PageInk.astro';
-import { resolveImage } from '../lib/images';
-import { site } from '../data';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Hero from '../../components/home/Hero.astro';
+import Work from '../../components/home/Work.astro';
+import About from '../../components/home/About.astro';
+import Blog from '../../components/home/Blog.astro';
+import PageInk from '../../components/ink/PageInk.astro';
+import { resolveImage } from '../../lib/images';
+import { LANG, i18n, localePaths } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale, t, l, site } = i18n(Astro.url);
 
 // One Person entity for the whole site. /about/ and every story refer to it
 // by its @id, so search engines see one person, not several.
@@ -20,7 +23,8 @@ const graph = {
       '@type': 'WebSite',
       '@id': `${site.url}/#website`,
       name: site.fullName,
-      url: `${site.url}/`,
+      url: `${site.url}${l('/')}`,
+      inLanguage: LANG[locale],
       publisher: { '@id': personId },
     },
     {
@@ -42,7 +46,7 @@ const graph = {
 };
 ---
 
-<BaseLayout title={`${site.fullName} · ${site.role} in Utrecht`} description={site.description}>
+<BaseLayout title={t.homeTitle(site.fullName, site.role)} description={site.description}>
   <JsonLd slot="head" data={graph} />
   <PageInk />
   <Hero />

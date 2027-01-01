@@ -1,0 +1,14 @@
+# 中文页面上和英文写得不一样的部分。姓名、邮箱、链接、照片都在 site.yaml 里，两边共用。
+role: IT 项目经理
+tagline: 荷兰乌得勒支
+headline: 工作八年，离技术越来越近。
+heroIntro: 先后在华为、亚马逊、飞利浦和腾讯做过事。2024 年开始学 AI，现在会用它给自己做些小应用和网站。
+location: 荷兰乌得勒支
+description: Vincent Lu，IT 项目经理，住在荷兰乌得勒支。这里有我在腾讯、飞利浦和亚马逊做过的项目，自己做的职业测评工具 Deep Dive，还有一些关于 AI 和工作的文章。
+languages:
+  - name: 中文
+    level: 母语
+  - name: 英语
+    level: 工作语言
+  - name: 荷兰语
+    level: B2 · NT2 国家考试 II · 荷兰语言学硕士

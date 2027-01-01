@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import GridSection from '../../../components/GridSection.astro';
+import ListRow from '../../../components/ListRow.astro';
+import DeepDive from '../../../components/work/DeepDive.astro';
+import Echo from '../../../components/work/Echo.astro';
+import { getStories, storyTransition } from '../../../lib/stories';
+import { i18n, localePaths } from '../../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale, t, l, about } = i18n(Astro.url);
+
+const stories = await getStories(locale);
+const { description } = t.work;
+
+// Something I made that links to its own block on this page is shown as that
+// block, with a picture; the others are ordinary rows.
+const blocks = new Map([['/stories/#deep-dive', DeepDive], ['/stories/#echo', Echo]]);
+const made = about.made.map((m) => ({ ...m, Block: blocks.get(m.href ?? '') }));
+---
+
+<BaseLayout title={t.work.title} description={description}>
+  <PageHeader eyebrow={t.nav.work} title={t.work.title} lead={description} />
+
+  {stories.length > 0 && (
+    <GridSection title={t.work.cases} size="group" rule>
+      <ol class="row-list">
+        {stories.map((story) => (
+          <li>
+            <ListRow
+              href={l(`/stories/${story.id}/`)}
+              meta={story.data.company}
+              submeta={story.data.period}
+              title={story.data.title}
+              description={story.data.summary}
+              outcome={story.data.highlights?.outcome}
+              transitionName={storyTransition(story.id)}
+            />
+          </li>
+        ))}
+      </ol>
+    </GridSection>
+  )}
+
+  {made.length > 0 && (
+    <GridSection id="made" title={t.work.made} size="group" rule>
+      <ul class="row-list">
+        {made.map(({ Block, name, what, href }) => (
+          <li>{Block ? <Block /> : <ListRow href={href && l(href)} title={name} description={what} indent />}</li>
+        ))}
+      </ul>
+    </GridSection>
+  )}
+</BaseLayout>

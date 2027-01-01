@@ -72,6 +72,6 @@ I am still in the Netherlands. The two years became more than ten.
 
 If the survey had asked me, I think my answer about money would have been close to zero. Not because I was never lonely, but because the things that helped never cost much. A train ticket to see a friend. A coffee that went on for two hours. Enough Dutch to understand the joke at a birthday party, and not just laugh one second after everyone else.
 
-If I could add one question to that survey, it would be Liu Ying's question. Not "how lonely are you?" and not "how much do you spend?", but this one: if you were in hospital tonight, who would you call?
+If I could add one question to that survey, it would be Liu Ying's question: if you were in hospital tonight, who would you call?
 
-I think the answer would tell you more than all 56 pages. And unlike almost everything else in the report, nobody can sell it to you.
+I think the answer would tell you more than all 56 pages.

@@ -20,6 +20,11 @@
 - [Deep Dive](https://vincentluting.github.io/stories/#deep-dive): a career exploration product designed for my MBA thesis, with research notes
 - [Echo](https://vincentluting.github.io/stories/#echo): one app for money, work, health and people, kept in plain text files on your own device; in development, with a copy to try in the browser at https://huixiang-app.github.io/try/; I decide what it does, and AI writes the code
 
+## Chinese version
+
+- [中文首页](https://vincentluting.github.io/zh/): the whole site in Chinese; some posts may exist in one language only
+- [中文文章](https://vincentluting.github.io/zh/posts/)
+
 ## Contact
 
 - Email: vincentluting@gmail.com

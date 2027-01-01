@@ -1,21 +1,26 @@
 ---
 import { render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import JsonLd from '../../components/JsonLd.astro';
-import Seal from '../../components/ink/Seal.astro';
-import Button from '../../components/Button.astro';
-import ListRow from '../../components/ListRow.astro';
-import TitleText from '../../components/TitleText.astro';
-import MoreLink from '../../components/MoreLink.astro';
-import { getStories, storyTransition, type Story } from '../../lib/stories';
-import { site } from '../../data';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JsonLd from '../../../components/JsonLd.astro';
+import Seal from '../../../components/ink/Seal.astro';
+import Button from '../../../components/Button.astro';
+import ListRow from '../../../components/ListRow.astro';
+import TitleText from '../../../components/TitleText.astro';
+import MoreLink from '../../../components/MoreLink.astro';
+import { getStories, storyTransition, type Story } from '../../../lib/stories';
+import { LANG, LOCALES, i18n, localeParam, other } from '../../../i18n';
 
 export async function getStaticPaths() {
-  const stories = await getStories();
-  return stories.map((story, i) => ({
-    params: { id: story.id },
-    props: { story, next: stories[(i + 1) % stories.length] },
-  }));
+  const perLocale = await Promise.all(
+    LOCALES.map(async (locale) => {
+      const stories = await getStories(locale);
+      return stories.map((story, i) => ({
+        params: { locale: localeParam(locale), id: story.id },
+        props: { story, next: stories[(i + 1) % stories.length] },
+      }));
+    }),
+  );
+  return perLocale.flat();
 }
 
 interface Props {
@@ -23,17 +28,20 @@ interface Props {
   next: Story;
 }
 const { story, next } = Astro.props;
+const { locale, t, l, site } = i18n(Astro.url);
+const translated = (await getStories(other(locale))).some((s) => s.id === story.id);
 const { Content } = await render(story);
 const { title, shortTitle, summary, company, role, period, highlights, links } = story.data;
-const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
+const canonical = new URL(l(`/stories/${story.id}/`), site.url).toString();
 ---
 
-<BaseLayout title={shortTitle || title} description={summary} type="article">
+<BaseLayout title={shortTitle || title} description={summary} type="article" translated={translated} fallback="/stories/">
   <JsonLd
     slot="head"
     data={{
       '@type': 'Article',
       headline: title,
+      inLanguage: LANG[locale],
       description: summary,
       url: canonical,
       mainEntityOfPage: canonical,
@@ -45,7 +53,7 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
     <div class="page-grid">
       <!-- Meta on the left (on one line on phones), the case study on the right. -->
       <div class="mb-3 lg:sticky lg:top-28 lg:col-span-4 lg:-mt-[2px] lg:mb-0 lg:self-start">
-        <p class="eyebrow"><a href="/stories/" class="tap-area inline-block"><span class="ink-link">Work</span></a></p>
+        <p class="eyebrow"><a href={l('/stories/')} class="tap-area inline-block"><span class="ink-link">{t.nav.work}</span></a></p>
         <ul class="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-mono text-meta text-muted lg:mt-5 lg:flex-col lg:gap-y-1.5">
           <li>{company}</li>
           <li aria-hidden="true" class="lg:hidden">·</li>
@@ -64,11 +72,11 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
           {highlights && (
             <dl class="mt-10 max-w-[38rem] divide-y divide-line border-y border-line [&>div]:py-4">
               <div class="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
-                <dt class="eyebrow sm:pt-[0.4rem]">What I did</dt>
+                <dt class="eyebrow sm:pt-[0.4rem]">{t.work.did}</dt>
                 <dd class="text-balance">{highlights.contribution}</dd>
               </div>
               <div class="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
-                <dt class="eyebrow sm:pt-[0.4rem]">What changed</dt>
+                <dt class="eyebrow sm:pt-[0.4rem]">{t.work.changed}</dt>
                 <dd class="text-balance">{highlights.outcome}</dd>
               </div>
             </dl>
@@ -82,7 +90,7 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
         <footer class="mt-20 max-w-[38rem]">
           <p class="flex items-center gap-3 border-t border-line pt-6 text-muted">
             <Seal size={32} stamp />
-            <span>Written by <a href="/about/" class="ink-link">{site.fullName}</a>.</span>
+            <span>{t.writtenBy.before}<a href={l('/about/')} class="ink-link">{site.fullName}</a>{t.writtenBy.after}</span>
           </p>
           {links.length > 0 && (
             <div class="mt-6 flex flex-wrap gap-3">
@@ -92,8 +100,8 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
           {next.id !== story.id && (
             <div class="mt-8 border-y border-line">
               <ListRow
-                href={`/stories/${next.id}/`}
-                meta="Next case study"
+                href={l(`/stories/${next.id}/`)}
+                meta={t.work.next}
                 submeta={next.data.company}
                 title={next.data.title}
                 headingLevel={2}
@@ -101,7 +109,7 @@ const canonical = new URL(`/stories/${story.id}/`, site.url).toString();
               />
             </div>
           )}
-          <MoreLink href="/stories/" class="mt-6">All case studies</MoreLink>
+          <MoreLink href={l('/stories/')} class="mt-6">{t.work.allCases}</MoreLink>
         </footer>
       </div>
     </div>

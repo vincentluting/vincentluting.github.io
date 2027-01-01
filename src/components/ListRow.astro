@@ -15,6 +15,7 @@
  */
 import Arrow from './Arrow.astro';
 import TitleText from './TitleText.astro';
+import { i18n } from '../i18n';
 
 interface Props {
   href?: string;
@@ -35,6 +36,7 @@ interface Props {
   transitionName?: string;
 }
 const { href, title, meta, submeta, description, outcome, size = 'title', headingLevel = 3, indent = false, transitionName } = Astro.props;
+const { t } = i18n(Astro.url);
 const H = (`h${headingLevel}`) as 'h2' | 'h3' | 'h4';
 const Row = href ? 'a' : 'div';
 const external = /^https?:\/\//.test(href ?? '');
@@ -68,7 +70,7 @@ const titleSize = size === 'title' ? 'text-title' : 'text-lead leading-[1.35]';
       style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
     >
       <TitleText text={title} />
-      {external && <span class="sr-only"> (opens another site)</span>}
+      {external && <span class="sr-only"> {t.opensOther}</span>}
     </H>
     {description && <span class="mt-2 block max-w-[34rem] text-muted">{description}</span>}
     {outcome && <span class:list={['mt-2 block max-w-[34rem] text-balance', !description && 'text-muted']}>{outcome}</span>}

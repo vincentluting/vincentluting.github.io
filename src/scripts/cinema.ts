@@ -127,7 +127,7 @@ function headerScene() {
 }
 
 // Reading pages keep a plain pointer: no trail over the text people read.
-const readingPage = () => /^\/(stories|posts)\/./.test(location.pathname);
+const readingPage = () => /^(\/zh)?\/(stories|posts)\/./.test(location.pathname);
 
 export function start() {
   if (running) return;

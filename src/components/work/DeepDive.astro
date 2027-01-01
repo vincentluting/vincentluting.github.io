@@ -2,15 +2,37 @@
 /** Deep Dive on the Work page. On the home page it is one row of "Things I made", linking here. */
 import MadeBlock from './MadeBlock.astro';
 import report from '../../assets/uploads/deep-dive-report.webp';
+import { i18n } from '../../i18n';
+
+const text = {
+  en: {
+    label: 'MBA thesis project',
+    what: 'A career exploration tool for people thinking about their next move.',
+    link: 'Project and research',
+    alt: 'Example Deep Dive report showing suggested career directions and why they may fit.',
+    caption: 'Example career report',
+  },
+  zh: {
+    label: 'MBA 毕业项目',
+    what: '给正在想下一步怎么走的人用的职业探索工具。',
+    link: '项目和研究资料',
+    alt: 'Deep Dive 的报告示例，列出推荐的职业方向和适合的理由，界面是英文。',
+    caption: '职业报告示例',
+  },
+};
+const { locale } = i18n(Astro.url);
+const t = text[locale];
 ---
 
 <MadeBlock
   id="deep-dive"
-  label="MBA thesis project"
+  label={t.label}
   name="Deep Dive"
-  what="A career exploration tool for people thinking about their next move."
-  links={[{ href: 'https://github.com/vincentluting/DeepDive#readme', text: 'Project and research' }]}
+  what={t.what}
+  links={[{ href: 'https://github.com/vincentluting/DeepDive#readme', text: t.link }]}
   image={report}
-  alt="Example Deep Dive report showing suggested career directions and why they may fit."
-  caption="Example career report"
->I designed the assessment and the experience, then built and tested the product with <span class="whitespace-nowrap">AI-assisted</span> development.</MadeBlock>
+  alt={t.alt}
+  caption={t.caption}
+>{locale === 'zh'
+  ? '问卷和整个使用流程是我设计的，产品也是我借助 AI 写代码做出来、自己测过的。'
+  : <>I designed the assessment and the experience, then built and tested the product with <span class="whitespace-nowrap">AI-assisted</span> development.</>}</MadeBlock>

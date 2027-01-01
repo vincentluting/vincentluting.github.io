@@ -1,5 +1,5 @@
 ---
-import { site } from '../data';
+import { LANG, LOCALES, basePath, i18n, pathIn } from '../i18n';
 // The two fonts every page shows above the fold. Preloading them means the
 // first paint is already in the right typeface instead of swapping from a
 // fallback a moment later.
@@ -16,22 +16,28 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
+  /** The page also exists in the other language. */
+  translated?: boolean;
 }
+const { locale, t, l, site } = i18n(Astro.url);
+const base = basePath(Astro.url.pathname);
+const defaultOg = locale === 'zh' ? '/og-zh.png' : '/og-default.png';
 
 const {
   title,
   fullTitle: exactTitle,
   description = site.description,
   ogDescription = description,
-  image = '/og-default.png',
+  image = defaultOg,
   type = 'website',
   publishedTime,
+  translated = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-const fullTitle = exactTitle ?? (Astro.url.pathname === '/' ? title : `${title} · ${site.fullName}`);
-const defaultImage = image === '/og-default.png';
+const fullTitle = exactTitle ?? (base === '/' ? title : `${title} · ${site.fullName}`);
+const defaultImage = image === defaultOg;
 ---
 
 <meta charset="utf-8" />
@@ -68,6 +74,8 @@ const defaultImage = image === '/og-default.png';
 <meta name="description" content={description} />
 <meta name="author" content={site.fullName} />
 <link rel="canonical" href={canonical} />
+{translated && LOCALES.map((to) => <link rel="alternate" hreflang={LANG[to]} href={new URL(pathIn(to, base), Astro.site)} />)}
+{translated && <link rel="alternate" hreflang="x-default" href={new URL(base, Astro.site)} />}
 <meta name="color-scheme" content="light dark" />
 
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -76,7 +84,7 @@ const defaultImage = image === '/og-default.png';
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={`${site.fullName} · Blog`} href="/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title={t.blog.feed(site.fullName)} href={l('/rss.xml')} />
 {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
 
 <meta property="og:type" content={type} />
@@ -87,8 +95,8 @@ const defaultImage = image === '/og-default.png';
 <meta property="og:image" content={ogImage} />
 {defaultImage && <meta property="og:image:width" content="1200" />}
 {defaultImage && <meta property="og:image:height" content="630" />}
-{defaultImage && <meta property="og:image:alt" content={`${site.fullName}, project manager in Utrecht`} />}
-<meta property="og:locale" content="en_US" />
+{defaultImage && <meta property="og:image:alt" content={t.ogAlt(site.fullName)} />}
+<meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
 <meta name="twitter:card" content="summary_large_image" />

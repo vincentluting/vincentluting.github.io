@@ -1,15 +1,17 @@
 ---
 import GridSection from '../GridSection.astro';
 import MoreLink from '../MoreLink.astro';
-import { about } from '../../data';
+import { i18n } from '../../i18n';
+
+const { t, l, about } = i18n(Astro.url);
 
 // Same heading as the About page, so the teaser and the page it leads to match.
 const intro = about.homeIntro || about.intro[0];
 ---
 
 {intro && (
-  <GridSection id="about" eyebrow="About" title="From Leiden to here" rule>
+  <GridSection id="about" eyebrow={t.nav.about} title={t.about.title} rule>
     <p class="max-w-[40rem] text-h3 font-normal text-pretty lg:-mt-1">{intro}</p>
-    <MoreLink href="/about/" class="mt-8">More about me</MoreLink>
+    <MoreLink href={l('/about/')} class="mt-8">{t.about.more}</MoreLink>
   </GridSection>
 )}

@@ -93,7 +93,7 @@ const toggles = document.querySelectorAll<HTMLButtonElement>('[data-motion-toggl
 const syncToggles = () =>
   toggles.forEach((b) => {
     b.setAttribute('aria-pressed', String(motionOn()));
-    b.title = motionOn() ? 'Turn animations off' : 'Turn animations on';
+    b.title = (motionOn() ? b.dataset.labelOff : b.dataset.labelOn) ?? '';
     b.setAttribute('aria-label', b.title);
   });
 syncToggles();

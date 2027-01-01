@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import GridSection from '../../../components/GridSection.astro';
+import ListRow from '../../../components/ListRow.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import MoreLink from '../../../components/MoreLink.astro';
+import { i18n, localePaths, other, pathIn } from '../../../i18n';
+import { getPosts, hasOnlyInOther } from '../../../lib/posts';
+
+export const getStaticPaths = localePaths;
+const { locale, t, l, site } = i18n(Astro.url);
+
+const all = await getPosts(locale);
+const onlyOther = await hasOnlyInOther(locale);
+// Recent notes first; earlier ones (archive: true) stay online at the same
+// URL, listed at the end.
+const posts = all.filter((p) => !p.data.archive);
+const earlier = all.filter((p) => p.data.archive);
+---
+
+<BaseLayout title={t.nav.blog} description={t.blog.description(site.fullName)}>
+  <PageHeader eyebrow={t.nav.blog} title={t.blog.title}>
+    {onlyOther && <MoreLink href={pathIn(other(locale), '/posts/')} class="mt-6">{t.blog.onlyOther}</MoreLink>}
+  </PageHeader>
+
+  {posts.length > 0 && (
+    <GridSection title={t.blog.recent} size="group" rule>
+      <ol class="row-list">
+        {posts.map((post) => (
+          <li>
+            <ListRow href={l(`/posts/${post.id}/`)} title={post.data.title} description={post.data.description}>
+              <FormattedDate slot="meta" date={post.data.date} />
+            </ListRow>
+          </li>
+        ))}
+      </ol>
+    </GridSection>
+  )}
+
+  {earlier.length > 0 && (
+    <GridSection title={t.blog.earlier} size="group" rule>
+      <p slot="label" class="mt-4 max-w-xs text-muted">
+        {t.blog.earlierIntro}
+      </p>
+      <ol class="row-list">
+        {earlier.map((post) => (
+          <li>
+            <ListRow href={l(`/posts/${post.id}/`)} title={post.data.title} size="lead">
+              <FormattedDate slot="meta" date={post.data.date} />
+            </ListRow>
+          </li>
+        ))}
+      </ol>
+    </GridSection>
+  )}
+</BaseLayout>
