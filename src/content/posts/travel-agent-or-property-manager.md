@@ -1,5 +1,5 @@
 ---
-title: "Am I a travel agent or a property manager?"
+title: "Which part of my job will AI take?"
 description: "A new report on AI and work asks a simple question: when AI takes the tasks it can do, what is left of your job? For some jobs the hard part goes first. For others the boring part does. I tried it on my own job."
 date: 2026-08-18
 tags: ["ai", "work"]
