@@ -40,6 +40,8 @@ export const MadeSchema = z.object({ name: str, what: str, href: optStr });
 export const AboutSchema = z.object({
   intro: z.array(str).default([]),
   homeIntro: str.default(''),
+  /** The sentence under the greeting: a quiet start and the part in large type. */
+  homeLine: z.object({ before: str.default(''), line: str }).nullish(),
   hobbies: z.array(str).default([]),
   made: z.array(MadeSchema).nullish().transform((v) => v ?? []),
 });

@@ -1,42 +1,83 @@
 ---
+/**
+ * The work by weight, not as equal rows: one case study told as a story (the
+ * one with `homeStory`), the results of the next two, then the things I made,
+ * the ones with a picture first.
+ */
+import { Image } from 'astro:assets';
+import Arrow from '../Arrow.astro';
 import GridSection from '../GridSection.astro';
 import ListRow from '../ListRow.astro';
 import MoreLink from '../MoreLink.astro';
+import TitleText from '../TitleText.astro';
 import { getStories, storyTransition } from '../../lib/stories';
 import { i18n } from '../../i18n';
+import echoScreens from '../../assets/uploads/echo-app.webp';
+import diveScreen from '../../assets/uploads/deep-dive-report.webp';
 
 const { locale, t, l, about } = i18n(Astro.url);
 
-// The first three case studies (by `order`), then the things I made.
-const stories = (await getStories(locale)).slice(0, 3);
+const stories = await getStories(locale);
+const lead = stories.find((s) => s.data.homeStory);
+const results = stories.filter((s) => s !== lead).slice(0, 2);
+
+// Found by their link, which is the same in both languages.
+const prints = [
+  { href: '/stories/#echo', image: echoScreens, turn: '-rotate-[0.8deg]' },
+  { href: '/stories/#deep-dive', image: diveScreen, turn: 'rotate-[0.9deg]' },
+].flatMap((p) => about.made.filter((m) => m.href === p.href).map((m) => ({ ...m, ...p })));
+const others = about.made.filter((m) => !prints.some((p) => p.href === m.href));
+const meta = (s: (typeof stories)[number]) => [s.data.company, s.data.period].join(' · ');
 ---
 
 {stories.length > 0 && (
-  <GridSection id="work" eyebrow={t.nav.work} title={t.work.title}>
-    <ol class="row-list">
-      {stories.map((story) => (
-        <li>
-          <ListRow
-            href={l(`/stories/${story.id}/`)}
-            meta={story.data.company}
-            submeta={story.data.period}
-            title={story.data.title}
-            outcome={story.data.highlights?.outcome}
-            transitionName={storyTransition(story.id)}
-          />
-        </li>
-      ))}
-    </ol>
-    {about.made.length > 0 && (
-      <>
-        <h3 class="eyebrow mt-16 mb-5">{t.work.made}</h3>
-        <ul class="row-list lg:mt-0 lg:border-t">
-          {about.made.map((m) => (
-            <li><ListRow href={m.href && l(m.href)} title={m.name} description={m.what} headingLevel={4} indent /></li>
-          ))}
-        </ul>
-      </>
+  <GridSection id="work" title={t.work.title}>
+    {lead?.data.homeStory && (
+      <article>
+        <p class="font-mono text-label text-muted">{meta(lead)}</p>
+        <h3 class="mt-4 text-h1 font-normal"><TitleText text={lead.data.homeStory.title} /></h3>
+        <div class="mt-7 grid max-w-[44rem] gap-5 text-lead">
+          {lead.data.homeStory.text.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+        </div>
+        <p class="mt-7">
+          <a href={l(`/stories/${lead.id}/`)} class="group tap-area font-mono text-label tracking-[0.04em]"><span class="ink-link">{lead.data.title}</span>&nbsp;<Arrow class="ml-1 text-accent transition-transform duration-300 ease-out-soft group-hover:translate-x-1" /></a>
+        </p>
+      </article>
     )}
-    <MoreLink href={l('/stories/')} class="mt-2 lg:mt-8">{t.work.all}</MoreLink>
+    {results.length > 0 && (
+      <ul class:list={['grid gap-x-14 gap-y-12 md:grid-cols-2', lead && 'mt-16 border-t border-line pt-10 lg:mt-24 lg:pt-12']}>
+        {results.map((s) => (
+          <li>
+            <a href={l(`/stories/${s.id}/`)} class="group block">
+              <p class="font-mono text-label text-muted">{meta(s)}</p>
+              <p class="mt-3 font-display text-h3 font-normal text-balance transition-colors duration-300 group-hover:text-accent">{s.data.highlights?.outcome ?? s.data.summary}</p>
+              <h3 class="mt-4 font-normal tracking-normal text-muted" style={`view-transition-name: ${storyTransition(s.id)}`}><span class="ink-link">{s.data.title}</span></h3>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <MoreLink href={l('/stories/')} class="mt-10">{t.work.all}</MoreLink>
+  </GridSection>
+)}
+
+{about.made.length > 0 && (
+  <GridSection id="made" title={t.work.made} rule>
+    <div class="grid gap-x-12 gap-y-14 md:grid-cols-2">
+      {prints.map((p, i) => (
+        <a href={l(p.href)} class:list={['group block', i === 1 && 'md:mt-20']}>
+          <div class:list={['photo-print transition-transform duration-500 ease-out-soft group-hover:rotate-0', p.turn]}>
+            <Image src={p.image} alt="" widths={[384, 640, 960]} sizes="(min-width: 64rem) 420px, (min-width: 48rem) 45vw, 90vw" class="dim-in-dark h-auto w-full" />
+          </div>
+          <h3 class="mt-7 text-h3 font-normal transition-colors duration-300 group-hover:text-accent">{p.name}</h3>
+          <p class="mt-2 max-w-[30rem] text-muted">{p.what}</p>
+        </a>
+      ))}
+    </div>
+    {others.length > 0 && (
+      <ul class:list={['border-t border-line', prints.length > 0 && 'mt-14']}>
+        {others.map((m) => <li class="border-b border-line"><ListRow href={m.href && l(m.href)} title={m.name} description={m.what} size="lead" /></li>)}
+      </ul>
+    )}
   </GridSection>
 )}

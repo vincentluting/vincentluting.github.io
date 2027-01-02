@@ -21,6 +21,12 @@ tldr:
     - Adoption
     - Requirements
     - Tracking and follow-up
+homeStory:
+  title: "One team did not want to move."
+  text: |-
+    They shared files with outside partners, and with a new email address they would lose that access. I could have gone to their management. I went to their contact person and asked what worried them.
+
+    They needed time, so I asked my own manager to help extend their licences. It took more than ten rounds, but everyone in that team had moved before the deadline.
 ---
 
 ## The situation

@@ -16,6 +16,7 @@ fetched afterwards, and only while motion is on:
 | Ink-bleed title reveal, signature, seal stamp, scroll reveal | All pages | `src/scripts/motion.ts`, `src/styles/global.css` |
 | Page transitions: the new page spreads out like ink on wet paper | All pages | `@view-transition` in `src/components/BaseHead.astro`, the look in `src/styles/global.css` (Chrome, Edge, Safari) |
 | Headings revealed line by line, cards dropped onto the page, background parallax behind the hero, signature written as you scroll | All pages | `src/scripts/cinema.ts` ([GSAP](https://gsap.com) SplitText + ScrollTrigger) |
+| Two brush strokes that come from both sides of the page and meet, drawn as you scroll | Home | `src/components/home/Between.astro` (Firefox shows them finished) |
 | Magnetic buttons and cards that tip towards the pointer (mouse only, not on reading pages) | Home, About, Stories | `src/scripts/pointer.ts` |
 | Reading progress thread down the right edge | Stories, posts | `src/styles/global.css` (CSS only) |
 
@@ -95,7 +96,7 @@ a page or a section.
 - **Quiet paper.** The page is a fine, even grain and nothing else, and the
   header is the top of the same sheet. Photos are clean prints on a narrow mat
   (`photo-print`), not torn sheets, and page titles carry no decoration. The
-  ink lives in three places only: the hero, the seal and the signature. The
+  ink lives in four places only: the hero, the two strokes below it, the seal and the signature. The
   share image (`public/og-default.png`) follows the hero.
 - **Level lines.** Things that stand side by side share a line: the label and
   the page title start at the same height, a row's meta line and its title
@@ -147,14 +148,14 @@ You can also edit the same files directly on github.com (pencil icon on a file).
 | What | Where |
 |---|---|
 | Name, the short intro on the home page, contact links, portrait, Search Console code | `src/data/site.yaml` |
-| Case studies (the Work page) | `src/content/stories/<slug>.md`. `order` sets the order and the first three appear on the home page |
+| Case studies (the Work page) | `src/content/stories/<slug>.md`. `order` sets the order. On the home page the one with `homeStory` comes first as a story, then the results of the next two |
 | Things I made (Work page and the Work section of the home page) | `made` in `src/data/about.yaml`. Leave `href` out for something without a page |
 | Deep Dive and Echo blocks on the Work page | `src/components/work/DeepDive.astro`, `src/components/work/Echo.astro` |
-| About page story and hobbies | `src/data/about.yaml`. `homeIntro` is the short introduction on the home page |
+| About page story and hobbies | `src/data/about.yaml`. `homeIntro` is the short introduction on the home page, `homeLine` the large sentence above the two ink strokes |
 | Contact block (the footer of every page) | `src/components/Footer.astro` |
 | Working methods draft | `src/content/pages/how-i-work.md` (unlisted at `/how-i-work/`) |
 | Testimonials | `src/data/testimonials.yaml` — not shown on any page at the moment |
-| Blog posts | `src/content/posts/<slug>.md` — `archive: true` lists a post under "Earlier notes" at the end of the blog page and keeps it off the home page (same URL, still in RSS) |
+| Blog posts | `src/content/posts/<slug>.md` — `archive: true` lists a post under "Earlier notes" at the end of the blog page and keeps it off the home page (same URL, still in RSS). The newest post with `homeLists` is shown large on the home page |
 | Uploaded images (portrait, post covers) | `src/assets/uploads/` — referenced as `/src/assets/uploads/<file>` |
 | CV PDF (optional) | `public/cv/`, referenced as `/cv/<file>.pdf` in `cvPath`. It is empty now, so the site has no CV download; the buttons come back when you set it |
 | Default social share image | `public/og-default.png` (1200×630) |

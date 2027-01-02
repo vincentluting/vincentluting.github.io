@@ -1,26 +1,56 @@
 ---
+/**
+ * The newest posts. One that has `homeLists` stands first and shows its own
+ * argument: what AI takes over fades under a thin stroke, what stays is large.
+ */
 import GridSection from '../GridSection.astro';
 import ListRow from '../ListRow.astro';
 import MoreLink from '../MoreLink.astro';
+import TitleText from '../TitleText.astro';
 import FormattedDate from '../FormattedDate.astro';
 import { i18n } from '../../i18n';
 import { getPosts } from '../../lib/posts';
 
 const { locale, t, l } = i18n(Astro.url);
-const posts = (await getPosts(locale)).filter((p) => !p.data.archive).slice(0, 3);
+const posts = (await getPosts(locale)).filter((p) => !p.data.archive);
+const lead = posts.find((p) => p.data.homeLists);
+const lists = lead?.data.homeLists;
+const rest = posts.filter((p) => p !== lead).slice(0, lead ? 2 : 3);
 ---
 
 {posts.length > 0 && (
-  <GridSection id="blog" eyebrow={t.nav.blog} title={t.blog.title} rule>
-    <ol class="row-list">
-      {posts.map((post) => (
-        <li>
-          <ListRow href={l(`/posts/${post.id}/`)} title={post.data.title} description={post.data.description}>
-            <FormattedDate slot="meta" date={post.data.date} />
-          </ListRow>
-        </li>
-      ))}
-    </ol>
-    <MoreLink href={l('/posts/')} class="mt-2 lg:mt-8">{t.blog.all}</MoreLink>
+  <GridSection id="blog" title={t.blog.title} rule>
+    {lead && lists && (
+      <article>
+        <p class="font-mono text-label text-muted"><FormattedDate date={lead.data.date} /></p>
+        <h3 class="mt-4 text-h1 font-normal"><a href={l(`/posts/${lead.id}/`)} class="transition-colors duration-300 hover:text-accent"><TitleText text={lead.data.title} /></a></h3>
+        <p class="mt-9 text-muted">{lists.fadedIntro}</p>
+        <ul class="mt-3 grid gap-1.5 text-muted">{lists.faded.map((item) => <li><span class="washed">{item}</span></li>)}</ul>
+        <p class="mt-9 text-muted">{lists.strongIntro}</p>
+        <ul class="mt-4 grid gap-3 font-display text-h3">{lists.strong.map((item) => <li class="text-balance">{item}</li>)}</ul>
+        <MoreLink href={l(`/posts/${lead.id}/`)} class="mt-9">{t.blog.read}</MoreLink>
+      </article>
+    )}
+    {rest.length > 0 && (
+      <ul class:list={['border-t border-line', lead && 'mt-14 lg:mt-20']}>
+        {rest.map((post) => (
+          <li class="border-b border-line">
+            <ListRow href={l(`/posts/${post.id}/`)} title={post.data.title} description={post.data.description}>
+              <FormattedDate slot="meta" date={post.data.date} />
+            </ListRow>
+          </li>
+        ))}
+      </ul>
+    )}
+    <MoreLink href={l('/posts/')} class="mt-8">{t.blog.all}</MoreLink>
   </GridSection>
 )}
+
+<style>
+  /* A dilute stroke over the line: still readable, no longer in full ink. */
+  .washed {
+    background: linear-gradient(color-mix(in oklab, var(--ink-wash) 45%, transparent) 0 0) 0 58% / 100% 1px no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+</style>

@@ -18,6 +18,16 @@ const postSchema = z.object({
    * the home page, so the first thing a visitor reads is the recent voice.
    */
   archive: z.boolean().default(false),
+  /**
+   * Two short lists from the post. The newest post that has them is shown
+   * large on the home page: the first list fades, the second stands out.
+   */
+  homeLists: z.object({
+    fadedIntro: z.string(),
+    faded: z.array(z.string()),
+    strongIntro: z.string(),
+    strong: z.array(z.string()),
+  }).nullish(),
 });
 
 // English and Chinese posts are two separate lists. A post does not need a
@@ -51,6 +61,8 @@ const storySchema = z.object({
     contribution: z.string(),
     outcome: z.string(),
   }).nullish(),
+  /** A moment from the case study, told on the home page. One story has it. */
+  homeStory: z.object({ title: z.string(), text: z.string() }).nullish(),
   // Drafting notes retained for the author.
   tldr: z.object({
     context: z.string(),

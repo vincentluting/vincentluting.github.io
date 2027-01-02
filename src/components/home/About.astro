@@ -10,7 +10,7 @@ const intro = about.homeIntro || about.intro[0];
 ---
 
 {intro && (
-  <GridSection id="about" eyebrow={t.nav.about} title={t.about.title} rule>
+  <GridSection id="about" title={t.about.title} rule>
     <p class="max-w-[40rem] text-h3 font-normal text-pretty lg:-mt-1">{intro}</p>
     <MoreLink href={l('/about/')} class="mt-8">{t.about.more}</MoreLink>
   </GridSection>

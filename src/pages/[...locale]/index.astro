@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import Hero from '../../components/home/Hero.astro';
+import Between from '../../components/home/Between.astro';
 import Work from '../../components/home/Work.astro';
 import About from '../../components/home/About.astro';
 import Blog from '../../components/home/Blog.astro';
@@ -51,6 +52,7 @@ const graph = {
   <PageInk />
   <Hero />
   {/* Same order as the navigation: Work, About, Blog, then Contact in the footer. */}
+  <Between />
   <Work />
   <About />
   <Blog />

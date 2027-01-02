@@ -4,6 +4,19 @@ description: "A new report on AI and work asks a simple question: when AI takes 
 date: 2026-08-18
 tags: ["ai", "work"]
 note: "About The Anthropic Economic Index report: Economic Primitives (January 2026), based on one million Claude conversations from one week in November 2025."
+homeLists:
+  fadedIntro: "The first four are things AI already helps me with."
+  faded:
+    - "Write up what was agreed after a meeting"
+    - "Compare two tools and make a cost case"
+    - "Turn the same questions from different teams into one clear guide"
+    - "Prepare status updates for managers"
+  strongIntro: "The last four are the ones I still have to do myself."
+  strong:
+    - "Find out who really decides, and talk to them"
+    - "Sit with a team that is unhappy and work out why"
+    - "Notice when “yes” means “maybe”"
+    - "Be the person both sides trust when something goes wrong"
 ---
 
 Imagine you are a travel agent. A new tool arrives that can plan a trip, put together a package and work out what it will cost. It is good at it. What is left for you?

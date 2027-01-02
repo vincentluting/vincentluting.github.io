@@ -65,6 +65,13 @@ content:
     fields:
       - { name: intro, label: Story paragraphs, type: text, list: true, description: 每一项是一段 }
       - { name: homeIntro, label: Short introduction for the home page, type: text }
+      - name: homeLine
+        label: Sentence under the greeting (home page)
+        type: object
+        description: 首页照片下面、两笔墨上面的那句话。留空就不显示这一段。
+        fields:
+          - { name: before, label: Quiet start, type: text }
+          - { name: line, label: Large sentence, type: text, required: true }
       - { name: hobbies, label: Outside work, type: string, list: true }
       - name: made
         label: Things I made (Work page and the Work section of the home page)
@@ -101,6 +108,13 @@ content:
         fields:
           - { name: contribution, label: What I did, type: text, required: true }
           - { name: outcome, label: What changed, type: text, required: true }
+      - name: homeStory
+        label: Story on the home page
+        type: object
+        description: 案例里的一个小故事，放在首页案例的最前面。只给一个案例填，其他的留空。
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true, description: 两三段，段落之间空一行 }
       - name: tldr
         label: In short (not shown on the site now)
         type: object
@@ -262,6 +276,13 @@ content:
     fields:
       - { name: intro, label: Story paragraphs, type: text, list: true, description: 每一项是一段 }
       - { name: homeIntro, label: Short introduction for the home page, type: text }
+      - name: homeLine
+        label: Sentence under the greeting (home page)
+        type: object
+        description: 首页照片下面、两笔墨上面的那句话。留空就不显示这一段。
+        fields:
+          - { name: before, label: Quiet start, type: text }
+          - { name: line, label: Large sentence, type: text, required: true }
       - { name: hobbies, label: Outside work, type: string, list: true }
       - name: made
         label: Things I made (Work page and the Work section of the home page)
@@ -299,6 +320,13 @@ content:
         fields:
           - { name: contribution, label: What I did, type: text, required: true }
           - { name: outcome, label: What changed, type: text, required: true }
+      - name: homeStory
+        label: Story on the home page
+        type: object
+        description: 案例里的一个小故事，放在首页案例的最前面。只给一个案例填，其他的留空。
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true, description: 两三段，段落之间空一行 }
       - name: links
         label: Links
         type: object
