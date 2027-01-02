@@ -1,6 +1,6 @@
 ---
 slug: travel-agent-or-property-manager
-title: "我是旅行社顾问，还是物业经理？"
+title: "我的工作，AI 会拿走哪一部分？"
 description: "一份讲 AI 和工作的报告问了个简单的问题：AI 能做的都交给它，你的工作还剩什么？有的工作，先没的是难的那部分；有的，先没的是烦的那部分。我拿自己的工作试了试。"
 date: 2026-08-18
 tags: ["AI", "工作"]
